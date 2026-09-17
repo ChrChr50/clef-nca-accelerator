@@ -1,0 +1,5 @@
+# P02 smoke and reproducibility checks intentionally use only Python 3.12's
+# standard library. There are no third-party Python packages to resolve.
+#
+# Future stages must add exact versions and integrity hashes before importing
+# third-party packages into the reproducible environment.

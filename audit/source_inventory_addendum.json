@@ -1,0 +1,122 @@
+{
+  "note": "Machine inventory for the thirteen sources added after the original 40-source audit. Hashing and indexing do not by themselves establish scientific validity.",
+  "sources": [
+    {
+      "id": "S41",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\dc8ade30-9281-4b5a-886f-b95f79780b94\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 12170,
+      "sha256": "a6dfaad618e6db4cd077f27a2f68fa1eff7173d7df441e2b0195b115d4369739",
+      "lines": 558,
+      "words": 1515
+    },
+    {
+      "id": "S42",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\a2a734e6-5efc-4b51-b3cb-4523a675100b\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 10742,
+      "sha256": "98caced63a984c540d8a9f7b447e7d1d574a4a70a3b0f01951a65bfeb19ce1df",
+      "lines": 467,
+      "words": 1407
+    },
+    {
+      "id": "S43",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\b5d6d77f-e0dd-4468-aa59-82fb106ed994\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 8539,
+      "sha256": "69489486684e7da6f5bbab65ad6264e9675af6741b8321d310633ef916e55d6d",
+      "lines": 396,
+      "words": 1023
+    },
+    {
+      "id": "S44",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\c85122d0-8657-4c57-a09a-e4894a6842af\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 10505,
+      "sha256": "4574f10b58240e12dbe5e2f83356df0d1789f93c68fda2b098cf70127d2ddf2c",
+      "lines": 440,
+      "words": 1280
+    },
+    {
+      "id": "S45",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\26c0420a-304e-4f5a-8d47-e1f999b1274a\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 11376,
+      "sha256": "01d20bde33a067cc56b9e86d99c3493bfb5cb006d9dee5d4e1c7da4ab323e24b",
+      "lines": 488,
+      "words": 1474
+    },
+    {
+      "id": "S46",
+      "path": "C:\\Users\\skywa\\Downloads\\5995_Proposal.pdf",
+      "kind": "pdf",
+      "bytes": 276318,
+      "sha256": "6dca18ae5cb7374a0796d51ef998adc7a06f388f4c263854221c90e3c31fc80f",
+      "pages": 2,
+      "empty_text_pages": []
+    },
+    {
+      "id": "S47",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\19485f22-392b-463d-9f5b-709664a08da3\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 11771,
+      "sha256": "9e738fcb16fd6b536ecd96cfaba35811a73d4f37ab67be96a102e62c935cecd9",
+      "lines": 536,
+      "words": 1478
+    },
+    {
+      "id": "S48",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\3a9a64b6-8a03-4ac9-a200-6292fe529c2b\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 9002,
+      "sha256": "78b5d45f12dc17a18e6c0be0306c300c71a7e0cd4c7827109b90350ea020d958",
+      "lines": 327,
+      "words": 1134
+    },
+    {
+      "id": "S49",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\36c8fbee-cf39-41ee-b956-bfbb7c3b754c\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 8460,
+      "sha256": "63401151b4144f2aa9a65d011d6718c3a4d7d6d753581e3df65d5a9701a7ba45",
+      "lines": 96,
+      "words": 1196
+    },
+    {
+      "id": "S50",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\b295dc91-0b94-4767-9c68-d622847282f2\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 6267,
+      "sha256": "e29a449c14fe6b8246d2ac1c8a40f561b639084422495370d05a767c65e77696",
+      "lines": 157,
+      "words": 796
+    },
+    {
+      "id": "S51",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\c10173a7-e99c-40f1-84bc-b27c4dd212b5\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 8353,
+      "sha256": "44213cda0c54ca1654e5b4ba32fc6e4596d849311d685572786035c7038edc29",
+      "lines": 341,
+      "words": 996
+    },
+    {
+      "id": "S52",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\4ab31301-67b9-426e-891e-8188a19a83ab\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 15281,
+      "sha256": "8a6a9c075e8819ba581eeea363c6dd052c5bb29eb7fdd4bdc0c2d39dc16aaeb1",
+      "lines": 815,
+      "words": 1941
+    },
+    {
+      "id": "S53",
+      "path": "C:\\Users\\skywa\\.codex\\attachments\\e5e392c9-524e-48c8-b36e-dd6342049b04\\pasted-text.txt",
+      "kind": "attachment",
+      "bytes": 16262,
+      "sha256": "df33463c2648df07c64735a8569e76c5f01b2af9eb6f1b986a95fedd9efda6c7",
+      "lines": 808,
+      "words": 1876
+    }
+  ]
+}

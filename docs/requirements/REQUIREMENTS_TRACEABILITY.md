@@ -1,0 +1,94 @@
+# Requirements-to-Evidence Traceability
+
+This matrix maps governing requirements to implementation artifacts and observed evidence. A requirement marked `Recorded` is captured but not yet implemented or verified. Only measured or directly inspected evidence may advance a requirement to `Verified`.
+
+## Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| Recorded | Requirement is captured and awaits its implementation stage. |
+| In progress | Implementation exists but required evidence is incomplete. |
+| Verified | Required evidence exists and has passed the stated check. |
+| Blocked | A named dependency prevents progress. |
+| Not applicable | The requirement does not apply to the referenced stage/artifact. |
+
+## Bootstrap and process requirements
+
+| ID | Requirement | Source | Planned stage | Evidence | Status |
+|---|---|---|---|---|---|
+| PROC-001 | Repository artifacts, tests, ADRs, traceability, and the ledger—not chat memory—are authoritative implementation state. | `IMPLEMENTATION_PROGRAM.md`, Purpose | P00 onward | `docs/status/STAGE_LEDGER.md`; this matrix; `docs/decisions/README.md` | Verified for P00 |
+| PROC-002 | Work only on the user-requested stage and do not jump ahead. | Builder skill rules 1–2; stage contract | Every stage | P00 ledger boundary and repository inspection | Verified for P00 |
+| PROC-003 | Every stage records artifacts, actual commands/results, measurements, ADRs, deviations, limitations, and next prerequisites. | Stage contract, At stage end | Every stage | P00 ledger section | Verified for P00 |
+| PROC-004 | Requirements-to-evidence traceability is updated at each stage end. | Implementation program completion contract; stage contract | Every stage | This file, initialized and linked from P00 | Verified for P00 |
+| PROC-005 | Architectural, portability, numerical, or scientific-interpretation decisions use ADRs; human-gate ADRs remain unaccepted until the user chooses. | Builder skill rule 10; stage contract | Every applicable stage | `docs/decisions/README.md`; `docs/decisions/ADR-TEMPLATE.md`; accepted `ADR-0001` | Verified through P01/G1 |
+| PROC-006 | Report only tests and measurements actually run or observed. | Builder skill stage completion; stage contract | Every stage | P00 command/result and validation records | Verified for P00 |
+| PROC-007 | P00 creates no accelerator logic and does not begin P01. | `STAGE_PROMPTS.md`, P00 | P00 | Git/file inspection: only four documentation files created under `docs/` | Verified |
+
+## Scientific and claim requirements
+
+| ID | Requirement | Source | Planned stage(s) | Evidence | Status |
+|---|---|---|---|---|---|
+| SCI-001 | Treat the fixed-weight NCA as a conventional controlled baseline, never as autopoietic, CEC, or Medium Rosen. | Builder skill; project invariants; audit §§1–4, 17–18 | P00–P17 | Ledger project guardrails | Recorded |
+| SCI-002 | Treat the FPGA as substrate; any future organism is the changing runtime organization of participating tiles, links, processes, and capacities. | Project invariants 1; audit §§2, 18 | P18–P23 | Ledger project guardrails | Recorded |
+| SCI-003 | Establish functional roles through contextual interventions; do not encode privileged `function_id`, `coalition_id`, `repair_role`, or equivalent runtime labels. | Builder skill; project invariants 4; audit §§6, 11, 18 | P18–P23 | Future architecture review and intervention reports | Recorded |
+| SCI-004 | CEC requires reciprocal production or maintenance of efficient-causal capacities inside the organization while material/resource exchange remains open. | Builder skill; project invariants 3 and 6; audit §18 | P18–P23 | Future preregistration and intervention evidence | Recorded |
+| SCI-005 | Medium Rosen is separate from CEC: computable microdynamics plus the conjecture that no fixed computable model exhausts evolving functional semantics. | Builder skill; audit §17 | P18–P23 | Future formal argument/source audit, separate from CEC results | Recorded |
+| SCI-006 | Report only the strongest demonstrated rung of the claim ladder; do not collapse adjacent levels. | Project invariants, Claim ladder; audit §18.6 | P18–P23 | Future experiment/release reports | Recorded |
+| SCI-007 | Preserve the project's stated claim before evaluating it; state mathematical/evidential objections separately. | Audit §17.5 | All claim-bearing stages | Future documentation review | Recorded |
+
+## Baseline architecture and verification requirements
+
+| ID | Requirement | Source | Planned stage(s) | Evidence | Status |
+|---|---|---|---|---|---|
+| BASE-001 | Host-based Hanoi initially supplies the environment; FPGA performs recurrent NCA computation and action selection. | Project invariants, Baseline 1 | P03, P11, P13–P14 | Future interface specification and hardware evidence | Recorded |
+| BASE-002 | Hidden state persists between moves and resets between baseline episodes unless an approved experiment says otherwise. | Project invariants, Baseline 2 | P03, P05–P07, P11–P12 | Future model/RTL traces | Recorded |
+| BASE-003 | Use old-epoch reads and new-epoch writes; physical folding must not create raster-order dependence. | Project invariants, Baseline 3 | P03, P10–P12 | Future assertions and equivalence tests | Recorded |
+| BASE-004 | The bit-accurate fixed-point model is the golden RTL specification, with exact agreement at declared boundaries. | Project invariants, Baseline 4 | P07–P12 | Future bit-exact regression reports | Recorded |
+| BASE-005 | Stochastic schedules are reproducible under fixed seeds or supplied mask traces. | Project invariants, Baseline 5 | P03, P06–P07, P11–P12 | Future deterministic replay tests | Recorded |
+| BASE-006 | Keep the technology-independent core free of vendor primitives; isolate FPGA and ASIC technology behind wrappers. | Builder skill rule 4; project invariants, Baseline 6 | P02, P08–P17 | `rtl/core/`, `rtl/wrappers/fpga/`, `rtl/wrappers/asic/`, `rtl/boards/de1_soc/`, `config/toolchains.toml`; no RTL behavior exists yet | Verified for P02 structural boundary; behavioral audit awaits RTL stages |
+| BASE-007 | Baseline RTL contains no explicit Hanoi solver, move table, recursive algorithm, or oracle-derived state/action ROM. | Builder skill rule 6; project invariants, Baseline 7 | P04, P08–P14 | Future source/manifest audit | Recorded |
+| BASE-008 | Parameterize grid dimensions, numerical widths, MAC lanes, epoch count, and relevant memory geometry where verification is not weakened. | Builder skill rule 5 | P03, P07–P12 | Future manifests, elaboration tests, synthesis sweeps | Recorded |
+| BASE-009 | Diagnose model, quantization, RTL arithmetic, RTL temporal, interface, and physical-design failures separately. | Builder skill rule 8 | P05–P17 | Future classified regression/bring-up reports | Recorded |
+
+## Clef accommodation requirements
+
+| ID | Requirement | Source | Planned stage(s) | Evidence | Status |
+|---|---|---|---|---|---|
+| ACC-001 | Keep local transition arithmetic replaceable behind an interface. | Project invariants, Clef accommodation 1 | P09 onward | Future interface ADR and RTL | Recorded |
+| ACC-002 | Keep scheduling separate from transition meaning. | Project invariants, Clef accommodation 2 | P10–P12, P18–P21 | Future architecture/specification evidence | Recorded |
+| ACC-003 | Keep environment transducers separate from internal functional organization. | Project invariants, Clef accommodation 3 | P11, P13, P18–P22 | Future boundary/interface tests | Recorded |
+| ACC-004 | Provide trace, snapshot, deterministic replay, and intervention hooks that observe/perturb but do not organize or repair the system. | Project invariants, Clef accommodation 4; audit §§8, 18 | P11–P14, P19–P22 | Future access-control review and intervention tests | Recorded |
+| ACC-005 | Do not assume dynamic Clef topology requires FPGA partial reconfiguration; runtime state may directly gate causal paths. | Project invariants, Clef accommodation 5; audit §16.3 | P01, P18–P21 | `docs/architecture/P01_G1_PLATFORM_TOOLCHAIN_PACKET.md`, section “Why Clef runtime topology does not require FPGA partial reconfiguration”; later RTL tests remain required | Verified for P01 decision scope |
+| ACC-006 | For the strongest physical realization, progress from a centralized folded evaluator toward spatial tile/patch engines with locally controlled propagation. | Project invariants, Clef accommodation 6 | P18–P23 | Future G8 ADR, locality proofs, PPA reports | Recorded |
+
+## P00 evidence summary
+
+P00 establishes documentation evidence only. No entry above should be read as evidence that an NCA or Clef mechanism exists. The only fully verified items are the bootstrap/process requirements and the absence of out-of-stage accelerator implementation in P00.
+
+## P01 gate requirements
+
+| ID | Requirement | Source | Evidence | Status |
+|---|---|---|---|---|
+| P01-001 | Compare two or three current FPGA/toolchain stacks using primary-source evidence for logic, DSP, memory, host connectivity, debug, cost, and availability. | `STAGE_PROMPTS.md`, P01; G1 table | `docs/architecture/P01_G1_PLATFORM_TOOLCHAIN_PACKET.md`, Shortlist and stack sections | Verified |
+| P01-002 | Compare open and vendor verification/synthesis options. | `STAGE_PROMPTS.md`, P01 | G1 packet, Verification and synthesis comparison | Verified |
+| P01-003 | Preserve a path to portable SystemVerilog and ASIC synthesis. | `STAGE_PROMPTS.md`, P01; BASE-006 | G1 packet and accepted ADR-0001: SystemVerilog core consumed by Quartus and Yosys/OpenROAD with vendor/PDK/memory wrappers isolated | Verified at accepted-policy level; implementation awaits P02 onward |
+| P01-004 | Cover effects on baseline schedule/risk, later Clef, and FPGA/ASIC portability. | Stage contract, Human gate packet | G1 packet, Schedule and risk effects | Verified |
+| P01-005 | Prepare a recommendation and unaccepted G1 ADR; do not implement the branch before user choice. | Builder skill rule 10; stage contract | `docs/decisions/ADR-0001-platform-toolchain-and-repository-policy.md` | Verified; ADR accepted only after the user's complete G1 decision |
+| P01-006 | Do not purchase hardware, create external accounts, or commit to a platform before the human choice. | `STAGE_PROMPTS.md`, P01 | Ledger scope audit and ADR decision chronology | Verified; platform commitment followed explicit user authorization |
+| P01-007 | After platform authorization, record the school-provided DE1-SoC, $0 initial hardware spend, and no-cost Quartus as provisional policy; preserve a portable core and defer upgrade until measured evidence justifies it. | User G1 platform decision; BASE-006; BASE-008 | `docs/architecture/DE1_SOC_PROVISIONAL_PLATFORM_AND_BRINGUP.md`; `ADR-0001` decision and validation sections | Verified at planning/decision level; implementation evidence awaits P02-P14 |
+| P01-008 | Define what capacity evidence is collected, when the board is re-evaluated, and how a larger FPGA or cluster is considered without silently weakening the accepted model. | User G1 platform decision; stage gates G5, G6, G8 | DE1-SoC guide, “Capacity evidence,” “Upgrade decision policy,” and “Multi-board DE1-SoC policy” | Verified at planning level |
+| P01-009 | Provide a safe, revision-aware, non-destructive DE1-SoC acquisition and initial bring-up procedure. | User request; supplied rev. E manual v1.2.2; Terasic resources; Cornell lab workflow | DE1-SoC guide, “Governing board manual,” “Acquisition and first-use checklist,” and “Safety and common failure controls”; supplied PDF SHA-256 `BC78872EDAF95A96E5876172A20EA14EEB01BC736CB01857FBE496FE6EDF348E` | Verified as documented procedure; physical execution awaits board access |
+| P01-010 | Complete G1 with a private-first repository, SystemVerilog core, Quartus FPGA backend, open ASIC compatibility lane, and an explicit initial license posture. | User G1 acceptance | Accepted `ADR-0001`; G1 packet outcome; stage ledger | Verified; P01 complete |
+
+## P02 scaffold requirements
+
+| ID | Requirement | Source | Evidence | Status |
+|---|---|---|---|---|
+| P02-001 | Create the repository scaffold without adding an NCA model or RTL behavior. | `STAGE_PROMPTS.md`, P02 | `scripts/check_scaffold.py`; local smoke output; zero `.sv`/`.svh` files | Verified |
+| P02-002 | Preserve the private-first, all-rights-reserved G1 decision. | Accepted ADR-0001 | `LICENSE`; `config/toolchains.toml`; `.gitignore`; repository README | Verified locally; private GitHub remote awaits sign-in |
+| P02-003 | Keep later work file-governed by incorporating the implementation package. | Implementation program; user P02 request | Tracked `agent_setup/`; root `AGENTS.md`; `governance/implementation-package.sha256`; six hashes passed | Verified |
+| P02-004 | Add dependency locking, formatting/lint configuration, and reproducibility checks. | `STAGE_PROMPTS.md`, P02 | `requirements/ci.lock`; `pyproject.toml`; `.editorconfig`; `.verible-verilog-format`; `scripts/check_reproducibility.py` | Verified for the zero-dependency P02 environment |
+| P02-005 | Add smoke CI using the same reproducible entry point as local checks. | `STAGE_PROMPTS.md`, P02 | `.github/workflows/smoke.yml`; `scripts/run_smoke.py`; local smoke gate passed | Verified locally; hosted run awaits GitHub remote |
+| P02-006 | Isolate portable core, FPGA technology, ASIC technology, board, and flow boundaries. | `STAGE_PROMPTS.md`, P02; BASE-006 | `rtl/` and `flows/` directory READMEs; `config/toolchains.toml` | Verified structurally |
+| P02-007 | Keep generated, large, secret, licensed, and proprietary technology artifacts out of Git while retaining concise evidence. | Stage contract; `STAGE_PROMPTS.md`, P02 | `docs/artifacts/RETENTION_POLICY.md`; `.gitignore`; `artifacts/README.md` | Verified at policy/scaffold level |
+| P02-008 | Create the private GitHub repository only when authenticated authorization/tooling is available; otherwise provide one missing external step. | `STAGE_PROMPTS.md`, P02 | CLI/token probes and GitHub sign-in redirect recorded in ledger; one explicit creation/push step listed | Blocked externally; local repository complete |

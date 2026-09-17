@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.zip binary
+*.gz binary
+*.bin binary
+*.sof binary
+*.pof binary
+*.rbf binary
+*.gds binary
+*.gds2 binary

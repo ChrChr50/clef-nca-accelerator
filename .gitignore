@@ -1,0 +1,71 @@
+# Local/editor state
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Credentials, vendor licenses, and local environment
+.env
+.env.*
+!.env.example
+*.lic
+license.dat
+credentials.json
+secrets/
+
+# Generated research and document intermediates
+/tmp/
+*.tmp
+*.bak
+
+# Simulation, synthesis, FPGA, and ASIC outputs
+/artifacts/**
+!/artifacts/README.md
+/build/
+/out/
+/dist/
+*.vcd
+*.fst
+*.wlf
+*.log
+*.rpt
+*.sof
+*.pof
+*.rbf
+*.qdb
+*.qws
+*.smsg
+*.gds
+*.gds2
+*.def
+*.spef
+*.sdf
+
+# Quartus generated state
+db/
+incremental_db/
+output_files/
+.qsys_edit/
+*.qpf.user
+
+# OpenROAD/OpenLane generated state and proprietary technology data
+flow/results/
+flow/logs/
+flow/reports/
+pdks/
+pdk/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini

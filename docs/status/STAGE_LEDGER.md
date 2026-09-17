@@ -1,0 +1,314 @@
+# Clef/NCA Accelerator Stage Ledger
+
+This file is the persistent authority for implementation-stage status. Chat history is not an implementation record. Update this ledger and `docs/requirements/REQUIREMENTS_TRACEABILITY.md` at the end of every stage.
+
+## Project guardrails
+
+- The guaranteed first release is a conventional fixed-weight Tower-of-Hanoi neural cellular automata (NCA) accelerator.
+- The NCA baseline is a controlled engineering ancestor of Clef. It is not autopoietic, closed to efficient cause (CEC), or Medium Rosen.
+- Full Clef is a later spatial, locally plastic, resource-limited, structurally reconfigurable research architecture. Claims about it must follow the claim ladder and be supported by interventions.
+- The FPGA is substrate; a future organism, if demonstrated, is the changing runtime organization of participating tiles, links, processes, and capacities.
+- The repository must not contain an explicit Hanoi solver in baseline RTL or semantic runtime labels for functions, coalitions, or repair roles.
+
+## Stage index
+
+| Stage | Scope | Status | Human gate |
+|---|---|---|---|
+| P00 | Bootstrap and governing context | **Complete** | None |
+| P01 | Platform and toolchain research | **Complete — G1 accepted** | G1 accepted |
+| P02 | Repository and reproducible scaffold | **Complete locally; private GitHub creation pending sign-in** | None |
+| P03 | Executable NCA specification | Not started | G2 |
+| P04 | Hanoi environment and oracle | Not started | None |
+| P05 | Software controls and NCA training | Not started | G3 |
+| P06 | Model freeze and manifest | Not started | None |
+| P07 | Fixed-point golden model | Not started | G4 |
+| P08 | RTL foundation | Not started | None |
+| P09 | Folded local-rule engine | Not started | G5 (compute portion) |
+| P10 | State memory and neighborhood | Not started | G5 (completion) |
+| P11 | Complete baseline NCA core | Not started | None |
+| P12 | Exact co-simulation and regression | Not started | None |
+| P13 | FPGA platform integration | Not started | None |
+| P14 | FPGA bring-up | Not started | G6 |
+| P15 | PPA and numerical optimization | Not started | None |
+| P16 | ASIC portability | Not started | G7 |
+| P17 | NCA physical implementation and release | Not started | None |
+| P18 | Clef transition specification | Not started | G8 and G9 |
+| P19 | Spatial Clef substrate | Not started | None |
+| P20 | Resource, eligibility, and plasticity | Not started | None |
+| P21 | Dynamic topology and persistence | Not started | None |
+| P22 | Continuous Hanoi coupling and closure experiments | Not started | None |
+| P23 | Clef optimization and bounded release | Not started | None |
+
+## P00 — Bootstrap
+
+### Status
+
+- **Complete** on 2026-09-17.
+- Branch/commit: unborn local branch `master`; repository has no commits.
+- Human gate: none.
+
+### Acceptance criteria
+
+- [x] Read the implementation program and P00 prompt completely.
+- [x] Read the project skill, project invariants, and stage contract completely.
+- [x] Read `audit/Clef_Background_Audit.md` completely as governing project background.
+- [x] Check for a repository-root `AGENTS.md` and a pre-existing stage ledger.
+- [x] Inspect repository files, Git state, existing code, tests, reports, ADRs, and uncommitted changes.
+- [x] Create a persistent stage ledger.
+- [x] Create requirements-to-evidence traceability.
+- [x] Create an ADR index and reusable ADR template.
+- [x] Do not implement accelerator logic or begin P01.
+- [x] Record P01 prerequisites, absent inputs, limitations, and observed validation results.
+
+### Repository state found
+
+- Git is initialized, but there are no commits and all present project files are untracked.
+- No repository-root `AGENTS.md` exists. `agent_setup/AGENTS.template.md` is available for the later repository scaffold.
+- No prior ledger, requirements matrix, ADRs, implementation code, RTL, verification suite, synthesis reports, or implementation measurements existed.
+- Prior research/background work does exist: the governing audit and its source inventories, the implementation package, proposal documents, extracted/rendered research material under `tmp/`, and audit/rendering helper scripts under `tools/`.
+- Those prior materials were preserved without modification.
+
+### Artifacts
+
+- `docs/status/STAGE_LEDGER.md`
+- `docs/requirements/REQUIREMENTS_TRACEABILITY.md`
+- `docs/decisions/README.md`
+- `docs/decisions/ADR-TEMPLATE.md`
+
+### Commands run and observed results
+
+| Purpose | Command | Result |
+|---|---|---|
+| Inspect required files | `Get-Item` and `Get-Content -Raw` over the implementation package and audit | Pass; all six user-listed governing files were present and read completely |
+| Inspect repository | `git status --short --branch`, `rg --files`, and recursive directory listings | Pass; unborn `master`, no commits, prior materials identified, no existing `docs/` tree |
+| Locate repository instructions | recursive search for `AGENTS.md` | Pass; no repository-root or nested `AGENTS.md` found before P00 creation |
+| Validate P00 artifacts | PowerShell existence/content checks recorded after creation | Pass; see validation result below |
+
+### Quantitative measurements
+
+- 24 implementation stages registered: P00–P23.
+- 4 persistent P00 documentation artifacts created.
+- 0 accelerator logic, model, RTL, testbench, board, or ASIC-flow files created.
+- 0 architectural decisions accepted; no ADR was required beyond establishing the template and index.
+
+### ADRs
+
+- None accepted or proposed in P00. Documentation templates do not select an accelerator architecture.
+
+### Deviations from plan
+
+- The P00 prompt asks to read repository `AGENTS.md`, but none exists. The supplied `agent_setup/AGENTS.template.md` was inspected and left for P02 rather than silently installing repository-wide instructions during P00.
+- No prior stage ledger existed to read; this file establishes it.
+
+### Known limitations and missing source materials
+
+- The background audit explicitly does not certify a complete reread or scientific validation of every historical source. Its §15 coverage gaps remain open.
+- Several source paths in `audit/source_index.md` point outside the repository (for example, the original archive under the user's Downloads directory); the audit and inventories are present, but the complete authoritative source corpus is not normalized into this repository.
+- The authoritative upstream executable NCA implementation, its exact version/commit, and its license/provenance package are not present. These become necessary for P03, not P01.
+- No selected FPGA board/family, acceptable proprietary tool policy, budget, license, repository visibility, ASIC target/PDK, or hardware inventory is recorded yet.
+- Current board availability, pricing, and tool support evidence is not local and must be obtained from current primary sources in P01.
+
+### Exact prerequisites for P01
+
+P01 may start only when the user explicitly requests P01. Its work must then:
+
+1. Preserve this P00 record and remain limited to research and the G1 decision packet.
+2. Use current primary-source evidence for board resources, I/O, debug support, price/availability, and tool capabilities.
+3. Elicit or clearly expose at G1 the unresolved user choices: repository visibility, project license, budget, board/family, and acceptable proprietary tools.
+4. Compare two or three complete FPGA/verification/ASIC toolchain stacks, including portability consequences and the fact that runtime-variable Clef topology does not inherently require FPGA partial reconfiguration.
+5. Produce an unaccepted G1 ADR and stop without purchasing hardware, creating external accounts, or committing to a platform.
+
+P01 is ready to be requested. The unresolved choices above are outputs of its gate packet rather than blockers to beginning its research.
+
+### Validation result
+
+P00 documentation validation passed. This is a documentation/bootstrap check only; no model, RTL, synthesis, or hardware test was applicable or run.
+
+## Next-stage boundary
+
+At P00 completion, the next permitted prompt was P01 and no platform work had begun.
+
+## P01 — Platform and toolchain gate
+
+### Status
+
+- **Complete; G1 accepted** on 2026-09-17.
+- Branch/commit: unborn local branch `master`; repository has no commits.
+- Human gate: **G1 accepted**, selecting repository visibility, initial licensing posture, budget, FPGA family/board, RTL/tool portability policy, and acceptable proprietary tools.
+- P02 is ready to be requested but has not begun.
+
+### Acceptance criteria
+
+- [x] Research current FPGA boards and toolchains using primary-source evidence.
+- [x] Compare two or three complete stacks for baseline delivery and later Clef work.
+- [x] Cover logic, DSP, BRAM/URAM, host connectivity, debug, cost/availability, portable SystemVerilog, and ASIC synthesis implications.
+- [x] Compare open and vendor verification/synthesis options and candidate ASIC flows.
+- [x] State explicitly that runtime-variable Clef topology does not inherently require FPGA partial reconfiguration.
+- [x] Prepare the complete G1 decision packet with evidence, schedule/risk, Clef consequences, portability consequences, and a recommendation.
+- [x] Create an unaccepted G1 ADR.
+- [x] Update the ledger and requirements traceability with observed results.
+- [x] Do not purchase hardware, create external accounts, select a platform before the user's decision, or begin P02.
+- [x] After the user's partial G1 decision, record DE1-SoC as the provisional platform without accepting the remaining G1 fields.
+- [x] Define measured capacity checkpoints, upgrade triggers, clustering caveats, and a non-destructive acquisition/bring-up sequence.
+- [x] Accept private-first GitHub visibility and a conservative all-rights-reserved posture until release review.
+- [x] Accept synthesizable SystemVerilog for the portable core, with Quartus/Cyclone V and Yosys/OpenROAD compatibility.
+- [x] Accept ADR-0001 and close G1 without creating a repository, installing tools, purchasing hardware, or beginning P02.
+
+### Artifacts
+
+- `docs/architecture/P01_G1_PLATFORM_TOOLCHAIN_PACKET.md`
+- `docs/architecture/DE1_SOC_PROVISIONAL_PLATFORM_AND_BRINGUP.md`
+- `docs/decisions/ADR-0001-platform-toolchain-and-repository-policy.md` (accepted)
+- `docs/decisions/README.md` (ADR index updated)
+- `docs/requirements/REQUIREMENTS_TRACEABILITY.md` (P01 evidence added)
+- `docs/status/STAGE_LEDGER.md` (this record)
+
+### Commands run and observed results
+
+| Purpose | Command/tool | Result |
+|---|---|---|
+| Re-read stage governance | `Get-Content -Raw` on skill, invariants, stage contract, and ledger | Pass; G1 identified before research |
+| Inspect repository state | `git status --short --branch` plus recursive docs/report/test/ADR listing | Pass; P00 artifacts preserved; no implementation or tests found |
+| Check host tools | PowerShell `Get-Command` and version probes | Git 2.53.0.windows.3 found; Python, Verilator, Yosys, nextpnr-ecp5, Icarus, Vivado, and Quartus not found on `PATH` |
+| Current primary-source research | Web queries and direct-source review for AMD, Digilent, Terasic, Altera, Lattice, Verilator, cocotb, YosysHQ, OpenROAD, SkyWater, Synopsys, and Cadence | Pass; source URLs and retrieval date retained in G1 packet |
+| Validate P01 documentation | PowerShell artifact/heading/link/status/scope checks | First run failed because its broad file filter counted the pre-existing `audit_sources.py`; corrected P01/docs-scoped run passed with 27 unique source URLs and 0 implementation files under `docs/` |
+| Research DE1-SoC amendment | Current Terasic board resources, then-available official rev. F/G manual v2.0.4, Altera Cyclone V resource/tool/licensing documentation, and Cornell HPS/Linux notes | Pass; board capacity, current Quartus support, revision-sensitive legacy examples, and lab workflow recorded; subsequently reconciled against the user-supplied rev. E manual below |
+| Record partial G1 decision | Updated G1 packet, ADR-0001, DE1-SoC guide, ledger, ADR index, and traceability | Pass; provisional board accepted without beginning P02 or accepting unrelated G1 fields |
+| Validate DE1-SoC amendment | PowerShell existence/required-section checks plus `rg` scope and consistency scan | First status check failed because it required `DE1-SoC` on the ADR status line rather than anywhere in the accepted decision; corrected content-aware check passed for ADR, ledger, packet, and traceability, with all required guide sections present and 0 files in future P02+ implementation directories |
+| Reconcile supplied rev. E manual | `pypdf` metadata/full-page text scan, targeted extraction, SHA-256, `pypdfium2` rendering, and visual review of PDF pages 8, 13, 14, and 102 | Pass; 115 pages/128,865 extracted characters inspected programmatically; connector layout, SW10/MSEL table, JTAG/flash distinction, and HPS-FPGA setup visually confirmed; guide updated for rev. E and temporary page renders removed after review |
+| Accept G1 and close P01 | Updated ADR-0001, G1 packet, DE1-SoC guide, ADR index, ledger, and traceability; ran PowerShell content assertions plus `rg` stale-status/scope checks | Pass; 12 decision/status assertions passed, no stale gate language remained, no `LICENSE` was created, and 0 P02+ implementation files were present |
+
+### Quantitative measurements
+
+- 3 shortlisted complete FPGA stacks compared.
+- 1 additional fully open FPGA flow considered but not shortlisted as the sole platform.
+- Board list prices observed: $249 KV260 plus $25 official supply; $577 Nexys Video; $225 DE10-Nano ($190 academic); prices exclude tax/shipping and are not purchase quotes.
+- 3 FPGA implementation lanes compared: Vivado, Quartus, and Yosys/nextpnr/Trellis.
+- 4 common open verification components assessed: Verilator, cocotb, SymbiYosys, and Yosys.
+- 2 ASIC-flow classes assessed: open exploratory OpenROAD/public-PDK flow and commercial/foundry signoff flow.
+- 27 unique source URLs retained in the G1 packet.
+- 0 synthesis, simulation, implementation, power, timing, or hardware measurements run because no RTL or model exists, the lab board has not been physically inspected, and the accepted toolchain has not been installed.
+- DE1-SoC planning baseline added: 85K logic elements/32,070 ALMs, 87 variable-precision DSP blocks/174 18x18 multipliers, 3,970 Kbit M10K plus 480 Kbit MLAB, 1 GB HPS DDR3, and 64 MB FPGA SDRAM.
+- 1 human-gate ADR accepted.
+- 0 external repositories created, 0 tools installed, 0 hardware purchases made, and 0 P02 implementation files created.
+
+### Final G1 decision
+
+- **Accepted platform field:** school-provided DE1-SoC as the provisional baseline development/synthesis target, with a measured re-evaluation at G5 and before P13.
+- **Accepted budget/tool fields:** $0 initial FPGA hardware spending and no-cost Quartus allowed; paid tools and hardware purchases remain unauthorized.
+- **Deferred:** any larger FPGA purchase, multi-board cluster, final baseline board, and full-Clef physical platform.
+- **Accepted RTL/portability:** synthesizable SystemVerilog core shared by Quartus and the open Yosys/OpenROAD ASIC exploration lane; technology-specific resources remain in wrappers.
+- **Accepted repository visibility:** private GitHub initially.
+- **Accepted initial licensing posture:** all rights reserved during private development; no open-source license or public release until an institutional/provenance/patent/claim review approves it.
+
+### ADRs
+
+- `ADR-0001` is **Accepted**. No platform-specific implementation has begun.
+
+### Deviations from plan
+
+- The user requested completion without naming an open-source license. The reversible, rights-preserving default is all rights reserved during private development. This grants no public reuse rights and must be revisited before publication.
+
+### Known limitations
+
+- Exact board fit cannot be established before the operator graph, grid, numerical widths, and microarchitecture are frozen and synthesized in later stages.
+- Price and stock evidence is time-sensitive and must be rechecked before any purchase.
+- Vendor tools and open HDL tools were not available on the current `PATH`; no implementation or license behavior was tested locally.
+- The open SKY130 PDK is explicitly an experimental preview, so the open ASIC path is for portability and comparative evidence, not foundry signoff.
+- Repository licensing is a policy recommendation, not legal advice; institutional and upstream-source obligations remain unknown.
+- The accepted all-rights-reserved posture is not a substitute for institutional or legal review.
+- The exact lab board revision, supplied accessories, supported Quartus release, HPS image, permissions, network policy, and availability have not yet been physically inspected.
+- The supplied manual is rev. E v1.2.2 and resides outside the repository in the user's Downloads directory; its checksum is recorded, but it was not copied into the repository. The actual lab board revision still must be matched before following revision-sensitive steps.
+
+### G1 outcome
+
+- G1 is accepted and no additional P01 decision is required.
+- The repository remains private and all rights reserved until a later accepted release/licensing decision.
+- Open ASIC compatibility means Yosys/OpenROAD portability and exploratory PPA checks; it does not select a final PDK or claim foundry signoff.
+
+### Next-stage prerequisites
+
+- P02 may begin only when the user explicitly requests it.
+- P02 must create a private-first scaffold, use `.sv` for RTL, configure Quartus and Yosys/OpenROAD compatibility boundaries, and preserve all-rights-reserved status without adding an open-source license.
+- External GitHub repository creation remains an action for P02 and requires the user's P02 request plus available authenticated tooling.
+- Hardware purchase remains unauthorized unless separately justified and approved.
+
+P02 has **not** begun. No hardware was purchased, no external account or repository was created, no tool was installed, and no platform-specific source or constraints were added.
+
+## P02 — Repository and reproducible scaffold
+
+### Status
+
+- **Complete locally** on 2026-09-17.
+- Branch: `codex/p02-repository-scaffold` requested; local Git metadata operations required sandbox escalation and are recorded below.
+- Human gate: none.
+- External status: private GitHub repository creation could not be performed because neither GitHub CLI/token nor a signed-in GitHub browser session was available. The one remaining external step is listed below.
+
+### Acceptance criteria
+
+- [x] Create the accepted private-first, all-rights-reserved repository scaffold.
+- [x] Add repository instructions, ignore/attribute rules, formatting/lint configuration, dependency locking, documentation skeleton, and artifact-retention policy.
+- [x] Incorporate the complete implementation package so later stages remain file-governed.
+- [x] Create separate portable-core, FPGA-wrapper, ASIC-wrapper, board-integration, FPGA-flow, and ASIC-flow boundaries.
+- [x] Add one local/CI smoke entry point and run its scaffold and reproducibility checks.
+- [x] Preserve the P00 ledger, traceability matrix, and P01 ADR system.
+- [x] Add no NCA model, SystemVerilog behavior, board logic, or later-stage implementation.
+- [ ] Create and push the private GitHub repository; authenticated GitHub tooling/session was unavailable.
+
+### Artifacts
+
+- Repository policy: `AGENTS.md`, `README.md`, `LICENSE`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.verible-verilog-format`, and `pyproject.toml`.
+- Reproducibility: `requirements/ci.lock`, `config/toolchains.toml`, `governance/implementation-package.sha256`, and `scripts/{check_scaffold.py,check_reproducibility.py,run_smoke.py}`.
+- CI: `.github/workflows/smoke.yml`.
+- Retention policy: `docs/artifacts/RETENTION_POLICY.md` and `artifacts/README.md`.
+- Structural boundaries: `models/`, `training/`, `software/`, `sim/`, `tests/`, `rtl/core/`, `rtl/wrappers/{fpga,asic}/`, `rtl/boards/de1_soc/`, `flows/fpga/quartus/de1_soc/`, `flows/asic/openroad/`, and `third_party/`.
+- Governing package retained verbatim: `agent_setup/`.
+
+### Commands run and observed results
+
+| Purpose | Command/tool | Result |
+|---|---|---|
+| Inspect P02 inputs and repository | `Get-Content -Raw`, `rg --files`, recursive file listings, `git status --short --branch`, Git configuration/tool probes | Pass; P00/P01 artifacts and prior project files preserved; repository had no commits; GitHub CLI/token and HDL/vendor tools were absent |
+| Protect governing package | SHA-256 over all six files under `agent_setup/` | Pass; six hashes recorded in `governance/implementation-package.sha256` |
+| Create scaffold | `apply_patch` | Pass; policy, structural, CI, smoke, and retention files created without NCA/RTL behavior |
+| Run local smoke gate | bundled Python 3.12.14: `python scripts/run_smoke.py` | Pass; scaffold and reproducibility checks both passed |
+| Check GitHub authorization | GitHub CLI/token probes plus background navigation to `https://github.com/new` | Blocked externally; CLI/token absent and GitHub redirected to its sign-in page |
+| Audit stage boundary | `rg --files -g '*.sv' -g '*.svh'` and scaffold check | Pass; zero RTL source files and no NCA model were created |
+
+### Quantitative measurements
+
+- 16 required scaffold files checked.
+- 14 required structural directories checked.
+- 6 governing implementation-package files protected by SHA-256.
+- 0 third-party Python dependencies in the P02 smoke environment.
+- 0 SystemVerilog source files, NCA models, board logic files, synthesis runs, or hardware measurements.
+- 1 CI workflow using the same smoke entry point as local validation.
+- 1 external setup item remains: create a private GitHub repository and push this branch after authentication.
+
+### ADRs
+
+- No new ADR was required. P02 implements accepted `ADR-0001` without changing its platform, portability, visibility, or rights policy.
+
+### Deviations from plan
+
+- The accepted GitHub repository could not be created because the available browser was signed out and no authenticated CLI/token existed. P02 explicitly permits a complete local Git repository plus one missing external step in this condition.
+- The P02 CI environment intentionally has no third-party Python packages. Its lock file records an empty dependency set; HDL/model dependencies will be pinned only when their authorized stages introduce them.
+
+### Known limitations
+
+- The GitHub Actions workflow is locally syntax/content checked but has not run on GitHub because no remote exists.
+- Quartus, Verilator, cocotb, Yosys, SymbiYosys, and OpenROAD are policy selections or later-stage dependencies, not installed or validated in P02.
+- The all-rights-reserved notice is a conservative project posture, not legal advice or a substitute for institutional/provenance review.
+- Exact lab board revision, Quartus build, driver, HPS image, permissions, and access rules still require physical/lab confirmation before platform bring-up.
+
+### Single missing external step
+
+Sign in to GitHub, create an empty private repository named `clef-nca-accelerator`, and push local branch `codex/p02-repository-scaffold` as its initial branch. Do not initialize the remote with a README, `.gitignore`, or license because those already exist locally.
+
+### Next-stage prerequisites
+
+- P03 may begin only after the user explicitly requests it.
+- Before importing an upstream NCA implementation in P03, identify an immutable revision and verify its provenance/license; keep it isolated under `third_party/`.
+- Do not add RTL behavior before the authorized RTL stages.
+
+P02 created no NCA model or RTL behavior and did not begin P03.
