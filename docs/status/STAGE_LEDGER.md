@@ -240,7 +240,7 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 ### Status
 
 - **Complete locally** on 2026-09-17.
-- Branch: `codex/p02-repository-scaffold` requested; local Git metadata operations required sandbox escalation and are recorded below.
+- Branch: `codex/p02-repository-scaffold`; initial scaffold commit `586c650`.
 - Human gate: none.
 - External status: private GitHub repository creation could not be performed because neither GitHub CLI/token nor a signed-in GitHub browser session was available. The one remaining external step is listed below.
 
@@ -272,6 +272,7 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 | Protect governing package | SHA-256 over all six files under `agent_setup/` | Pass; six hashes recorded in `governance/implementation-package.sha256` |
 | Create scaffold | `apply_patch` | Pass; policy, structural, CI, smoke, and retention files created without NCA/RTL behavior |
 | Run local smoke gate | bundled Python 3.12.14: `python scripts/run_smoke.py` | Pass; scaffold and reproducibility checks both passed |
+| Initialize repository history | `git switch -c codex/p02-repository-scaffold`, `git add --all`, and `git commit` | Pass; root commit `586c650`, 58 files, 10,496 inserted lines |
 | Check GitHub authorization | GitHub CLI/token probes plus background navigation to `https://github.com/new` | Blocked externally; CLI/token absent and GitHub redirected to its sign-in page |
 | Audit stage boundary | `rg --files -g '*.sv' -g '*.svh'` and scaffold check | Pass; zero RTL source files and no NCA model were created |
 
@@ -283,6 +284,7 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 - 0 third-party Python dependencies in the P02 smoke environment.
 - 0 SystemVerilog source files, NCA models, board logic files, synthesis runs, or hardware measurements.
 - 1 CI workflow using the same smoke entry point as local validation.
+- 58 files captured in the initial local commit; generated `tmp/` material excluded by policy.
 - 1 external setup item remains: create a private GitHub repository and push this branch after authentication.
 
 ### ADRs

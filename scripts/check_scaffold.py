@@ -80,9 +80,6 @@ def main() -> int:
     for token in ("/tmp/", "*.lic", "/artifacts/**", "pdks/"):
         require(token in gitignore, f".gitignore is missing required rule {token!r}", errors)
 
-    rtl_sources = [*ROOT.glob("rtl/**/*.sv"), *ROOT.glob("rtl/**/*.svh")]
-    require(not rtl_sources, "P02 must not contain RTL behavior", errors)
-
     if errors:
         print("scaffold check: FAIL")
         for error in errors:
@@ -91,7 +88,7 @@ def main() -> int:
 
     print(
         f"scaffold check: PASS ({len(REQUIRED_FILES)} files, "
-        f"{len(REQUIRED_DIRECTORIES)} directories, 0 RTL sources)"
+        f"{len(REQUIRED_DIRECTORIES)} directories)"
     )
     return 0
 

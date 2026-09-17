@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import sys
+import tomllib
 from pathlib import Path
 
 
@@ -23,6 +24,14 @@ def sha256(path: Path) -> str:
 def main() -> int:
     errors: list[str] = []
     checked = 0
+
+    for relative in ("pyproject.toml", "config/toolchains.toml"):
+        try:
+            with (ROOT / relative).open("rb") as stream:
+                tomllib.load(stream)
+        except (OSError, tomllib.TOMLDecodeError) as exc:
+            errors.append(f"invalid TOML in {relative}: {exc}")
+
     for line_number, line in enumerate(MANIFEST.read_text(encoding="utf-8").splitlines(), 1):
         if not line or line.startswith("#"):
             continue

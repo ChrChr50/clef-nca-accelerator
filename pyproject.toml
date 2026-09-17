@@ -1,7 +1,3 @@
-[build-system]
-requires = []
-build-backend = ""
-
 [project]
 name = "clef-nca-accelerator"
 version = "0.0.0"
