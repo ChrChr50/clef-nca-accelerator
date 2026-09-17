@@ -16,7 +16,7 @@ This file is the persistent authority for implementation-stage status. Chat hist
 |---|---|---|---|
 | P00 | Bootstrap and governing context | **Complete** | None |
 | P01 | Platform and toolchain research | **Complete — G1 accepted** | G1 accepted |
-| P02 | Repository and reproducible scaffold | **Complete locally; private GitHub creation pending sign-in** | None |
+| P02 | Repository and reproducible scaffold | **Complete** | None |
 | P03 | Executable NCA specification | Not started | G2 |
 | P04 | Hanoi environment and oracle | Not started | None |
 | P05 | Software controls and NCA training | Not started | G3 |
@@ -239,10 +239,10 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 
 ### Status
 
-- **Complete locally** on 2026-09-17.
-- Branch: `codex/p02-repository-scaffold`; initial scaffold commit `586c650`.
+- **Complete** on 2026-09-17.
+- Branch: `codex/p02-repository-scaffold`; initial scaffold commit `586c650`; canonical-layout commit `343bc51`; hosted-CI update commit `d59d900`.
 - Human gate: none.
-- External status: private GitHub repository creation could not be performed because neither GitHub CLI/token nor a signed-in GitHub browser session was available. The one remaining external step is listed below.
+- External status: private repository created at `https://github.com/ChrChr50/clef-nca-accelerator`; branch pushed and hosted smoke CI verified.
 
 ### Acceptance criteria
 
@@ -253,7 +253,7 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 - [x] Add one local/CI smoke entry point and run its scaffold and reproducibility checks.
 - [x] Preserve the P00 ledger, traceability matrix, and P01 ADR system.
 - [x] Add no NCA model, SystemVerilog behavior, board logic, or later-stage implementation.
-- [ ] Create and push the private GitHub repository; authenticated GitHub tooling/session was unavailable.
+- [x] Create and push the private GitHub repository after authenticated access became available.
 
 ### Artifacts
 
@@ -274,9 +274,12 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 | Create scaffold | `apply_patch` | Pass; policy, structural, CI, smoke, and retention files created without NCA/RTL behavior |
 | Run local smoke gate | bundled Python 3.12.14: `python scripts/run_smoke.py` | Pass; scaffold and reproducibility checks both passed |
 | Initialize repository history | `git switch -c codex/p02-repository-scaffold`, `git add --all`, and `git commit` | Pass; root commit `586c650`, 58 files, 10,496 inserted lines |
-| Check GitHub authorization | GitHub CLI/token probes plus background navigation to `https://github.com/new` | Blocked externally; CLI/token absent and GitHub redirected to its sign-in page |
+| Check GitHub authorization | GitHub CLI/token probes plus background navigation to `https://github.com/new` | Initial check found no CLI/token and a signed-out browser; resolved after the user authenticated the browser session |
 | Audit stage boundary | `rg --files -g '*.sv' -g '*.svh'` and scaffold check | Pass; zero RTL source files and no NCA model were created |
 | Correct canonical source layout | `apply_patch`, followed by `python scripts/run_smoke.py` and exact-directory assertions | Pass; ambiguous P02 placeholders replaced by the ten requested top-level source directories; support/governance directories retained |
+| Create private GitHub repository | Authenticated GitHub web UI | Pass; empty private repository `ChrChr50/clef-nca-accelerator` created without generated files |
+| Connect and push remote | `git remote add origin https://github.com/ChrChr50/clef-nca-accelerator.git` and `git push --set-upstream origin codex/p02-repository-scaffold` | Pass; local branch tracks its private GitHub branch |
+| Verify hosted smoke CI | GitHub Actions run `35280904093` at commit `d59d900` | Pass; `repository-smoke` completed successfully in 6 seconds, total run 9 seconds, with no annotation warning shown |
 
 ### Quantitative measurements
 
@@ -287,7 +290,8 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 - 0 SystemVerilog source files, NCA models, board logic files, synthesis runs, or hardware measurements.
 - 1 CI workflow using the same smoke entry point as local validation.
 - 58 files captured in the initial local commit; generated `tmp/` material excluded by policy.
-- 1 external setup item remains: create a private GitHub repository and push this branch after authentication.
+- 1 private GitHub repository created, 1 branch pushed, and 1 clean hosted smoke run verified.
+- 0 external P02 setup items remain.
 
 ### ADRs
 
@@ -295,19 +299,20 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 
 ### Deviations from plan
 
-- The accepted GitHub repository could not be created because the available browser was signed out and no authenticated CLI/token existed. P02 explicitly permits a complete local Git repository plus one missing external step in this condition.
+- GitHub was initially unavailable because the browser was signed out and no CLI/token existed. After the user authenticated, the private repository was created and the branch was pushed.
+- The first hosted run passed but warned that `actions/checkout@v4` and `actions/setup-python@v5` used deprecated Node.js 20. They were upgraded to the current official Node.js 24-compatible `@v7` majors; the follow-up hosted run passed without that annotation.
 - The P02 CI environment intentionally has no third-party Python packages. Its lock file records an empty dependency set; HDL/model dependencies will be pinned only when their authorized stages introduce them.
 
 ### Known limitations
 
-- The GitHub Actions workflow is locally syntax/content checked but has not run on GitHub because no remote exists.
+- Hosted CI verifies only the repository scaffold and governance/reproducibility contract; HDL/model tests do not yet exist and were not run.
 - Quartus, Verilator, cocotb, Yosys, SymbiYosys, and OpenROAD are policy selections or later-stage dependencies, not installed or validated in P02.
 - The all-rights-reserved notice is a conservative project posture, not legal advice or a substitute for institutional/provenance review.
 - Exact lab board revision, Quartus build, driver, HPS image, permissions, and access rules still require physical/lab confirmation before platform bring-up.
 
-### Single missing external step
+### External completion
 
-Sign in to GitHub, create an empty private repository named `clef-nca-accelerator`, and push local branch `codex/p02-repository-scaffold` as its initial branch. Do not initialize the remote with a README, `.gitignore`, or license because those already exist locally.
+The repository is private at `https://github.com/ChrChr50/clef-nca-accelerator`. The P02 branch tracks `origin/codex/p02-repository-scaffold`, and GitHub Actions smoke run `35280904093` passed. No external P02 step remains.
 
 ### Next-stage prerequisites
 
