@@ -261,7 +261,8 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 - Reproducibility: `requirements/ci.lock`, `config/toolchains.toml`, `governance/implementation-package.sha256`, and `scripts/{check_scaffold.py,check_reproducibility.py,run_smoke.py}`.
 - CI: `.github/workflows/smoke.yml`.
 - Retention policy: `docs/artifacts/RETENTION_POLICY.md` and `artifacts/README.md`.
-- Structural boundaries: `models/`, `training/`, `software/`, `sim/`, `tests/`, `rtl/core/`, `rtl/wrappers/{fpga,asic}/`, `rtl/boards/de1_soc/`, `flows/fpga/quartus/de1_soc/`, `flows/asic/openroad/`, and `third_party/`.
+- Canonical source layout: `reference/`, `training/`, `model_export/`, `rtl/`, `tb/`, `sw/`, `boards/`, `flows/`, `experiments/`, and `docs/`.
+- Additional boundaries: `tests/`, `rtl/core/`, `rtl/wrappers/{fpga,asic}/`, `boards/de1_soc/`, `flows/fpga/quartus/de1_soc/`, `flows/asic/openroad/`, and `third_party/`.
 - Governing package retained verbatim: `agent_setup/`.
 
 ### Commands run and observed results
@@ -275,11 +276,12 @@ P02 has **not** begun. No hardware was purchased, no external account or reposit
 | Initialize repository history | `git switch -c codex/p02-repository-scaffold`, `git add --all`, and `git commit` | Pass; root commit `586c650`, 58 files, 10,496 inserted lines |
 | Check GitHub authorization | GitHub CLI/token probes plus background navigation to `https://github.com/new` | Blocked externally; CLI/token absent and GitHub redirected to its sign-in page |
 | Audit stage boundary | `rg --files -g '*.sv' -g '*.svh'` and scaffold check | Pass; zero RTL source files and no NCA model were created |
+| Correct canonical source layout | `apply_patch`, followed by `python scripts/run_smoke.py` and exact-directory assertions | Pass; ambiguous P02 placeholders replaced by the ten requested top-level source directories; support/governance directories retained |
 
 ### Quantitative measurements
 
 - 16 required scaffold files checked.
-- 14 required structural directories checked.
+- 20 required structural directories checked, including all 10 canonical top-level source directories.
 - 6 governing implementation-package files protected by SHA-256.
 - 0 third-party Python dependencies in the P02 smoke environment.
 - 0 SystemVerilog source files, NCA models, board logic files, synthesis runs, or hardware measurements.

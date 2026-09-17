@@ -14,6 +14,21 @@ The provisional FPGA platform is the school-provided Terasic DE1-SoC. The techno
 
 Only the stage explicitly requested by the user may be executed. P02 establishes this scaffold; it contains no NCA model or RTL behavior.
 
+## Source layout
+
+- `reference/` — executable floating-point and fixed-point specifications.
+- `training/` — training and evaluation configuration.
+- `model_export/` — frozen model manifests, tensors, checksums, and validators.
+- `rtl/` — portable core and technology-wrapper interfaces.
+- `tb/` — HDL tests, co-simulation, formal harnesses, and fixtures.
+- `sw/` — host environment, drivers, and control software.
+- `boards/` — board-specific integration, including the provisional DE1-SoC.
+- `flows/` — reproducible FPGA and ASIC build flows.
+- `experiments/` — experiment specifications and concise result manifests.
+- `docs/` — architecture, decisions, requirements, status, and evidence policy.
+
+Repository-level smoke scripts remain under `scripts/`; `tests/` is reserved for non-HDL project tests. Generated outputs belong under ignored `artifacts/` paths.
+
 ## P02 smoke check
 
 From the repository root with Python 3.12:
