@@ -25,6 +25,7 @@ secrets/
 
 # Generated research and document intermediates
 /tmp/
+/self-organized-control/
 *.tmp
 *.bak
 

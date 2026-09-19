@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the local and CI P02 smoke gate."""
+"""Run the repository scaffold and reproducibility smoke gate."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ def main() -> int:
         result = subprocess.run([sys.executable, check], cwd=ROOT, check=False)
         if result.returncode:
             return result.returncode
-    print("P02 smoke gate: PASS")
+    print("repository smoke gate: PASS")
     return 0
 
 

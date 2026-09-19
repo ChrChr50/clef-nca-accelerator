@@ -13,7 +13,7 @@ Use 24 stage prompts, numbered P00 through P23:
 1. P00 — Bootstrap the implementation task and load governing context.
 2. P01 — Research and select repository, FPGA, HDL, verification, and ASIC toolchains.
 3. P02 — Create the GitHub repository and reproducible project scaffold.
-4. P03 — Lock the executable NCA reference model and operator graph.
+4. P03 — Reproduce the original paper’s NCA in Python, validate its reported behavior, and lock its executable operator graph.
 5. P04 — Implement and exhaustively test the Hanoi environment and oracle.
 6. P05 — Establish software controls and train the floating-point Hanoi NCA.
 7. P06 — Freeze the model and generate the complete machine-readable specification.

@@ -1,5 +1,4 @@
-# P02 smoke and reproducibility checks intentionally use only Python 3.12's
-# standard library. There are no third-party Python packages to resolve.
-#
-# Future stages must add exact versions and integrity hashes before importing
-# third-party packages into the reproducible environment.
+# P03 clean-room reference runtime.
+numpy==2.3.5 \
+    --hash=sha256:0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28 \
+    --hash=sha256:86945f2ee6d10cdfd67bcb4069c1662dd711f7e2a4343db5cecec06b87cf31aa

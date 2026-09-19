@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check governance integrity and the zero-dependency P02 execution contract."""
+"""Check governance integrity and the pinned Python execution contract."""
 
 from __future__ import annotations
 
@@ -54,8 +54,14 @@ def main() -> int:
         for line in (ROOT / "requirements/ci.lock").read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.lstrip().startswith("#")
     ]
-    if lock_lines:
-        errors.append("P02 CI lock unexpectedly contains third-party dependencies")
+    lock_text = " ".join(lock_lines)
+    required_lock_tokens = (
+        "numpy==2.3.5",
+        "sha256:0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+        "sha256:86945f2ee6d10cdfd67bcb4069c1662dd711f7e2a4343db5cecec06b87cf31aa",
+    )
+    if not all(token in lock_text for token in required_lock_tokens):
+        errors.append("CI lock is missing the pinned NumPy version or wheel hashes")
 
     workflow = (ROOT / ".github/workflows/smoke.yml").read_text(encoding="utf-8")
     if "python scripts/run_smoke.py" not in workflow:
@@ -74,7 +80,7 @@ def main() -> int:
 
     print(
         f"reproducibility check: PASS ({checked} governance hashes, "
-        "0 third-party Python dependencies, Python 3.12)"
+        "NumPy 2.3.5 locked, Python 3.12)"
     )
     return 0
 

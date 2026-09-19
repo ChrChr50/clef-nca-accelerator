@@ -92,3 +92,18 @@ P00 establishes documentation evidence only. No entry above should be read as ev
 | P02-006 | Isolate portable core, FPGA technology, ASIC technology, board, and flow boundaries. | `STAGE_PROMPTS.md`, P02; BASE-006 | Canonical `reference/`, `training/`, `model_export/`, `rtl/`, `tb/`, `sw/`, `boards/`, `flows/`, `experiments/`, and `docs/` layout; `config/toolchains.toml` | Verified structurally |
 | P02-007 | Keep generated, large, secret, licensed, and proprietary technology artifacts out of Git while retaining concise evidence. | Stage contract; `STAGE_PROMPTS.md`, P02 | `docs/artifacts/RETENTION_POLICY.md`; `.gitignore`; `artifacts/README.md` | Verified at policy/scaffold level |
 | P02-008 | Create the private GitHub repository only when authenticated authorization/tooling is available; otherwise provide one missing external step. | `STAGE_PROMPTS.md`, P02 | Authenticated creation of private `ChrChr50/clef-nca-accelerator`; tracked remote branch; hosted run `35280904093` | Verified |
+
+## P03 original-NCA reproduction requirements
+
+| ID | Requirement | Source | Evidence | Status |
+|---|---|---|---|---|
+| P03-001 | Preserve an isolated original-paper Python reference before any task adaptation. | Revised P03 prompt | `reference/original_nca/`; manifest test rejects task-specific content | Verified |
+| P03-002 | Pin authoritative source revision, dependencies, environment, seeds, checkpoints, and license; record unavailable data. | Revised P03 prompt | `provenance.json`, `environment.lock.json`, `checkpoint_hashes.json`, `PROVENANCE.md` | Verified; historical dependency versions/seeds and complete license grant explicitly unavailable |
+| P03-003 | Match local update, full step, readout, and fixed-checkpoint rollout at declared exact comparison points. | Revised P03 prompt | `golden/golden_vectors.json`; `test_core.py`; `verify_upstream.py`; exact report | Verified in pinned NumPy runtime with explicit cross-backend tolerance boundary |
+| P03-004 | Attempt empirical longevity, noise, deletion, and damage reproduction with distributions/tolerances. | Revised P03 prompt; paper Tables 1-2 | `run_empirical.py`; `P03_EMPIRICAL_REPRODUCTION.md` | Verified as bounded attempt; exact paper replication unavailable and not claimed |
+| P03-005 | Reproduce documented curriculum, pool behavior, and 50-60 recurrent schedule where executable evidence confirms them. | Revised P03 prompt | `training_contract.py`; unit tests; manifest training/schedule sections | Verified; executable range is 50-59 |
+| P03-006 | Resolve all paper/executable operator and semantic discrepancies. | Revised P03 prompt | `DISCREPANCIES.md`; `operator_manifest.json` | Verified; unresolved historical facts remain labeled gaps |
+| P03-007 | Retain a reproducible environment lock and CI test path. | Revised P03 prompt | `requirements/original_nca.lock`, `requirements/ci.lock`, workflow, `environment.lock.json` | Verified for clean-room environment; historical environment unavailable |
+| P03-008 | Preserve upstream license boundaries and do not silently redistribute ambiguous artifacts. | P02 retention policy; revised P03 prompt | `.gitignore`; provenance license record; upstream verifier reads local clone | Verified |
+| P03-009 | Prepare G2 with immutable original contract and explicit six-action, bounded variable-disk differences. | G2 table; revised P03 prompt | G2 packet; proposed ADR-0002 | Ready for human decision; not accepted |
+| P03-010 | Do not begin P04 or task-specific training before G2 acceptance. | Revised P03 prompt | Scope audit; no adapter/environment/oracle/training artifacts | Verified |

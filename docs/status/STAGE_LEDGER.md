@@ -17,7 +17,7 @@ This file is the persistent authority for implementation-stage status. Chat hist
 | P00 | Bootstrap and governing context | **Complete** | None |
 | P01 | Platform and toolchain research | **Complete — G1 accepted** | G1 accepted |
 | P02 | Repository and reproducible scaffold | **Complete** | None |
-| P03 | Executable NCA specification | Not started | G2 |
+| P03 | Exact original NCA reproduction | **Implementation complete - G2 pending** | G2 pending |
 | P04 | Hanoi environment and oracle | Not started | None |
 | P05 | Software controls and NCA training | Not started | G3 |
 | P06 | Model freeze and manifest | Not started | None |
@@ -321,3 +321,114 @@ The repository is private at `https://github.com/ChrChr50/clef-nca-accelerator`.
 - Do not add RTL behavior before the authorized RTL stages.
 
 P02 created no NCA model or RTL behavior and did not begin P03.
+
+## P03 - Exact original NCA reproduction and G2
+
+### Status
+
+- **Implementation complete; stopped at G2** on 2026-09-19.
+- Branch: `codex/p03-original-nca-reproduction`.
+- Human gate: **G2 pending user acceptance** of ADR-0002 and the bounded
+  observation/action option. P04 has not begun.
+
+### Acceptance criteria
+
+- [x] Read the current ledger, accepted ADR-0001, stage prompt, project skill,
+  invariants, and stage contract before implementation.
+- [x] Inspect the complete attached 14-page paper, including rendered figures,
+  tables, and algorithms.
+- [x] Pin the authoritative local upstream revision, source artifacts,
+  checkpoints, environment evidence, seeds, and license evidence or explicit gaps.
+- [x] Create an isolated clean-room Python reference under
+  `reference/original_nca/` with no Hanoi behavior.
+- [x] Lock executable shapes, parameters, padding, activation, mask, I/O,
+  readout, persistence, reset, damage, DQN, curriculum/pool, and recurrent schedule.
+- [x] Add exact operator tests and fixed synthetic and checkpoint golden vectors.
+- [x] Attempt the principal empirical CartPole conditions and report bounded
+  distributions and historical-reproduction blockers without claiming bitwise
+  stochastic equivalence.
+- [x] Add a reproducible environment lock and CI coverage.
+- [x] Update traceability, ADR index, governance hashes, and this ledger.
+- [x] Prepare an unaccepted G2 packet and ADR; do not begin P04 or training.
+
+### Artifacts
+
+- Clean-room package: `reference/original_nca/{core.py,cartpole.py,experiment.py,training_contract.py}`.
+- Machine-readable contract: `reference/original_nca/operator_manifest.json`.
+- Provenance and locks: `provenance.json`, `checkpoint_hashes.json`,
+  `environment.lock.json`, `requirements/original_nca.lock`, and updated
+  `requirements/ci.lock`.
+- Exact evidence: `reference/original_nca/golden/golden_vectors.json`, unit tests,
+  generation tool, and upstream verifier.
+- Reports: `PROVENANCE.md`, `DISCREPANCIES.md`,
+  `docs/verification/P03_EXACT_REPRODUCTION.md`, and
+  `docs/verification/P03_EMPIRICAL_REPRODUCTION.md`.
+- Gate: `docs/architecture/P03_G2_OPERATOR_AND_HANOI_CONTRACT_PACKET.md` and
+  proposed `docs/decisions/ADR-0002-original-nca-and-hanoi-interface.md`.
+
+### Commands run and observed results
+
+| Purpose | Command/tool | Result |
+|---|---|---|
+| Read paper | `pypdf` full 14-page extraction; Poppler render at 100 dpi; visual contact-sheet and detailed page review | Pass; equations, architecture, tables, figures, and algorithms inspected; PDF SHA-256 pinned |
+| Audit upstream | `git log/status/remote`, full file inventory, notebook cell/metadata extraction, source inspection, archive listing, and SHA-256 scans | Pass; clean local clone at `8c85be1`; 13 source artifacts and 12 checkpoint files/manifests pinned; no license file found |
+| Generate vectors | `python reference/original_nca/tools/generate_golden.py --upstream self-organized-control` | Pass; synthetic plus 3 shipped checkpoint cases generated |
+| Unit regressions | `python -m unittest discover -s reference/original_nca/tests -v` | Pass; exact count recorded below |
+| Verify upstream | `python reference/original_nca/tools/verify_upstream.py --upstream self-organized-control` | Pass; revision, 13 artifact hashes, and 3 fixed-checkpoint rollouts |
+| Empirical attempt | `python reference/original_nca/tools/run_empirical.py --upstream self-organized-control --model model1 --episodes 3 --max-steps 100` | Pass; 15 conditions, seeds 0-2, right-censored at 100; distributions retained in empirical report |
+| Repository smoke | bundled Python 3.12.14: `python scripts/run_smoke.py` | Pass; scaffold and updated reproducibility checks |
+| Syntax/manifest checks | `compileall`, JSON parsing, scope scan, and governance hash validation | Pass |
+| Optional lint probe | bundled Python `-m ruff check reference/original_nca scripts` | Not run: Ruff is not installed in the selected runtime; unit, compile, JSON, and diff checks passed |
+
+### Quantitative measurements
+
+- Executable topology: 32x32 cells, 6 channels, 3 convolution layers, and
+  1,916 parameters. The paper states 1,854, a difference of 62.
+- 8 input cells encode 4 observations with redundancy 2; 2 output cells encode
+  actions; the schedule executes 10 possible counts (50-59).
+- 3 released checkpoints contain 1,916 float32 values each (7,664 bytes).
+- 13 authoritative artifacts plus 6 archived TensorFlow checkpoint members are
+  content-hashed.
+- 4 exact comparison boundaries are locked: local delta, full step, readout,
+  and fixed persistent-state rollout.
+- 12 deterministic Python regression tests pass.
+- Empirical attempt: 3 seeds, 15 named conditions, 100-step censoring cap.
+- 0 upstream source files or checkpoint bytes copied into tracked project files.
+- 0 Hanoi adapter, environment, oracle, model, training run, or RTL files created.
+
+### ADRs
+
+- `ADR-0002` is **Proposed** and remains unaccepted at G2.
+- Recommendation: immutable original contract plus disk-location one-hot
+  encoding with `N_MAX=8` and six unmasked directed actions.
+
+### Deviations from plan
+
+- Exact historical TensorFlow execution and retraining were not claimed because
+  the release does not pin TensorFlow/Gym/NumPy/CUDA versions or any historical
+  seeds. The reference instead makes stochastic draws explicit and verifies the
+  shipped graph/weights with a clean-room NumPy executor.
+- The user-authorized implementation program edits changed two governance files;
+  `governance/implementation-package.sha256` was updated to their current hashes.
+- The upstream local clone was added by the user. It is preserved locally and
+  ignored rather than nested into project Git because its license text is absent.
+
+### Known limitations
+
+- `setup.py` says MIT, but no license text or copyright notice is present;
+  redistribution remains unresolved.
+- The original resolved Python environment and all historical seeds are absent.
+- Cross-backend floating reductions may need tolerance even when the operator
+  graph and inputs match exactly.
+- Current upstream code's 10,001-step maximum conflicts with the paper's
+  13,273-step mean, so the paper table is not exactly regenerable from HEAD.
+- The bounded CPU empirical run is right-censored and is an implementation smoke
+  plus perturbation attempt, not a statistical replication of 100-run tables.
+- Input coordinate `(5,12)` versus `(5,13)`, cross-episode grid reset, and the
+  applied learning-rate schedule remain source/notebook ambiguities.
+
+### Next-stage boundary
+
+P03 stops at G2. The user must accept or revise ADR-0002, especially `N_MAX` and
+the observation encoding, before P04. P04, any adapter, and all Hanoi-specific
+training remain unstarted.
