@@ -19,3 +19,4 @@ Do not use an ADR to turn a speculative mechanism or scientific claim into an es
 |---|---|---|---|---|
 | ADR-0001 | Primary platform, toolchain, and repository policy | Accepted | G1 | P01 |
 | ADR-0002 | Immutable original NCA and bounded Hanoi interface | Accepted | G2 | P03 |
+| ADR-0003 | Hanoi training and runtime boundary | Proposed | G3 | P05 |

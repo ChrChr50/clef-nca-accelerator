@@ -27,3 +27,5 @@ jobs:
         run: python -m unittest discover -s reference/original_nca/tests -v
       - name: Run exhaustive Hanoi environment and oracle tests
         run: python -m unittest discover -s reference/hanoi/tests -v
+      - name: Run P05 adapter, layout, and dataset contract tests
+        run: python -m unittest discover -s training/hanoi_nca/tests -v

@@ -26,7 +26,14 @@ FORBIDDEN_TOKENS = (
 
 def violations(root: Path) -> list[str]:
     failures: list[str] = []
-    protected = [root / "reference" / "hanoi" / "environment.py", root / "reference" / "hanoi" / "__init__.py"]
+    protected = [
+        root / "reference" / "hanoi" / "environment.py",
+        root / "reference" / "hanoi" / "__init__.py",
+        root / "training" / "hanoi_nca" / "adapter.py",
+        root / "training" / "hanoi_nca" / "model.py",
+        root / "training" / "hanoi_nca" / "runtime.py",
+        root / "training" / "hanoi_nca" / "control.py",
+    ]
     candidates = list(protected)
     for tree in DEPLOYABLE_TREES:
         directory = root / tree
@@ -39,7 +46,7 @@ def violations(root: Path) -> list[str]:
         relative = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8", errors="replace")
         lowered_name = path.name.lower()
-        if path.parts[-1] not in {"environment.py", "__init__.py"} and any(
+        if path.parts[-1] not in {"environment.py", "__init__.py", "adapter.py", "model.py", "runtime.py", "control.py"} and any(
             marker in lowered_name for marker in ("oracle", "optimal_action", "distance_table", "distances")
         ):
             failures.append(f"forbidden artifact name: {relative}")

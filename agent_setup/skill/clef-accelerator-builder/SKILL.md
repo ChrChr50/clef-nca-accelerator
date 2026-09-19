@@ -20,6 +20,8 @@ Read `references/project-invariants.md` before any architecture, RTL, training, 
 
 For P04 and every later stage, also read `references/p03-downstream-contract.md`. It routes later work to the accepted executable NCA contract, its known paper/source discrepancies, the accepted Hanoi interface, and the upstream mechanisms that must be treated as prior-art controls rather than rediscovered or mislabeled as Clef.
 
+For P05 and every later stage, also read `references/p04-downstream-contract.md`. It routes work to the executable Hanoi environment, its reward-free and budget semantics, canonical snapshots/hashes, exhaustive oracle evidence, and the firewall that keeps solution knowledge out of deployable artifacts.
+
 ## Implementation rules
 
 1. Inspect the repository and current ledger before acting. Preserve completed stage contracts.

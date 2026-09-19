@@ -464,7 +464,7 @@ remain unstarted.
 
 ### Status
 
-- **Complete** on 2026-09-19.
+- **Complete; accepted by the user** on 2026-09-19.
 - Branch: `codex/p04-hanoi-environment`; implementation commit `ceb9a30`.
 - Human gate: none. P05/G3 has not begun.
 
@@ -532,3 +532,114 @@ remain unstarted.
 P04 is complete. P05 may begin only on an explicit user request. P05 must read
 the P03 downstream contract, accepted G2 evidence, original training contract,
 and this P04 evidence, then stop at G3. No training has begun.
+
+## P05 — Software controls, NCA training, and G3
+
+### Status
+
+- **At G3; awaiting human decision** on 2026-09-19.
+- Branch: `codex/p05-hanoi-training-g3`.
+- Human gate: **G3 not accepted**. ADR-0003 remains Proposed.
+- P04 was explicitly accepted by the user before this stage began.
+- P06 has not begun. The measured NCA checkpoint is finite but is **not
+  recommended for functional freeze**.
+
+### Acceptance criteria and disposition
+
+- [x] Read both downstream contracts, ADR-0002, the original training contract,
+  P04 executable evidence/tests, the stage ledger, and accepted ADRs first.
+- [x] Preserve `reference/original_nca/` and use the P04 environment as the sole
+  transition authority.
+- [x] Implement and regression-test the locked 1,916-parameter local graph in a
+  separate Hanoi adapter/model.
+- [x] Define all 36 input and six output coordinates as configurable data; check
+  collisions, distances, centering/bias, names, and action order.
+- [x] Build the 29,520-case canonical hash-identity corpus, complete-set targets,
+  leakage-safe partitions, and coverage manifest.
+- [x] Measure budget, marker accumulation/clamp, schedule, score/target,
+  terminal, reward, illegal-action, and feedback alternatives for G3.
+- [x] Implement a conventional identical-contract control.
+- [x] Separately measure operator/adapter regression, signal curriculum,
+  supervised imitation, coherent persistent-grid DAgger, and independent-grid
+  evaluation. RL was optional and was not run because reward remains deferred.
+- [x] Record seeds, environment versions, curves, restarts, failures, hashes,
+  pool behavior, legality, completion/truncation, margins, distance, n, goal,
+  and reset-mode evidence.
+- [x] Keep oracle/reward/target/distance out of adapter/model/runtime/export and
+  rerun the firewall.
+- [ ] Freeze a functional NCA model. The candidate is reproducible and finite,
+  but weak generalization, 13/72 completion, and non-finite long-horizon DAgger
+  make a functional freeze scientifically unjustified.
+- [x] Prepare proposed ADR-0003 and the G3 decision packet; stop before P06.
+
+### Artifacts
+
+- `training/hanoi_nca/`: configurable layout, NumPy adapter, PyTorch model and
+  runtime, canonical corpus, conventional control, staged experiment runner,
+  difference manifest, and tests.
+- `requirements/p05-training.lock`.
+- `experiments/p05/`: exact dataset manifest, curves/results, per-episode
+  records, finite failed-candidate NCA checkpoint, and conventional checkpoint.
+- `docs/verification/P05_HANOI_LEARNABILITY.md`.
+- `docs/architecture/P05_G3_TRAINING_AND_INTERFACE_PACKET.md`.
+- Proposed `docs/decisions/ADR-0003-hanoi-training-and-runtime-boundary.md`.
+- Expanded `scripts/check_oracle_firewall.py` and smoke workflow coverage.
+
+### Commands run and observed results
+
+| Purpose | Command | Result |
+|---|---|---|
+| P05 environment | bundled Python 3.12.14 virtual environment; `pip install torch==2.14.0+cpu --index-url https://download.pytorch.org/whl/cpu` | Pass; exact installed versions recorded in `requirements/p05-training.lock` |
+| Initial P05 contract tests | `.venv-p05\\Scripts\\python.exe -m unittest discover -s training/hanoi_nca/tests -v` | Pass: 7/7 tests; later repeated after harness changes |
+| Layout/corpus checks | P05 unit suite and experiment manifest generation | Pass: 36 inputs, 6 outputs, no collisions; 29,520 unique cases, 24 terminals, 29,496 singleton complete-set targets |
+| Initial recorded restart | `run_experiment.py --seed 105 --control-epochs 30 --curriculum-iterations 30 --imitation-iterations 100 --dagger-iterations 30 --batch-size 4 --step-min 8 --step-max 12 --output-hidden-policy accumulate` | Completed in 109.467 s; negative result: control 14/72, coherent NCA 5/72, independent NCA 6/72; retained as measured failed restart in this ledger/report narrative |
+| Clamp/schedule probes | seeds 106--112 with clamp-one, 8--12, 20--24, and 50--59 steps; 100--1,200 imitation iterations; fire rates 0.5 and 1.0 | Measured: clamp prevented marker growth; 50--59 and 20--24 improved minima but larger n degraded imitation; no probe was called a final result |
+| First full candidate run | final command below before non-finite guard | Completed in 281.226 s; exposed non-finite persistent DAgger and a corrupted post-DAG checkpoint; artifact was replaced, failure retained and harness corrected |
+| Final recorded G3 run | `.venv-p05\\Scripts\\python.exe training\\hanoi_nca\\run_experiment.py --output experiments\\p05 --seed 105 --control-epochs 300 --curriculum-iterations 100 --imitation-iterations 1200 --dagger-iterations 100 --batch-size 8 --step-min 20 --step-max 24 --output-hidden-policy clamp_one --supervised-fire-rate 1.0` | Completed in 361.579 s; DAgger detected 3 non-finite collection states and a non-finite first gradient, aborted, and rolled back; retained checkpoint finite |
+| Syntax and P05 unit regression | `.venv-p05\\Scripts\\python.exe -m compileall -q training/hanoi_nca`; P05 unittest discovery | Pass; compilation and 7/7 tests |
+| Oracle firewall | `.venv-p05\\Scripts\\python.exe scripts/check_oracle_firewall.py` | Pass before final documentation; repeated in final regression below |
+| Final P03/P04/P05 and smoke regression | P03, P04, and P05 unittest discovery; `scripts/run_smoke.py`; firewall; `compileall`; JSON parse; `git diff --check` | Pass: 17/17 P03 in 0.134 s, 11/11 exhaustive P04 in 3.687 s, 8/8 P05 in 1.978 s; smoke passed with 8 governance hashes; firewall, compilation, 6 JSON files, and diff formatting passed |
+
+### Quantitative measurements
+
+- Layout: 0 collisions; Euclidean input/output mean 5.925232 and max
+  12.041595; Chebyshev mean 5.268519 and max 9; centroid offset 0.687745;
+  per-output mean-distance spread 0.665142.
+- Dataset splits: train 2,648; seen-n validation 304; seen-n test 324;
+  unseen n=7 validation 6,561; unseen n=8 test 19,683. Exact identity digests
+  and full coverage strata are retained.
+- Conventional control: loss 1.750808 to 0.054757; train accuracy 99.962%,
+  seen-n validation 54.785%, seen-n test 60.559%, unseen n=7 31.976%, unseen
+  n=8 32.342%; 33/72 closed-loop completions.
+- NCA: curriculum minimum MSE 0.133098; imitation loss 1.785443 to 1.262405,
+  minimum 0.539306. Open-loop seen-n test accuracy 23.602%; coherent and
+  independent evaluation each completed 13/72 episodes.
+- Persistent DAgger became non-finite at approximately 70 moves in three
+  trajectories and its first gradient was non-finite. The harness aborted and
+  rolled back; this is a model numerical failure, not a hardware result.
+- Marker probe at 59 steps: raw output hidden channels 58.9266--59.0906 versus
+  exactly 1.0 under clamp-one.
+- `2**n-1` and `2*(2**n-1)` cover every corpus distance. Smaller tested budgets
+  make states unsolvable by construction; exact counts are in `results.json`.
+- Finite candidate SHA-256:
+  `ffb1db3594e4257fa237975bf8da0134385f5f5b7f03bb65ecc87429ef87536b`.
+
+### Deviations and limitations
+
+- The selected 20--24 step candidate is deliberately shorter than the original
+  50--59 schedule; both were probed, and G3 has not frozen a hardware epoch
+  count.
+- Supervised optimization used fire rate 1.0, while DAgger/evaluation used 0.5.
+  This mismatch is explicit and contributes to the no-freeze disposition.
+- No reward, legality feedback/mask, overflow penalty, state clamp, or RL was
+  silently added. Long-horizon stabilization therefore remains unresolved.
+- The current finite checkpoint demonstrates bounded learning only. It is not a
+  robust Hanoi controller and not evidence of any Clef/autopoiesis claim.
+
+### G3 boundary
+
+Recommended Option A is to accept the measured interface/training choices while
+requiring a bounded P05 stabilization continuation before any functional model
+freeze or P06. Option B permits structural-only freeze with explicit
+nonfunctional labeling; Option C revises one or more G3 choices. Until the user
+chooses, ADR-0003 is Proposed, P05 remains at G3, and P06 is unauthorized.
