@@ -502,6 +502,7 @@ remain unstarted.
 | P03 plus P04 regression | bundled Python `scripts/run_smoke.py`; bundled Python `-m unittest discover -s reference/original_nca/tests -v`; bundled Python `-m unittest discover -s reference/hanoi/tests -v` | Pass: smoke; 17/17 P03 tests in 0.130 s; 10/10 P04 tests in 2.936 s |
 | Final hardened P04 suite/smoke | bundled Python `-m unittest discover -s reference/hanoi/tests -v`; bundled Python `scripts/run_smoke.py` | Pass: 11/11 tests in 6.185 s; smoke passed with 16 scaffold files, 20 directories, 7 governance hashes, NumPy 2.3.5 lock, Python 3.12, and clean oracle firewall |
 | Static/manifest validation | `git diff --check`; bundled Python `-m json.tool reference/hanoi/environment_manifest.json` | Pass; no whitespace errors and valid JSON |
+| Hosted CI | GitHub Actions smoke run `35453583846` for commit `7bc2e10` | Pass on Ubuntu in 16 s, including repository smoke, 17 P03 regressions, and the exhaustive P04 suite |
 
 ### Quantitative measurements
 
