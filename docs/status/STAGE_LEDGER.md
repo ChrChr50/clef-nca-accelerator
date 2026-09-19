@@ -330,7 +330,8 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 - **P03 deliverables accepted by the user** on 2026-09-19 after an explicit
   exact/empirical reproduction audit.
 - Branch: `codex/p03-original-nca-reproduction`; implementation commit `770b882`;
-  G2 acceptance commit `5665cee`; P03 acceptance-audit evidence commit `277ffa1`.
+  G2 acceptance commit `5665cee`; P03 acceptance-audit evidence commit `277ffa1`;
+  cross-platform CI repair commit `50f4a7e`.
 - Human gate: **G2 accepted** on 2026-09-19. The user selected recommended
   Option A without modification. P04 has not begun.
 
@@ -399,6 +400,7 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 | Acceptance-audit repository validation | Bundled Python 3.12.14: `scripts/run_smoke.py`, `-m compileall -q reference/original_nca scripts`, reference JSON parse, and `git diff --check` | Pass; smoke, compilation, manifests, JSON, governance hashes, and diff formatting validated |
 | Diagnose hosted CI | GitHub Actions run `35451832420`, Ubuntu 24.04, Python 3.12, NumPy 2.3.5 | Fail before repair: 3 of 17 tests rejected Windows-generated whole-array hashes; the remaining 14 tests passed. Observed hashes differed because optimized NumPy reductions are platform dependent. |
 | Repair cross-platform golden checks | Generated `golden_arrays.npz`; reran bundled Python 3.12.14 unit suite, upstream verification, compile/JSON/archive checks, and `git diff --check` | Local pass: all 17 tests, three checkpoint operator/CartPole rollouts, and the 50,555-byte three-array archive. Exact hashes remain required on the declared Windows runtime; every platform now compares every stored element with `rtol=atol=2e-5`. Local repository smoke was not rerun to success because unrelated uncommitted user changes to the governed skill intentionally make its recorded package hash stale; those files were preserved and excluded from this repair. |
+| Verify CI repair | GitHub Actions smoke run `35452266076` at commit `50f4a7e` | Pass on Ubuntu 24.04 in 14 seconds; repository smoke and all 17 original-NCA tests completed successfully |
 
 ### Quantitative measurements
 
