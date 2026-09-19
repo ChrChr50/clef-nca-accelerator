@@ -53,6 +53,10 @@ The exact command was:
 python reference/original_nca/tools/run_empirical.py --upstream self-organized-control --model model1 --episodes 3 --max-steps 100
 ```
 
+The complete per-seed results, reward sums, action hashes, censoring flags, and
+runtime versions are retained in
+`reference/original_nca/empirical_results.json`.
+
 Scores at 100 are right-censored and must not be compared as uncensored paper
 scores. Observed episode lengths (mean +/- sample standard deviation, with
 minimum and maximum) were:
@@ -62,22 +66,39 @@ minimum and maximum) were:
 | Baseline | 3 | 100.0 +/- 0.0 (100-100) |
 | Noisy update | 3 | 100.0 +/- 0.0 (100-100) |
 | Damage after input | 3 | 100.0 +/- 0.0 (100-100) |
-| Noisy + damage after input | 3 | 58.33 +/- 39.27 (22-100) |
+| Noisy + damage after input | 3 | 100.0 +/- 0.0 (100-100) |
 | Uniform damage | 3 | 100.0 +/- 0.0 (100-100) |
 | Noisy + uniform damage | 3 | 100.0 +/- 0.0 (100-100) |
 | Delete both cart-position cells, no noise/damage | 3 | 100.0 +/- 0.0 (100-100) |
-| Delete input 0, noise + damage | 3 | 37.33 +/- 15.50 (22-53) |
-| Delete input 1, noise + damage | 3 | 58.33 +/- 39.27 (22-100) |
-| Delete input 2, noise + damage | 3 | 81.00 +/- 32.91 (43-100) |
-| Delete input 3, noise + damage | 3 | 73.33 +/- 46.19 (20-100) |
-| Delete input 4, noise + damage | 3 | 58.33 +/- 39.27 (22-100) |
-| Delete input 5, noise + damage | 3 | 52.67 +/- 33.02 (19-85) |
-| Delete input 6, noise + damage | 3 | 60.33 +/- 39.02 (22-100) |
-| Delete input 7, noise + damage | 3 | 44.67 +/- 47.96 (15-100) |
+| Delete input 0, noise + damage | 3 | 100.0 +/- 0.0 (100-100) |
+| Delete input 1, noise + damage | 3 | 100.0 +/- 0.0 (100-100) |
+| Delete input 2, noise + damage | 3 | 100.0 +/- 0.0 (100-100) |
+| Delete input 3, noise + damage | 3 | 100.0 +/- 0.0 (100-100) |
+| Delete input 4, noise + damage | 3 | 100.0 +/- 0.0 (100-100) |
+| Delete input 5, noise + damage | 3 | 34.67 +/- 10.69 (28-47) |
+| Delete input 6, noise + damage | 3 | 100.0 +/- 0.0 (100-100) |
+| Delete input 7, noise + damage | 3 | 89.67 +/- 17.04 (70-100) |
 
-Because 9 of 15 condition summaries include censored episodes and N=3, these
+Because 14 of 15 condition summaries include censored episodes and N=3, these
 measurements establish executable coverage and qualitative perturbation response
 only. They do not validate the paper's numerical means or tolerances.
+
+### Statistical comparison rule and result
+
+The intended comparison unit is episode length, reported as mean, sample
+standard deviation, minimum, maximum, seed list, and censoring status for every
+condition. A paper-comparability pass would require uncensored samples under a
+declared environment horizon and a 95% confidence interval for the reproduced
+mean that overlaps the paper's reported mean plus or minus one reported standard
+deviation. No condition is assigned that pass here: `N=3` is exploratory, 14
+condition summaries contain right-censored episodes, historical seeds and core
+dependency versions are unavailable, and the released 10,001-step maximum is
+incompatible with the paper's 13,273-step baseline mean. These are recorded
+failure cases, not silently widened tolerances.
+
+The clean-room run used Python 3.12.14 and NumPy 2.3.5. The known historical
+metadata is Python 3.8.1, Keras 2.2.4-tf, and TensorFlow.js Converter 3.7.0;
+historical TensorFlow, Gym, NumPy, CUDA, cuDNN, and seed values remain unknown.
 
 ## Training attempt
 

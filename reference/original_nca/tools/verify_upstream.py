@@ -56,10 +56,12 @@ def main() -> int:
         for error in errors:
             print(f"  - {error}")
         return 1
-    print("upstream verification: PASS (revision, 13 artifact hashes, 3 checkpoint rollouts)")
+    print(
+        "upstream verification: PASS "
+        "(revision, 13 artifact hashes, 3 checkpoint operator/CartPole rollouts)"
+    )
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -327,6 +327,8 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 ### Status
 
 - **Complete; G2 accepted** on 2026-09-19.
+- **P03 deliverables accepted by the user** on 2026-09-19 after an explicit
+  exact/empirical reproduction audit.
 - Branch: `codex/p03-original-nca-reproduction`; implementation commit `770b882`;
   G2 acceptance commit `5665cee`.
 - Human gate: **G2 accepted** on 2026-09-19. The user selected recommended
@@ -363,6 +365,8 @@ P02 created no NCA model or RTL behavior and did not begin P03.
   `requirements/ci.lock`.
 - Exact evidence: `reference/original_nca/golden/golden_vectors.json`, unit tests,
   generation tool, and upstream verifier.
+- Empirical evidence: `reference/original_nca/empirical_results.json`, retaining
+  per-seed outcomes, action hashes, runtime versions, and censoring flags.
 - Reports: `PROVENANCE.md`, `DISCREPANCIES.md`,
   `docs/verification/P03_EXACT_REPRODUCTION.md`, and
   `docs/verification/P03_EMPIRICAL_REPRODUCTION.md`.
@@ -384,6 +388,12 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 | Optional lint probe | bundled Python `-m ruff check reference/original_nca scripts` | Not run: Ruff is not installed in the selected runtime; unit, compile, JSON, and diff checks passed |
 | Close G2 documentation | PowerShell content assertions and P04-boundary scope scan | Pass; Option A recorded consistently and 0 P04 implementation files found |
 | Revalidate after G2 | Bundled Python 3.12.14 by absolute path: `scripts/run_smoke.py` and `-m unittest discover -s reference/original_nca/tests -v`; `git diff --check` | Pass; scaffold/reproducibility smoke and all 12 original-NCA tests passed; clean diff formatting |
+| Regenerate expanded golden vectors | Bundled Python 3.12.14: `reference/original_nca/tools/generate_golden.py --upstream self-organized-control --write reference/original_nca/golden/golden_vectors.json` | Pass; four operator cases regenerated and all three released checkpoints now include fixed-seed eight-action CartPole traces |
+| Acceptance-audit unit regressions | Bundled Python 3.12.14: `-m unittest discover -s reference/original_nca/tests -v` | Pass; all 17 tests, including named mask/noise, damage, persistence, pool-reinitialization, checkpoint-CartPole-golden, and empirical-provenance tests |
+| Acceptance-audit upstream verification | Bundled Python 3.12.14: `reference/original_nca/tools/verify_upstream.py --upstream self-organized-control` | Pass; pinned revision, 13 artifact hashes, and three checkpoint operator/CartPole rollouts |
+| Independent backend comparison | Bundled Python 3.12.14: `reference/original_nca/tools/verify_tfjs.py --upstream self-organized-control --node <bundled-node>` | Pass; TensorFlow.js 3.7.0; local-delta max absolute error `4.31388617e-06`, full-step error `3.86685133e-06`, both below `2e-5` |
+| Acceptance-audit empirical attempt | Bundled Python 3.12.14: `reference/original_nca/tools/run_empirical.py --upstream self-organized-control --model model1 --episodes 3 --max-steps 100 --output reference/original_nca/empirical_results.json` | Pass; 45 seeded episodes across 15 conditions; 14 condition summaries contain right-censored episodes; no statistical paper-equivalence pass claimed |
+| Acceptance-audit repository validation | Bundled Python 3.12.14: `scripts/run_smoke.py`, `-m compileall -q reference/original_nca scripts`, reference JSON parse, and `git diff --check` | Pass; smoke, compilation, manifests, JSON, governance hashes, and diff formatting validated |
 
 ### Quantitative measurements
 
@@ -394,10 +404,12 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 - 3 released checkpoints contain 1,916 float32 values each (7,664 bytes).
 - 13 authoritative artifacts plus 6 archived TensorFlow checkpoint members are
   content-hashed.
-- 4 exact comparison boundaries are locked: local delta, full step, readout,
-  and fixed persistent-state rollout.
-- 12 deterministic Python regression tests pass.
-- Empirical attempt: 3 seeds, 15 named conditions, 100-step censoring cap.
+- 8 exact comparison boundaries are locked: local delta, full step, readout,
+  fixed persistent-state rollout, fixed-checkpoint CartPole rollout, stochastic
+  mask/noise, damage, and pool persistence/reinitialization.
+- 17 deterministic Python regression tests pass.
+- Empirical attempt: 3 seeds, 15 named conditions, 45 total episodes, 100-step
+  censoring cap, and 14 condition summaries with at least one censored episode.
 - 0 upstream source files or checkpoint bytes copied into tracked project files.
 - 0 Hanoi adapter, environment, oracle, model, training run, or RTL files created.
 

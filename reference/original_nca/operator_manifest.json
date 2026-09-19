@@ -127,9 +127,18 @@
   },
   "exact_comparison": {
     "inputs": "identical weights, float32 state, observations, masks, and optional noise/damage draws",
-    "boundaries": ["local_delta","complete_step","readout","four_step_checkpoint_rollout"],
+    "boundaries": [
+      "local_delta",
+      "complete_step",
+      "readout",
+      "four_step_checkpoint_rollout",
+      "fixed_checkpoint_cartpole_rollout",
+      "seeded_update_mask_and_supplied_noise",
+      "supplied_trace_damage",
+      "pool_persistence_and_reinitialization"
+    ],
     "byte_contract": "C-order little-endian IEEE-754 binary32",
-    "backend_note": "hash equality is required for this NumPy runtime; cross-backend TensorFlow comparisons require elementwise tolerance because reduction order is backend-dependent"
+    "backend_note": "hash equality is required for this NumPy runtime; cross-backend TensorFlow comparisons require elementwise tolerance because reduction order is backend-dependent",
+    "cross_episode_reset_gap": "the released evaluation harness persists its one-element grid pool across episodes; paper prose says a random grid starts each simulation, so no unobserved historical episode-reset policy is claimed"
   }
 }
-

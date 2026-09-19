@@ -18,16 +18,15 @@ From the repository root with Python 3.12 and NumPy 2.3.5:
 ```text
 python -m unittest discover -s reference/original_nca/tests -v
 python reference/original_nca/tools/verify_upstream.py --upstream self-organized-control
-python reference/original_nca/tools/run_empirical.py --upstream self-organized-control --episodes 10
+python reference/original_nca/tools/run_empirical.py --upstream self-organized-control --model model1 --episodes 3 --max-steps 100 --output reference/original_nca/empirical_results.json
 ```
 
 The unit suite uses checked-in synthetic golden vectors. The upstream verifier
 adds fixed-checkpoint tests against all three shipped TensorFlow.js weight
-files. The empirical command evaluates a named checkpoint in a clean-room
-CartPole dynamics implementation and writes no repository files unless an
-explicit output path is supplied.
+files, including closed-loop CartPole action traces. The empirical command
+evaluates a named checkpoint in a clean-room CartPole dynamics implementation;
+the checked-in bounded result retains per-seed outcomes and censoring metadata.
 
 See `PROVENANCE.md`, `DISCREPANCIES.md`, and
 `../../docs/verification/P03_EMPIRICAL_REPRODUCTION.md` before interpreting
 results.
-

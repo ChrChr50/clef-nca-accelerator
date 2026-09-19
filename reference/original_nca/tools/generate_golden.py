@@ -24,6 +24,7 @@ from reference.original_nca.core import (  # noqa: E402
     seeded_initial_grid,
     seeded_masks,
 )
+from reference.original_nca.experiment import run_episode  # noqa: E402
 
 
 def digest(array: np.ndarray) -> str:
@@ -53,6 +54,7 @@ def case(weights: NCAWeights, checkpoint: str) -> dict[str, object]:
     for index in range(4):
         rollout = nca.step(rollout, observations, masks[index])
         readouts.append(nca.readout(rollout)[0].tolist())
+    cartpole = run_episode(nca, seed=31415, max_steps=8)
     return {
         "checkpoint": checkpoint,
         "initial_grid_seed": 1701,
@@ -64,6 +66,13 @@ def case(weights: NCAWeights, checkpoint: str) -> dict[str, object]:
         "complete_step_readout": nca.readout(step)[0].tolist(),
         "rollout_sha256_f32le": digest(rollout),
         "rollout_readouts": readouts,
+        "fixed_cartpole_rollout": {
+            "seed": 31415,
+            "environment_step_cap": 8,
+            "steps": cartpole.steps,
+            "reward_sum": cartpole.reward_sum,
+            "actions_sha256": cartpole.actions_sha256,
+        },
     }
 
 
@@ -93,4 +102,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

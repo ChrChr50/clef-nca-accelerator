@@ -18,14 +18,26 @@ from reference.original_nca.core import CanonicalNCA, load_tfjs_weights  # noqa:
 from reference.original_nca.experiment import run_episode  # noqa: E402
 
 
-def summarize(values: list[int]) -> dict[str, float | int]:
-    data = np.asarray(values, dtype=np.float64)
+def summarize(results, seeds: list[int], cap: int) -> dict[str, object]:
+    data = np.asarray([item.steps for item in results], dtype=np.float64)
+    episodes = [
+        {
+            "seed": seed,
+            "steps": item.steps,
+            "reward_sum": item.reward_sum,
+            "actions_sha256": item.actions_sha256,
+            "right_censored": item.steps == cap,
+        }
+        for seed, item in zip(seeds, results, strict=True)
+    ]
     return {
         "n": int(data.size),
         "mean_steps": float(data.mean()),
         "sample_std_steps": float(data.std(ddof=1)) if data.size > 1 else 0.0,
         "min_steps": int(data.min()),
         "max_steps": int(data.max()),
+        "censored_episodes": sum(item["right_censored"] for item in episodes),
+        "episodes": episodes,
     }
 
 
@@ -60,20 +72,33 @@ def main() -> int:
             "noisy_updates": True,
             "damage_after_input_probability": 0.5,
         }
+    seeds = list(range(args.episodes))
     report = {
         "schema_version": 1,
         "model": args.model,
-        "seeds": list(range(args.episodes)),
+        "seeds": seeds,
+        "runtime": {
+            "python": sys.version.split()[0],
+            "numpy": np.__version__,
+            "dependency_lock": "requirements/original_nca.lock",
+        },
         "conditions": {},
         "qualification": "clean-room empirical attempt; not historical bitwise replay",
+        "comparison_rule": (
+            "uncensored 95% confidence interval for reproduced mean must overlap "
+            "paper mean plus/minus one reported standard deviation"
+        ),
     }
     for name, options in conditions.items():
         results = [
             run_episode(nca, seed, max_steps=args.max_steps, **options)
-            for seed in range(args.episodes)
+            for seed in seeds
         ]
-        report["conditions"][name] = summarize([item.steps for item in results])
+        report["conditions"][name] = summarize(results, seeds, args.max_steps)
     report["evaluation_cap_steps"] = args.max_steps
+    report["conditions_with_censoring"] = sum(
+        value["censored_episodes"] > 0 for value in report["conditions"].values()
+    )
     rendered = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")

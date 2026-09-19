@@ -11,6 +11,7 @@ from reference.original_nca.core import (
     CanonicalNCA,
     conv1x1,
     conv2d_same,
+    damage_with_trace,
     make_io_contract,
     seeded_initial_grid,
     seeded_masks,
@@ -95,6 +96,54 @@ class CoreTests(unittest.TestCase):
             state = self.nca.step(state, observation, mask)
         self.assertEqual(digest(state), self.golden["rollout_sha256_f32le"])
 
+    def test_seeded_stochastic_mask_and_supplied_noise(self) -> None:
+        seed = 4103
+        masks = seeded_masks(seed, 2)
+        expected_masks = np.random.RandomState(seed).random_sample(
+            (2, 1, 32, 32, 1)
+        ) <= 0.5
+        np.testing.assert_array_equal(masks, expected_masks)
+        np.testing.assert_array_equal(masks, seeded_masks(seed, 2))
+
+        grid = seeded_initial_grid(4104)
+        noise = np.linspace(
+            -0.01, 0.01, num=32 * 32 * 6, dtype=np.float32
+        ).reshape(1, 32, 32, 6)
+        observation = np.zeros((1, 4), dtype=np.float32)
+        active_inputs = (False,) * 8
+        observed = self.nca.step(
+            grid,
+            observation,
+            masks[0],
+            update_noise=noise,
+            active_inputs=active_inputs,
+        )
+        delta = np.float32(self.nca.local_delta(grid) + noise)
+        expected = np.float32(grid + delta * masks[0].astype(np.float32))
+        cut, pos = make_io_contract(1, active_inputs)
+        expected = np.float32(expected * cut + pos)
+        np.testing.assert_array_equal(observed, expected)
+
+    def test_damage_trace_matches_authoritative_circle_replacement(self) -> None:
+        grid = seeded_initial_grid(4201)
+        centers = np.asarray([[[[0.125]]], [[[-0.25]]]], dtype=np.float32)
+        radii = np.asarray([[[0.35]]], dtype=np.float32)
+        replacements = np.linspace(
+            -1.0, 1.0, num=32 * 32 * 6, dtype=np.float32
+        ).reshape(1, 32, 32, 6)
+        observed = damage_with_trace(grid, centers, radii, replacements)
+
+        x = np.linspace(-1.0, 1.0, 32, dtype=np.float32)[None, None, :]
+        y = np.linspace(-1.0, 1.0, 32, dtype=np.float32)[None, :, None]
+        outside = (
+            ((x - centers[0].reshape(1, 1, 1)) / radii) ** 2
+            + ((y - centers[1].reshape(1, 1, 1)) / radii) ** 2
+        ) > 1.0
+        expected = np.float32(np.where(outside[..., None], grid, replacements))
+        np.testing.assert_array_equal(observed, expected)
+        self.assertTrue(np.all(observed[~outside] == replacements[~outside]))
+        self.assertTrue(np.all(observed[outside] == grid[outside]))
+
     def test_raw_io_clamping_and_output_hidden_accumulation(self) -> None:
         zero = np.zeros((1, 32, 32, 6), dtype=np.float32)
         mask = np.zeros((1, 32, 32, 1), dtype=np.bool_)
@@ -120,6 +169,19 @@ class CoreTests(unittest.TestCase):
         updated = sampled + np.float32(1.0)
         pool.commit(updated)
         np.testing.assert_array_equal(pool.sample(1), updated)
+
+    def test_hidden_state_persistence_and_pool_reinitialization(self) -> None:
+        pool = GridPool.initialize(pool_size=1, batch_size=1, seed=51)
+        initial = pool.sample(0)
+        persistent = np.float32(initial + np.float32(0.25))
+        pool.commit(persistent)
+        resampled = pool.sample(0)
+        np.testing.assert_array_equal(resampled, persistent)
+        pool.commit(resampled)
+
+        reset = pool.reinitialize_and_sample(0, seed=52)
+        np.testing.assert_array_equal(reset, seeded_initial_grid(52))
+        self.assertFalse(np.array_equal(reset, persistent))
 
     def test_recurrent_schedule_is_50_through_59(self) -> None:
         rng = np.random.RandomState(99)
