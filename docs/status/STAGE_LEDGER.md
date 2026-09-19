@@ -538,7 +538,8 @@ and this P04 evidence, then stop at G3. No training has begun.
 ### Status
 
 - **At G3; awaiting human decision** on 2026-09-19.
-- Branch: `codex/p05-hanoi-training-g3`.
+- Branch: `codex/p05-hanoi-training-g3`; implementation commit `272a6b5` is
+  pushed to the private `origin` repository.
 - Human gate: **G3 not accepted**. ADR-0003 remains Proposed.
 - P04 was explicitly accepted by the user before this stage began.
 - P06 has not begun. The measured NCA checkpoint is finite but is **not
