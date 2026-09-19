@@ -330,7 +330,7 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 - **P03 deliverables accepted by the user** on 2026-09-19 after an explicit
   exact/empirical reproduction audit.
 - Branch: `codex/p03-original-nca-reproduction`; implementation commit `770b882`;
-  G2 acceptance commit `5665cee`.
+  G2 acceptance commit `5665cee`; P03 acceptance-audit evidence commit `277ffa1`.
 - Human gate: **G2 accepted** on 2026-09-19. The user selected recommended
   Option A without modification. P04 has not begun.
 
