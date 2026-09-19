@@ -18,6 +18,13 @@ conventional control, staged NCA training, closed-loop evaluation, and the
 oracle firewall. The measured alternatives and failures are recorded in
 `docs/architecture/P05_G3_TRAINING_AND_INTERFACE_PACKET.md`.
 
+The subsequently authorized Hypothesis A continuation kept the graph fixed and
+tested aligned stochastic updates, mixed short/original recurrent schedules,
+exact peg permutations, standard-first coherent trajectories, training-only
+auxiliary concepts, independent probes, and hard stability rejection. It
+failed its bounded-soak, closed-loop, and probe acceptance predicates. This
+new evidence does not accept this ADR or authorize P06.
+
 ## Proposed decision
 
 Accept raw P04 observations with redundancy one; raw six-cell scores and unit
@@ -55,4 +62,3 @@ updated proposal or superseding ADR.
 The NCA is a conventional learned controller. The recorded bounded learning
 does not establish robust Hanoi competence, autopoiesis, closure to efficient
 cause, or Medium Rosen.
-

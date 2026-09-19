@@ -45,6 +45,23 @@
     "reason": "weak open-loop generalization, 13/72 closed-loop completions, and non-finite coherent persistent-state DAgger near 70 moves",
     "gate_recommendation": "accept interface choices but require bounded P05 stabilization before P06"
   },
+  "hypothesis_a_stabilization": {
+    "status": "completed_negative_not_freeze_eligible",
+    "graph_changed": false,
+    "fire_rate_train_and_evaluation": 0.5,
+    "recurrent_schedule": "mixed 20-24 and 50-59; every fourth training iteration is long",
+    "curriculum": ["coherent standard starts", "coherent arbitrary states", "coherent on-policy DAgger"],
+    "peg_permutation_augmentation": "exact six-element peg permutation action on states and actions",
+    "training_only_auxiliaries": ["six legality bits", "three top-disk classes", "three peg-role classes", "largest unsettled subgoal disk"],
+    "training_state_limit": 10.0,
+    "inference_state_clamp": false,
+    "short_diagnostic_completions": "2/20",
+    "long_diagnostic_completions": "0/20",
+    "worst_case_soak": "510 decisions remained finite but reached approximately 2.066e36 and failed the bound",
+    "result": "experiments/p05_hypothesis_a/results.json",
+    "report": "docs/verification/P05_HYPOTHESIS_A.md",
+    "functional_freeze_eligible": false
+  },
   "training_only": [
     "canonical state and snapshot identities",
     "complete optimal-action tuples",

@@ -122,3 +122,15 @@ contract choices but should not authorize P06 with this checkpoint as the
 functional baseline. The finite checkpoint is retained as a reproducible
 failed candidate/bring-up artifact, not as a frozen model.
 
+## Hypothesis A continuation
+
+The user authorized the recommended locked-graph stabilization continuation.
+It restored mixed 50--59-step trials, aligned every phase to fire rate 0.5,
+added exact peg-permutation augmentation, standard-first coherent trajectories,
+training-only legality/top-disk/peg-role/subgoal losses, independent probes, and
+a 510-decision stability soak. The experiment completed but failed every
+acceptance predicate: 2/20 short-schedule and 0/20 long-schedule completions,
+near-baseline held-out probes, and persistent-state growth to approximately
+`2.066e36`. The graph remains non-freeze-eligible. Complete evidence is in
+`docs/verification/P05_HYPOTHESIS_A.md` and
+`experiments/p05_hypothesis_a/results.json`.

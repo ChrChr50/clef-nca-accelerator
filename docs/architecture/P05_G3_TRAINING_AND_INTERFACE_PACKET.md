@@ -5,6 +5,14 @@
 **Awaiting human decision.** P05 has stopped at G3. No P06 export,
 quantization, or hardware implementation has begun.
 
+The user authorized the recommended Hypothesis A locked-graph stabilization
+experiment. It is complete and negative: the corrected training process
+remained finite, but deployed persistent state was unbounded, the policy
+completed 2/20 short and 0/20 long diagnostics, and held-out probes did not
+establish the requested concepts. See
+`docs/verification/P05_HYPOTHESIS_A.md`. This strengthens the recommendation
+not to freeze the checkpoint; it does not authorize a graph change or P06.
+
 ## Immutable inputs to this gate
 
 - ADR-0002 fixes `N_MAX=8`, the 36-value observation order, six ordered
@@ -71,6 +79,10 @@ closed-loop thresholds. P06 remains blocked.
 This option keeps model failure separate from quantization/hardware work and
 does not weaken the unmasked runtime contract.
 
+**Measured update:** the authorized first stabilization continuation has been
+executed and did not meet its acceptance criteria. Repeating Option A now
+requires a new bounded rationale rather than assuming more iterations suffice.
+
 ### Option B — Freeze the finite checkpoint for structural bring-up only
 
 Accept the same interface choices and freeze SHA-256
@@ -90,4 +102,3 @@ must be reflected in ADR-0003 and the difference manifest before more training.
 
 Choose Option A, B, or C and list any modifications. Until that choice is
 recorded, ADR-0003 remains Proposed, P05 remains at G3, and P06 is unauthorized.
-

@@ -19,7 +19,7 @@ This file is the persistent authority for implementation-stage status. Chat hist
 | P02 | Repository and reproducible scaffold | **Complete** | None |
 | P03 | Exact original NCA reproduction | **Complete - G2 accepted** | G2 accepted |
 | P04 | Hanoi environment and oracle | **Complete** | None |
-| P05 | Software controls and NCA training | Not started | G3 |
+| P05 | Software controls and NCA training | **At G3 — Hypothesis A negative** | G3 |
 | P06 | Model freeze and manifest | Not started | None |
 | P07 | Fixed-point golden model | Not started | G4 |
 | P08 | RTL foundation | Not started | None |
@@ -644,3 +644,34 @@ requiring a bounded P05 stabilization continuation before any functional model
 freeze or P06. Option B permits structural-only freeze with explicit
 nonfunctional labeling; Option C revises one or more G3 choices. Until the user
 chooses, ADR-0003 is Proposed, P05 remains at G3, and P06 is unauthorized.
+
+### Hypothesis A locked-graph continuation — 2026-09-19
+
+- Status: **complete as an experiment; acceptance failed; no model freeze**.
+- Code checkpoint before execution: commit `28eca73`.
+- Added exact peg-permutation transforms/tests, mixed 20--24 and 50--59
+  schedules, consistent fire rate 0.5, standard-first coherent pools,
+  arbitrary-state and on-policy phases, training-only legality/top-disk/
+  peg-role/subgoal heads, independent probes, hard training-state rejection,
+  a 510-decision soak, and phase/RNG/optimizer resume checkpoints.
+- The initial `0.01` overflow-penalty attempt exceeded absolute state 4,000 and
+  was interrupted; its standard-phase checkpoint is preserved under
+  `experiments/p05_hypothesis_a_attempt1_unbounded_penalty/`.
+- The corrected run completed in 134.502 s. It rejected 6 standard, 4
+  arbitrary, and 5 DAgger over-limit states without accepting a non-finite
+  update.
+- Policy result: 2/20 short-schedule and 0/20 long-schedule diagnostic
+  completions; 1,437 and 1,423 illegal attempts respectively.
+- Held-out probes: legality 50.98%, top disk 33.33%, peg role 28.57%, subgoal
+  disk 17.08%.
+- The 510-decision inference soak remained finite but reached approximately
+  `2.066e36`; numerical stability was not established.
+- Final resumable checkpoint SHA-256:
+  `0af769ffc93f4267d419e110268c4d4a7c164a4aaf29155b2fb112ace3d22afd`.
+- Evidence: `docs/verification/P05_HYPOTHESIS_A.md`,
+  `experiments/p05_hypothesis_a/results.json`, phase checkpoints, and the
+  updated difference manifest.
+- Final regression: 17/17 P03 tests in 0.210 s; 11/11 exhaustive P04 tests in
+  6.131 s; 12/12 P05 tests in 2.316 s; repository smoke, oracle firewall,
+  Python compilation, both changed JSON parses, and `git diff --check` passed.
+- P05 remains at G3, ADR-0003 remains Proposed, and P06 remains unauthorized.

@@ -272,12 +272,35 @@ def independent_probe(runtime, train_states: list[HanoiState], test_states: list
         loss, _ = auxiliary_loss(heads, train_x, train_y)
         loss.backward()
         optimizer.step()
+    def majority_baselines(train_targets, test_targets):
+        legality_choice = (train_targets["legality"].mean(axis=0) >= 0.5).astype(np.float32)
+        legality = float((test_targets["legality"] == legality_choice[None, :]).mean())
+        top = np.stack([
+            np.bincount(train_targets["top_disks"][:, peg], minlength=9).argmax()
+            == test_targets["top_disks"][:, peg]
+            for peg in range(3)
+        ], axis=1).mean()
+        roles = np.stack([
+            np.bincount(train_targets["peg_roles"][:, peg], minlength=3).argmax()
+            == test_targets["peg_roles"][:, peg]
+            for peg in range(3)
+        ], axis=1).mean()
+        subgoal_choice = np.bincount(train_targets["subgoal_disk"], minlength=9).argmax()
+        subgoal = float((test_targets["subgoal_disk"] == subgoal_choice).mean())
+        return {
+            "legality_bit_accuracy": legality,
+            "top_disk_accuracy": float(top),
+            "peg_role_accuracy": float(roles),
+            "subgoal_disk_accuracy": subgoal,
+        }
+
     return {
         "feature_boundary": "all six channels at the six output cells only",
         "train_cases": len(train_states),
         "test_cases": len(test_states),
         "train": auxiliary_metrics(heads, train_x, train_y),
         "test": auxiliary_metrics(heads, test_x, test_y),
+        "test_majority_baseline": majority_baselines(train_y, test_y),
     }
 
 
@@ -291,7 +314,7 @@ def diagnostic_episode_specs(max_n: int = 8):
     ]
 
 
-def worst_case_stability_soak(runtime, schedule, fire_rate: float, seed: int, moves: int = 510):
+def worst_case_stability_soak(runtime, schedule, fire_rate: float, seed: int, moves: int = 510, bound: float = 10.0):
     """Persist one grid for the double-standard n=8 budget without clipping."""
     torch = require_torch()
     rng = np.random.RandomState(seed)
@@ -302,6 +325,7 @@ def worst_case_stability_soak(runtime, schedule, fire_rate: float, seed: int, mo
     ]
     grid = runtime.initial_state(1, seed)
     maximum = 0.0
+    first_bound_exceedance = None
     checkpoints = []
     runtime.model.eval()
     with torch.no_grad():
@@ -311,11 +335,13 @@ def worst_case_stability_soak(runtime, schedule, fire_rate: float, seed: int, mo
             grid = runtime.run(grid, observation, steps, fire_rate, generator)
             stats = state_statistics(grid)
             maximum = max(maximum, float(stats["max_abs"]))
+            if float(stats["max_abs"]) > bound and first_bound_exceedance is None:
+                first_bound_exceedance = move + 1
             if not stats["finite"]:
-                return {"moves_requested": moves, "moves_completed": move + 1, "finite": False, "maximum_abs": maximum, "failure_move": move}
+                return {"moves_requested": moves, "moves_completed": move + 1, "finite": False, "bounded": False, "bound": bound, "maximum_abs": maximum, "failure_move": move + 1}
             if move % 50 == 49 or move == moves - 1:
                 checkpoints.append({"move": move + 1, "steps": steps, "schedule_class": schedule_class, **stats})
-    return {"moves_requested": moves, "moves_completed": moves, "finite": True, "maximum_abs": maximum, "checkpoints": checkpoints}
+    return {"moves_requested": moves, "moves_completed": moves, "finite": True, "bounded": first_bound_exceedance is None, "bound": bound, "first_bound_exceedance": first_bound_exceedance, "maximum_abs": maximum, "checkpoints": checkpoints}
 
 
 def main() -> int:
@@ -404,7 +430,20 @@ def main() -> int:
         runtime, train_probe_states, test_probe_states, schedule,
         args.fire_rate, args.seed + 8000, args.probe_epochs,
     )
-    soak = worst_case_stability_soak(runtime, schedule, args.fire_rate, args.seed + 9000, args.soak_moves)
+    soak = worst_case_stability_soak(
+        runtime, schedule, args.fire_rate, args.seed + 9000,
+        args.soak_moves, args.stability_limit,
+    )
+    acceptance = {
+        "bounded_510_move_soak": bool(soak["finite"] and soak["bounded"] and soak["moves_completed"] == args.soak_moves),
+        "short_schedule_standard_completion": evaluations["short_20_24"]["completed"] == len(specs),
+        "long_schedule_standard_completion": evaluations["long_50_59"]["completed"] == len(specs),
+        "held_out_legality_probe_at_least_0_90": probes["test"]["legality_bit_accuracy"] >= 0.90,
+        "held_out_top_disk_probe_at_least_0_80": probes["test"]["top_disk_accuracy"] >= 0.80,
+        "held_out_peg_role_probe_at_least_0_80": probes["test"]["peg_role_accuracy"] >= 0.80,
+        "held_out_subgoal_probe_at_least_0_80": probes["test"]["subgoal_disk_accuracy"] >= 0.80,
+    }
+    acceptance["hypothesis_a_passed"] = all(acceptance.values())
     final_checkpoint = output / "final_resume.pt"
     save_resume(final_checkpoint, model, heads, optimizer, "complete", config, curves)
     result = {
@@ -417,6 +456,8 @@ def main() -> int:
         "closed_loop": evaluations,
         "evaluation_set": "all standard transfers n=1..6 plus goal-0 standard transfers n=7,8",
         "worst_case_persistent_stability_soak": soak,
+        "acceptance": acceptance,
+        "functional_freeze_eligible": bool(acceptance["hypothesis_a_passed"]),
         "independent_hidden_state_probe": probes,
         "final_checkpoint": {"path": str(final_checkpoint.relative_to(ROOT)), "sha256": digest(final_checkpoint)},
         "deployment_boundary": "only locked 1,916-parameter NCA; auxiliary heads and oracle labels are training-only",
