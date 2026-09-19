@@ -1,10 +1,16 @@
-# P03 G2 decision packet: immutable original NCA and proposed Hanoi contract
+# P03 G2 decision record: immutable original NCA and accepted Hanoi contract
 
-## Decision requested
+## Gate outcome
 
-Accept the reproduced original CartPole NCA operator graph as immutable, and
-choose the bounded observation/action contract that P04 and P05 may target.
-No Hanoi adapter or training has been implemented.
+**G2 accepted on 2026-09-19.** The user selected the recommended Option A
+without modification. ADR-0002 is accepted. P04 is authorized by this gate but
+has not begun.
+
+## Accepted decision
+
+The reproduced original CartPole NCA operator graph is immutable. The bounded
+Option A observation/action contract below is the interface that P04 and P05 may
+target. No Hanoi adapter or training has been implemented.
 
 ## Immutable original contract
 
@@ -45,10 +51,10 @@ edit it.
   produce the paper's reported no-damage mean of 13,273. Exact historical
   empirical reproduction is therefore unavailable from the released artifacts.
 
-## Proposed differences for the Hanoi derivative
+## Accepted differences for the Hanoi derivative
 
-These are proposals only. P05 must express accepted changes in a separate
-difference manifest and rerun all original regressions.
+These are the accepted interface constraints. P05 must express them in a
+separate difference manifest and rerun all original regressions.
 
 ### Common across all viable options
 
@@ -67,7 +73,7 @@ difference manifest and rerun all original regressions.
 - Select one compile-time bound `N_MAX`; represent smaller puzzles explicitly
   rather than changing tensor shapes at runtime.
 
-### Option A - disk-location one-hot, `N_MAX=8` (recommended)
+### Option A - disk-location one-hot, `N_MAX=8` (accepted)
 
 For each disk from smallest to largest, provide three peg-location bits and one
 present bit: `8 * 4 = 32` values. Add a three-value one-hot goal peg and one
@@ -99,18 +105,17 @@ Uses 28 logical observations including goal/count and reduces experiment and
 input-layout cost. It weakens the bounded variable-disk claim and risks forcing
 an interface change if eight-disk evaluation is later desired.
 
-## Recommendation
+## Accepted recommendation
 
-Accept Option A with `N_MAX=8`. It represents state without supplying a solution,
+Option A with `N_MAX=8` represents state without supplying a solution,
 supports every puzzle size 1 through 8 with one fixed interface, and makes
 exhaustive P04 verification tractable (`3^8 = 6,561` legal disk-location states
 before goal selection). Retain all six actions even when some are illegal so
 legality behavior is measurable rather than hidden.
 
-## Acceptance consequences
+## Gate consequences
 
-If accepted, P04 may implement only the deterministic environment/oracle against
-this interface. P05 may then create a separate adapter and difference manifest.
-Rejecting or changing the option leaves the canonical original reproduction
-unchanged.
-
+P04 may implement only the deterministic environment/oracle against this
+interface. P05 may then create a separate adapter and difference manifest. The
+canonical original reproduction remains unchanged. Any later change to the
+accepted interface requires a superseding ADR.

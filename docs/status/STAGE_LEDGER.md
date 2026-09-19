@@ -17,7 +17,7 @@ This file is the persistent authority for implementation-stage status. Chat hist
 | P00 | Bootstrap and governing context | **Complete** | None |
 | P01 | Platform and toolchain research | **Complete — G1 accepted** | G1 accepted |
 | P02 | Repository and reproducible scaffold | **Complete** | None |
-| P03 | Exact original NCA reproduction | **Implementation complete - G2 pending** | G2 pending |
+| P03 | Exact original NCA reproduction | **Complete - G2 accepted** | G2 accepted |
 | P04 | Hanoi environment and oracle | Not started | None |
 | P05 | Software controls and NCA training | Not started | G3 |
 | P06 | Model freeze and manifest | Not started | None |
@@ -326,10 +326,10 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 
 ### Status
 
-- **Implementation complete; stopped at G2** on 2026-09-19.
+- **Complete; G2 accepted** on 2026-09-19.
 - Branch: `codex/p03-original-nca-reproduction`; implementation commit `770b882`.
-- Human gate: **G2 pending user acceptance** of ADR-0002 and the bounded
-  observation/action option. P04 has not begun.
+- Human gate: **G2 accepted** on 2026-09-19. The user selected recommended
+  Option A without modification. P04 has not begun.
 
 ### Acceptance criteria
 
@@ -350,6 +350,8 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 - [x] Add a reproducible environment lock and CI coverage.
 - [x] Update traceability, ADR index, governance hashes, and this ledger.
 - [x] Prepare an unaccepted G2 packet and ADR; do not begin P04 or training.
+- [x] Record the user's G2 acceptance, accept ADR-0002, close traceability, and
+  preserve the boundary before P04.
 
 ### Artifacts
 
@@ -364,7 +366,7 @@ P02 created no NCA model or RTL behavior and did not begin P03.
   `docs/verification/P03_EXACT_REPRODUCTION.md`, and
   `docs/verification/P03_EMPIRICAL_REPRODUCTION.md`.
 - Gate: `docs/architecture/P03_G2_OPERATOR_AND_HANOI_CONTRACT_PACKET.md` and
-  proposed `docs/decisions/ADR-0002-original-nca-and-hanoi-interface.md`.
+  accepted `docs/decisions/ADR-0002-original-nca-and-hanoi-interface.md`.
 
 ### Commands run and observed results
 
@@ -379,6 +381,8 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 | Repository smoke | bundled Python 3.12.14: `python scripts/run_smoke.py` | Pass; scaffold and updated reproducibility checks |
 | Syntax/manifest checks | `compileall`, JSON parsing, scope scan, and governance hash validation | Pass |
 | Optional lint probe | bundled Python `-m ruff check reference/original_nca scripts` | Not run: Ruff is not installed in the selected runtime; unit, compile, JSON, and diff checks passed |
+| Close G2 documentation | PowerShell content assertions and P04-boundary scope scan | Pass; Option A recorded consistently and 0 P04 implementation files found |
+| Revalidate after G2 | Bundled Python 3.12.14 by absolute path: `scripts/run_smoke.py` and `-m unittest discover -s reference/original_nca/tests -v`; `git diff --check` | Pass; scaffold/reproducibility smoke and all 12 original-NCA tests passed; clean diff formatting |
 
 ### Quantitative measurements
 
@@ -398,9 +402,10 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 
 ### ADRs
 
-- `ADR-0002` is **Proposed** and remains unaccepted at G2.
-- Recommendation: immutable original contract plus disk-location one-hot
-  encoding with `N_MAX=8` and six unmasked directed actions.
+- `ADR-0002` is **Accepted** at G2 on 2026-09-19.
+- Accepted decision: immutable original contract plus disk-location one-hot
+  encoding with `N_MAX=8`, 36 logical observations, six ordered unmasked
+  directed actions, persistent between-move hidden state, and episode reset.
 
 ### Deviations from plan
 
@@ -427,8 +432,8 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 - Input coordinate `(5,12)` versus `(5,13)`, cross-episode grid reset, and the
   applied learning-rate schedule remain source/notebook ambiguities.
 
-### Next-stage boundary
+### G2 outcome and next-stage boundary
 
-P03 stops at G2. The user must accept or revise ADR-0002, especially `N_MAX` and
-the observation encoding, before P04. P04, any adapter, and all Hanoi-specific
-training remain unstarted.
+G2 is accepted and P03 is complete. P04 is now eligible to begin only upon an
+explicit user request. P04, every Hanoi adapter, and all Hanoi-specific training
+remain unstarted.

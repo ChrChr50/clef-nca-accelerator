@@ -1,7 +1,8 @@
 # ADR-0002: Immutable original NCA and bounded Hanoi interface
 
-- Status: **Proposed**
-- Date: 2026-09-18
+- Status: **Accepted**
+- Proposed: 2026-09-18
+- Accepted: 2026-09-19
 - Deciders: User
 - Stage: P03
 - Human gate: G2
@@ -30,7 +31,7 @@ historical behavior. The complete evidence and options are in
 2. Per-peg occupancy/rank matrix at `N_MAX=8`.
 3. Disk-location one-hot at the smaller `N_MAX=6`.
 
-## Proposed decision
+## Decision
 
 Accept the original contract in `reference/original_nca/operator_manifest.json`
 as immutable. Select Option 1 with `N_MAX=8`, six outputs ordered `0->1`, `0->2`,
@@ -39,6 +40,11 @@ hidden state between moves, and episode-boundary reset. The host provides the
 36-value bounded observation and applies legal transitions; it does not provide
 the next correct move. A separate P05 difference manifest must declare every
 architectural and training change.
+
+The user accepted this recommended option without modification at G2 on
+2026-09-19. This acceptance freezes the interface decision for P04 and later
+stages; changing the bound, encoding, action order, selection policy, or reset
+policy requires a superseding ADR.
 
 ## Consequences
 
@@ -60,4 +66,3 @@ encoding requires a superseding ADR; it does not modify the original reference.
 
 This is a conventional fixed-weight NCA derivative interface. It is not evidence
 of autopoiesis, closure to efficient cause, or Medium Rosen.
-
