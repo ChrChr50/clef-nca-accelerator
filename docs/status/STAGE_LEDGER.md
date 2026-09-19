@@ -18,7 +18,7 @@ This file is the persistent authority for implementation-stage status. Chat hist
 | P01 | Platform and toolchain research | **Complete — G1 accepted** | G1 accepted |
 | P02 | Repository and reproducible scaffold | **Complete** | None |
 | P03 | Exact original NCA reproduction | **Complete - G2 accepted** | G2 accepted |
-| P04 | Hanoi environment and oracle | Not started | None |
+| P04 | Hanoi environment and oracle | **Complete** | None |
 | P05 | Software controls and NCA training | Not started | G3 |
 | P06 | Model freeze and manifest | Not started | None |
 | P07 | Fixed-point golden model | Not started | G4 |
@@ -459,3 +459,75 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 G2 is accepted and P03 is complete. P04 is now eligible to begin only upon an
 explicit user request. P04, every Hanoi adapter, and all Hanoi-specific training
 remain unstarted.
+
+## P04 — Hanoi environment and oracle
+
+### Status
+
+- **Complete** on 2026-09-19.
+- Branch: `codex/p04-hanoi-environment`; implementation commit recorded after validation below.
+- Human gate: none. P05/G3 has not begun.
+
+### Acceptance criteria
+
+- [x] Read the complete P03 downstream contract and accepted ADR-0002 first.
+- [x] Implement canonical states for `1 <= n <= 8`, all goals, exact 36-value observations, and the accepted six ordered unmasked actions.
+- [x] Specify illegal actions as deterministic no-ops with a separate legality result.
+- [x] Keep reward and target shaping outside transition semantics for G3.
+- [x] Implement reproducible reset, terminal, caller-supplied move budget, serialization, and SHA-256 state/snapshot hashes.
+- [x] Implement a reverse-graph optimal-distance and complete optimal-action-set oracle for training/evaluation only.
+- [x] Independently check every oracle distance with a largest-disk recurrence.
+- [x] Exhaust all states for disk counts 1--8, all goals, and all six actions, including legality, inverse edges, monotonicity, ties, and standard-start bounds.
+- [x] Add and negatively test an oracle import/build firewall for model export and synthesized RTL artifacts.
+- [x] Re-run repository smoke, P03 regressions, and reproducibility checks.
+- [x] Update ledger and requirements traceability without beginning training.
+
+### Artifacts
+
+- `reference/hanoi/environment.py`, `__init__.py`, `environment_manifest.json`, and `README.md`
+- `reference/hanoi/oracle.py`
+- `reference/hanoi/tests/test_environment.py`
+- `reference/hanoi/tests/test_oracle_exhaustive.py`
+- `reference/hanoi/tests/test_firewall.py`
+- `scripts/check_oracle_firewall.py`
+- `docs/verification/P04_HANOI_ENVIRONMENT_AND_ORACLE.md`
+- `.github/workflows/smoke.yml` and `scripts/run_smoke.py` integration
+
+### Commands run and observed results
+
+| Purpose | Command | Result |
+|---|---|---|
+| Initial bounded suite | bundled Python `-m unittest discover -s reference/hanoi/tests -v` | First run: 8/10 passed; exposed one incorrect hand-entered golden hash and a public-package docstring matching a forbidden import token |
+| Corrected bounded suite | bundled Python `-m unittest discover -s reference/hanoi/tests -v` | Pass: 10/10 tests in 2.893 s; 29,520 states and 177,120 actions exhausted |
+| P03 plus P04 regression | bundled Python `scripts/run_smoke.py`; bundled Python `-m unittest discover -s reference/original_nca/tests -v`; bundled Python `-m unittest discover -s reference/hanoi/tests -v` | Pass: smoke; 17/17 P03 tests in 0.130 s; 10/10 P04 tests in 2.936 s |
+| Final hardened P04 suite/smoke | bundled Python `-m unittest discover -s reference/hanoi/tests -v`; bundled Python `scripts/run_smoke.py` | Pass: 11/11 tests in 6.185 s; smoke passed with 16 scaffold files, 20 directories, 7 governance hashes, NumPy 2.3.5 lock, Python 3.12, and clean oracle firewall |
+| Static/manifest validation | `git diff --check`; bundled Python `-m json.tool reference/hanoi/environment_manifest.json` | Pass; no whitespace errors and valid JSON |
+
+### Quantitative measurements
+
+- 29,520 state/goal combinations checked: `3 * sum(3^n, n=1..8)`.
+- 177,120 action attempts checked across all six ordered actions.
+- 88,488 legal transitions and 88,632 illegal deterministic no-ops.
+- 6,561 eight-disk assignments checked independently for each of three goals.
+- 0 ambiguous optimal-action sets observed; the tuple-valued API and exhaustive reducing-action comparison preserve tie support.
+- Every reverse-BFS distance matched the independent recurrence.
+- Every standard source/distinct-goal distance matched `2^n-1` for `n=1..8`.
+- 0 oracle tables or traces committed to deployable trees; 2 deliberate contaminated fixtures rejected by firewall tests.
+- 0 training runs, Hanoi NCA adapters, model exports, or RTL behavior added.
+
+### ADRs
+
+- ADR-0002 remains accepted and unchanged. P04 implements its bounded interface.
+- No new ADR was required. The actual move-budget value and all reward/target choices remain explicitly deferred to G3, as required.
+
+### Deviations and limitations
+
+- Exhaustive analysis found no ambiguous shortest-action sets for a fixed three-peg terminal tower. The oracle still returns a complete tuple, and the test computes the complete reducing set, so ties cannot be silently discarded if the contract changes.
+- The move-budget mechanism is implemented, but no default policy value is selected because P05/G3 owns that decision.
+- The firewall is a repository import/content/build-input guard, not a proof about untracked external build scripts. Later export and RTL stages must retain it in their artifact manifests.
+
+### Next-stage boundary
+
+P04 is complete. P05 may begin only on an explicit user request. P05 must read
+the P03 downstream contract, accepted G2 evidence, original training contract,
+and this P04 evidence, then stop at G3. No training has begun.

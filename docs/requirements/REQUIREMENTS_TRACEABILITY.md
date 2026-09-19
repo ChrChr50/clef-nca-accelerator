@@ -46,7 +46,7 @@ This matrix maps governing requirements to implementation artifacts and observed
 | BASE-004 | The bit-accurate fixed-point model is the golden RTL specification, with exact agreement at declared boundaries. | Project invariants, Baseline 4 | P07–P12 | Future bit-exact regression reports | Recorded |
 | BASE-005 | Stochastic schedules are reproducible under fixed seeds or supplied mask traces. | Project invariants, Baseline 5 | P03, P06–P07, P11–P12 | Future deterministic replay tests | Recorded |
 | BASE-006 | Keep the technology-independent core free of vendor primitives; isolate FPGA and ASIC technology behind wrappers. | Builder skill rule 4; project invariants, Baseline 6 | P02, P08–P17 | `rtl/core/`, `rtl/wrappers/fpga/`, `rtl/wrappers/asic/`, `boards/de1_soc/`, `config/toolchains.toml`; no RTL behavior exists yet | Verified for P02 structural boundary; behavioral audit awaits RTL stages |
-| BASE-007 | Baseline RTL contains no explicit Hanoi solver, move table, recursive algorithm, or oracle-derived state/action ROM. | Builder skill rule 6; project invariants, Baseline 7 | P04, P08–P14 | Future source/manifest audit | Recorded |
+| BASE-007 | Baseline RTL contains no explicit Hanoi solver, move table, recursive algorithm, or oracle-derived state/action ROM. | Builder skill rule 6; project invariants, Baseline 7 | P04, P08–P14 | `scripts/check_oracle_firewall.py`; negative firewall test; P04 evidence report | Verified for P04 repository boundary; must be reverified for later RTL/export artifacts |
 | BASE-008 | Parameterize grid dimensions, numerical widths, MAC lanes, epoch count, and relevant memory geometry where verification is not weakened. | Builder skill rule 5 | P03, P07–P12 | Future manifests, elaboration tests, synthesis sweeps | Recorded |
 | BASE-009 | Diagnose model, quantization, RTL arithmetic, RTL temporal, interface, and physical-design failures separately. | Builder skill rule 8 | P05–P17 | Future classified regression/bring-up reports | Recorded |
 
@@ -107,3 +107,15 @@ P00 establishes documentation evidence only. No entry above should be read as ev
 | P03-008 | Preserve upstream license boundaries and do not silently redistribute ambiguous artifacts. | P02 retention policy; revised P03 prompt | `.gitignore`; provenance license record; upstream verifier reads local clone | Verified |
 | P03-009 | Prepare G2 with immutable original contract and explicit six-action, bounded variable-disk differences. | G2 table; revised P03 prompt | G2 decision record; accepted ADR-0002; user acceptance on 2026-09-19 | Verified; G2 accepted with recommended Option A |
 | P03-010 | Do not begin P04 or task-specific training before G2 acceptance. | Revised P03 prompt | Scope audit; no adapter/environment/oracle/training artifacts | Verified |
+
+## P04 Hanoi environment and oracle requirements
+
+| ID | Requirement | Source | Evidence | Status |
+|---|---|---|---|---|
+| P04-001 | Implement the accepted canonical `N_MAX=8` state, exact 36-value observation order, all goals, and six ordered unmasked actions. | `STAGE_PROMPTS.md`, P04; ADR-0002 | `reference/hanoi/environment.py`; `environment_manifest.json`; environment and exhaustive tests | Verified |
+| P04-002 | Make illegal actions deterministic no-ops with separately reported legality, independent of reward/target shaping. | `STAGE_PROMPTS.md`, P04 | `transition`; `StepResult`; no reward API; directed and exhaustive tests | Verified |
+| P04-003 | Provide reproducible reset, terminal, move-budget, serialization, and state-hash behavior without selecting G3 policy. | `STAGE_PROMPTS.md`, P04; P05 G3 boundary | SHA-256 counter reset; canonical snapshot/state JSON; hash goldens; episode tests; caller-supplied budget | Verified |
+| P04-004 | Implement an independent optimal-distance and complete optimal-action-set oracle for training/evaluation only. | `STAGE_PROMPTS.md`, P04 | `reference/hanoi/oracle.py`; reverse BFS plus independent recurrence | Verified |
+| P04-005 | Exhaust all `3^8` states for every goal, all smaller sizes, all actions, legality, inverse consistency, distance monotonicity, ambiguity, and `2^n-1` standard bounds. | `STAGE_PROMPTS.md`, P04 | `test_oracle_exhaustive.py`; 29,520 states; 177,120 actions; P04 evidence report | Verified |
+| P04-006 | Prevent oracle modules, tables, distances, and traces from entering model export or synthesized RTL artifacts. | `STAGE_PROMPTS.md`, P04; BASE-007 | `scripts/check_oracle_firewall.py`; positive repository scan; deliberate contaminated-fixture rejection; smoke/CI integration | Verified for current repository and build inputs |
+| P04-007 | Preserve the immutable P03 reproduction and do not begin Hanoi training. | P03 downstream contract; `STAGE_PROMPTS.md`, P04 | P03 regression; scope audit; no training/model/RTL behavior added | Verified |

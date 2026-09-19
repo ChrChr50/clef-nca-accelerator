@@ -9,7 +9,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CHECKS = ("scripts/check_scaffold.py", "scripts/check_reproducibility.py")
+CHECKS = (
+    "scripts/check_scaffold.py",
+    "scripts/check_reproducibility.py",
+    "scripts/check_oracle_firewall.py",
+)
 
 
 def main() -> int:

@@ -25,3 +25,5 @@ jobs:
         run: python scripts/run_smoke.py
       - name: Run original NCA reference tests
         run: python -m unittest discover -s reference/original_nca/tests -v
+      - name: Run exhaustive Hanoi environment and oracle tests
+        run: python -m unittest discover -s reference/hanoi/tests -v

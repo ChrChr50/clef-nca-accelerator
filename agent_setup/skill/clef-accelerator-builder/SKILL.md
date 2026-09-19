@@ -18,6 +18,8 @@ Implement the current stage in `docs/status/STAGE_LEDGER.md`. Read the user-prov
 
 Read `references/project-invariants.md` before any architecture, RTL, training, evaluation, or claim-related stage. Read `references/stage-contract.md` before completing a stage.
 
+For P04 and every later stage, also read `references/p03-downstream-contract.md`. It routes later work to the accepted executable NCA contract, its known paper/source discrepancies, the accepted Hanoi interface, and the upstream mechanisms that must be treated as prior-art controls rather than rediscovered or mislabeled as Clef.
+
 ## Implementation rules
 
 1. Inspect the repository and current ledger before acting. Preserve completed stage contracts.
