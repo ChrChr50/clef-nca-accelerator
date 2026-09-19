@@ -365,6 +365,9 @@ P02 created no NCA model or RTL behavior and did not begin P03.
   `requirements/ci.lock`.
 - Exact evidence: `reference/original_nca/golden/golden_vectors.json`, unit tests,
   generation tool, and upstream verifier.
+- Cross-platform exact-boundary evidence:
+  `reference/original_nca/golden/golden_arrays.npz` (50,555 bytes; SHA-256
+  `ABCB31EDF5A88CD7A93276D168A3A382674205054842F56722792D5FDE9BA099`).
 - Empirical evidence: `reference/original_nca/empirical_results.json`, retaining
   per-seed outcomes, action hashes, runtime versions, and censoring flags.
 - Reports: `PROVENANCE.md`, `DISCREPANCIES.md`,
@@ -394,6 +397,8 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 | Independent backend comparison | Bundled Python 3.12.14: `reference/original_nca/tools/verify_tfjs.py --upstream self-organized-control --node <bundled-node>` | Pass; TensorFlow.js 3.7.0; local-delta max absolute error `4.31388617e-06`, full-step error `3.86685133e-06`, both below `2e-5` |
 | Acceptance-audit empirical attempt | Bundled Python 3.12.14: `reference/original_nca/tools/run_empirical.py --upstream self-organized-control --model model1 --episodes 3 --max-steps 100 --output reference/original_nca/empirical_results.json` | Pass; 45 seeded episodes across 15 conditions; 14 condition summaries contain right-censored episodes; no statistical paper-equivalence pass claimed |
 | Acceptance-audit repository validation | Bundled Python 3.12.14: `scripts/run_smoke.py`, `-m compileall -q reference/original_nca scripts`, reference JSON parse, and `git diff --check` | Pass; smoke, compilation, manifests, JSON, governance hashes, and diff formatting validated |
+| Diagnose hosted CI | GitHub Actions run `35451832420`, Ubuntu 24.04, Python 3.12, NumPy 2.3.5 | Fail before repair: 3 of 17 tests rejected Windows-generated whole-array hashes; the remaining 14 tests passed. Observed hashes differed because optimized NumPy reductions are platform dependent. |
+| Repair cross-platform golden checks | Generated `golden_arrays.npz`; reran bundled Python 3.12.14 unit suite, upstream verification, compile/JSON/archive checks, and `git diff --check` | Local pass: all 17 tests, three checkpoint operator/CartPole rollouts, and the 50,555-byte three-array archive. Exact hashes remain required on the declared Windows runtime; every platform now compares every stored element with `rtol=atol=2e-5`. Local repository smoke was not rerun to success because unrelated uncommitted user changes to the governed skill intentionally make its recorded package hash stale; those files were preserved and excluded from this repair. |
 
 ### Quantitative measurements
 
@@ -436,8 +441,10 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 - `setup.py` says MIT, but no license text or copyright notice is present;
   redistribution remains unresolved.
 - The original resolved Python environment and all historical seeds are absent.
-- Cross-backend floating reductions may need tolerance even when the operator
-  graph and inputs match exactly.
+- Optimized NumPy reductions are not byte-identical between the Windows and
+  Ubuntu wheels even at NumPy 2.3.5. Exact hashes therefore identify the
+  declared Windows arithmetic runtime; cross-platform and cross-backend checks
+  compare complete arrays at `rtol=atol=2e-5`.
 - Current upstream code's 10,001-step maximum conflicts with the paper's
   13,273-step mean, so the paper table is not exactly regenerable from HEAD.
 - The bounded CPU empirical run is right-censored and is an implementation smoke

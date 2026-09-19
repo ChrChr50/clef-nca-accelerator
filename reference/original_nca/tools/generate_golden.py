@@ -76,10 +76,30 @@ def case(weights: NCAWeights, checkpoint: str) -> dict[str, object]:
     }
 
 
+def synthetic_array_case() -> dict[str, np.ndarray]:
+    """Full arrays used for cross-platform elementwise golden comparison."""
+
+    nca = CanonicalNCA(synthetic_weights())
+    grid = seeded_initial_grid(1701)
+    observations = np.asarray([[0.01, -0.02, 0.03, -0.04]], dtype=np.float32)
+    masks = seeded_masks(2701, 4)
+    delta = nca.local_delta(grid)
+    step = nca.step(grid, observations, masks[0])
+    rollout = grid
+    for mask in masks:
+        rollout = nca.step(rollout, observations, mask)
+    return {
+        "local_delta": np.asarray(delta, dtype="<f4"),
+        "complete_step": np.asarray(step, dtype="<f4"),
+        "four_step_rollout": np.asarray(rollout, dtype="<f4"),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--upstream", type=Path)
     parser.add_argument("--write", type=Path)
+    parser.add_argument("--write-arrays", type=Path)
     args = parser.parse_args()
     cases = [case(synthetic_weights(), "synthetic-v1")]
     if args.upstream:
@@ -97,6 +117,8 @@ def main() -> int:
         args.write.write_text(rendered, encoding="utf-8")
     else:
         print(rendered, end="")
+    if args.write_arrays:
+        np.savez_compressed(args.write_arrays, **synthetic_array_case())
     return 0
 
 

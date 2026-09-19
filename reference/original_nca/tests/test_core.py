@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 import unittest
 from pathlib import Path
 
@@ -39,13 +40,32 @@ class CoreTests(unittest.TestCase):
             (ROOT / "reference/original_nca/golden/golden_vectors.json").read_text()
         )
         cls.golden = next(case for case in vectors["cases"] if case["checkpoint"] == "synthetic-v1")
+        with np.load(
+            ROOT / "reference/original_nca/golden/golden_arrays.npz",
+            allow_pickle=False,
+        ) as arrays:
+            cls.golden_arrays = {name: arrays[name].copy() for name in arrays.files}
+
+    def assert_cross_platform_golden(
+        self, observed: np.ndarray, array_name: str, hash_name: str
+    ) -> None:
+        np.testing.assert_allclose(
+            observed,
+            self.golden_arrays[array_name],
+            rtol=2e-5,
+            atol=2e-5,
+        )
+        if sys.platform == "win32":
+            self.assertEqual(digest(observed), self.golden[hash_name])
 
     def test_parameter_count(self) -> None:
         self.assertEqual(self.nca.weights.parameter_count, 1916)
 
     def test_local_update_golden(self) -> None:
         delta = self.nca.local_delta(seeded_initial_grid(1701))
-        self.assertEqual(digest(delta), self.golden["local_delta_sha256_f32le"])
+        self.assert_cross_platform_golden(
+            delta, "local_delta", "local_delta_sha256_f32le"
+        )
 
     def test_local_operator_against_independent_scalar_oracle(self) -> None:
         grid = seeded_initial_grid(1701)
@@ -83,9 +103,14 @@ class CoreTests(unittest.TestCase):
         mask = seeded_masks(2701, 1)[0]
         observation = np.asarray([[0.01, -0.02, 0.03, -0.04]], dtype=np.float32)
         state = self.nca.step(grid, observation, mask)
-        self.assertEqual(digest(state), self.golden["complete_step_sha256_f32le"])
-        np.testing.assert_array_equal(
-            self.nca.readout(state)[0], np.asarray(self.golden["complete_step_readout"], np.float32)
+        self.assert_cross_platform_golden(
+            state, "complete_step", "complete_step_sha256_f32le"
+        )
+        np.testing.assert_allclose(
+            self.nca.readout(state)[0],
+            np.asarray(self.golden["complete_step_readout"], np.float32),
+            rtol=2e-5,
+            atol=2e-5,
         )
 
     def test_fixed_rollout_golden(self) -> None:
@@ -94,7 +119,9 @@ class CoreTests(unittest.TestCase):
         observation = np.asarray([[0.01, -0.02, 0.03, -0.04]], dtype=np.float32)
         for mask in masks:
             state = self.nca.step(state, observation, mask)
-        self.assertEqual(digest(state), self.golden["rollout_sha256_f32le"])
+        self.assert_cross_platform_golden(
+            state, "four_step_rollout", "rollout_sha256_f32le"
+        )
 
     def test_seeded_stochastic_mask_and_supplied_noise(self) -> None:
         seed = 4103

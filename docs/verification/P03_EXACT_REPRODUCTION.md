@@ -26,12 +26,14 @@ cell masks, and optional supplied noise/damage values, the suite checks:
    behavior, curriculum targets, pool persistence/reinitialization, and the
    50-through-59 schedule.
 
-The checked-in byte contract is C-order little-endian IEEE-754 binary32.
-Hashes are exact within the pinned NumPy 2.3.5 runtime. A scalar local-rule
-oracle separately evaluates the 3x3 operator and agrees within `2e-6`; this
-tolerance covers reduction-order differences. A future historical TensorFlow
-environment must use elementwise tolerances unless its device/kernel reduction
-order is also pinned.
+The checked-in byte contract is C-order little-endian IEEE-754 binary32. Exact
+hashes apply to the declared Windows x86-64, Python 3.12.14, NumPy 2.3.5
+arithmetic runtime. NumPy wheels on Windows and Linux may use different BLAS or
+vector reduction orders despite matching versions, so cross-platform CI compares
+the complete arrays in `golden/golden_arrays.npz` elementwise with
+`rtol=2e-5, atol=2e-5`. This is a full-array check, not a sampled or hash-bypass
+check. A scalar local-rule oracle separately agrees within `2e-6`, and the
+TensorFlow.js comparison uses the same `2e-5` cross-backend ceiling.
 
 ## Checkpoint coverage
 

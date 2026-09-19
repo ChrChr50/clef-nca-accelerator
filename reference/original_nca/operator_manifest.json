@@ -138,7 +138,18 @@
       "pool_persistence_and_reinitialization"
     ],
     "byte_contract": "C-order little-endian IEEE-754 binary32",
-    "backend_note": "hash equality is required for this NumPy runtime; cross-backend TensorFlow comparisons require elementwise tolerance because reduction order is backend-dependent",
+    "hash_equality_runtime": {
+      "platform": "Windows x86-64",
+      "python": "3.12.14",
+      "numpy": "2.3.5"
+    },
+    "cross_platform_golden": {
+      "artifact": "golden/golden_arrays.npz",
+      "comparison": "elementwise",
+      "rtol": 0.00002,
+      "atol": 0.00002
+    },
+    "backend_note": "exact hashes require the declared arithmetic runtime; Windows/Linux NumPy wheels may choose different floating reduction orders, so cross-platform CI compares complete stored arrays elementwise at the declared tolerance",
     "cross_episode_reset_gap": "the released evaluation harness persists its one-element grid pool across episodes; paper prose says a random grid starts each simulation, so no unobserved historical episode-reset policy is claimed"
   }
 }
