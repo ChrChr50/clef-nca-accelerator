@@ -327,7 +327,8 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 ### Status
 
 - **Complete; G2 accepted** on 2026-09-19.
-- Branch: `codex/p03-original-nca-reproduction`; implementation commit `770b882`.
+- Branch: `codex/p03-original-nca-reproduction`; implementation commit `770b882`;
+  G2 acceptance commit `5665cee`.
 - Human gate: **G2 accepted** on 2026-09-19. The user selected recommended
   Option A without modification. P04 has not begun.
 
