@@ -327,7 +327,7 @@ P02 created no NCA model or RTL behavior and did not begin P03.
 ### Status
 
 - **Implementation complete; stopped at G2** on 2026-09-19.
-- Branch: `codex/p03-original-nca-reproduction`.
+- Branch: `codex/p03-original-nca-reproduction`; implementation commit `770b882`.
 - Human gate: **G2 pending user acceptance** of ADR-0002 and the bounded
   observation/action option. P04 has not begun.
 
