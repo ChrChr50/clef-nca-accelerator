@@ -465,7 +465,7 @@ remain unstarted.
 ### Status
 
 - **Complete** on 2026-09-19.
-- Branch: `codex/p04-hanoi-environment`; implementation commit recorded after validation below.
+- Branch: `codex/p04-hanoi-environment`; implementation commit `ceb9a30`.
 - Human gate: none. P05/G3 has not begun.
 
 ### Acceptance criteria
