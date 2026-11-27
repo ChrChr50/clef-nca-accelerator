@@ -88,3 +88,20 @@ smoke engine is manually released, so its service cycles include that hold.
 The deterministic FIFO test queued six requests: five admitted, one rejected.
 The first waited 1 cycle and spent 61 in service; the four buffered requests
 each waited 51 cycles and spent 11 in service under that bus schedule.
+
+## Live closed-loop co-simulation
+
+Run python tb/soc_mailbox/run_closed_loop.py MODEL2_DIRECTORY with Icarus and
+vvp on PATH (or pass --iverilog and --vvp). The interactive HDL testbench
+returns the actual packet pulled by the RTL. The persistent fidelity32
+software controller evaluates it and supplies the result bit at the simulated
+engine boundary. The plant steps using the action read from the RTL registers.
+Each plant tick is 20 ms of logical time; bus cycles and Python runtime do
+not set this interval. The saved reference is checked after each episode.
+
+All 12 conditions matched across 377 plant ticks. At 60 ms service delay,
+maximum age of the action in use (including hold ticks, excluding startup
+before first publication) was 240/140 ms for FIFO on seeds 10/12 and 100/100
+ms for latest-pending. Survival was 17/10 versus 18/12 ticks respectively.
+At 0 and 20 ms all runs reached the 40-tick cap. These are software-plant,
+RTL-mailbox results with an injected delay, not fitted FPGA measurements.
