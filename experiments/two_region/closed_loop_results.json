@@ -1,0 +1,584 @@
+{
+  "model_sha256": "ee8e4ad597d73dc616e60e91a5af056c96beb9f2c18652cfb1a1906247fbc009",
+  "horizon_ticks": 60,
+  "service_ticks": 1,
+  "tick_ms": 20,
+  "runs": [
+    {
+      "seed": 10,
+      "policy": "raw",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "5652743e99f9b34e598a71067fddc9fed507793f3df8b1caa8cbc66c7ccc173e",
+      "grants": [
+        0,
+        0
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 0,
+      "messages": 0
+    },
+    {
+      "seed": 10,
+      "policy": "dense",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "8d0a6bd179ef026f36fda48cfd0fab186e687468d0c63fc6a2875d07e0fc5c19",
+      "grants": [
+        60,
+        60
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 120,
+      "messages": 120
+    },
+    {
+      "seed": 10,
+      "policy": "fixed",
+      "ticks": 29,
+      "fell": true,
+      "applied_sha256": "596e05abf584808d2ea82e08e0958bd24e22927a630d2e8508798c472113d6de",
+      "grants": [
+        15,
+        14
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 29,
+      "messages": 29
+    },
+    {
+      "seed": 10,
+      "policy": "shuffled",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "3fe560c0bf9c6c0b48b850df07deed0c419398ea8a07ded9853bf2bd8d1ad314",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 10,
+      "policy": "input_only",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "8d0a6bd179ef026f36fda48cfd0fab186e687468d0c63fc6a2875d07e0fc5c19",
+      "grants": [
+        4,
+        56
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 120,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 10,
+      "policy": "local",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "250796615168bb5d97ea832f25e8d22c720c2f1dbc39bf9964ad7d7a1b7bfdbb",
+      "grants": [
+        10,
+        50
+      ],
+      "request_evaluations": 120,
+      "requests": 120,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 11,
+      "policy": "raw",
+      "ticks": 44,
+      "fell": true,
+      "applied_sha256": "9ac326781c796046be94ab6901cebc61401c4bc5c8fa0b36cb4a316a04d04237",
+      "grants": [
+        0,
+        0
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 0,
+      "messages": 0
+    },
+    {
+      "seed": 11,
+      "policy": "dense",
+      "ticks": 44,
+      "fell": true,
+      "applied_sha256": "9ac326781c796046be94ab6901cebc61401c4bc5c8fa0b36cb4a316a04d04237",
+      "grants": [
+        44,
+        44
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 88,
+      "messages": 88
+    },
+    {
+      "seed": 11,
+      "policy": "fixed",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "a076b88fe02cb3e60f67d0756c83c4233d5918d602ce61af8db023012825cc20",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 11,
+      "policy": "shuffled",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "c3b7a33513b61090e2ff962ac8259711032ce6cd70a4906d6d1aa5c91d98b2ae",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 11,
+      "policy": "input_only",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "70c3fb2cea1e03f50c4262443cd7f0a13c53e106ea6f50585565c295855ebcd2",
+      "grants": [
+        15,
+        45
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 120,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 11,
+      "policy": "local",
+      "ticks": 44,
+      "fell": true,
+      "applied_sha256": "9ac326781c796046be94ab6901cebc61401c4bc5c8fa0b36cb4a316a04d04237",
+      "grants": [
+        6,
+        38
+      ],
+      "request_evaluations": 88,
+      "requests": 88,
+      "input_scores": 0,
+      "updates": 44,
+      "messages": 44
+    },
+    {
+      "seed": 12,
+      "policy": "raw",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "a5ecf9009519c5bdad358dbb6e179358da71f8c8ffbb57cf36faf18e028c4746",
+      "grants": [
+        0,
+        0
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 0,
+      "messages": 0
+    },
+    {
+      "seed": 12,
+      "policy": "dense",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "8e343f1dcf8eb6ac1c4af89954063c800f23cd77d54f3643bdcd9c893a07bc43",
+      "grants": [
+        60,
+        60
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 120,
+      "messages": 120
+    },
+    {
+      "seed": 12,
+      "policy": "fixed",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "c2434028b57883fd79b686997d37a120c5660792d925292f5d4b98fcc9f3d9f4",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 12,
+      "policy": "shuffled",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "6499ae92e7deaf63503a657e9ad32759cd66c516ba90debb7ddb63be738fa396",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 12,
+      "policy": "input_only",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "3eb8347cbdcfd9655fd78a94354d9df38e76049d226804950e2d044e72922025",
+      "grants": [
+        7,
+        53
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 120,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 12,
+      "policy": "local",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "0a68ad21eed2d7b3cec82fdc85ff9bfcb6e05b14eba07bce2b26693f228125f0",
+      "grants": [
+        10,
+        50
+      ],
+      "request_evaluations": 120,
+      "requests": 120,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 13,
+      "policy": "raw",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "8553740d02d3767bb20ee332a2ff70fb64e03beb53e97badcd50771c8fc31f67",
+      "grants": [
+        0,
+        0
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 0,
+      "messages": 0
+    },
+    {
+      "seed": 13,
+      "policy": "dense",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "21dc06d9f67394622f4bc741192b07362b2ac3769762b5d87911ab4f5b0066ce",
+      "grants": [
+        60,
+        60
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 120,
+      "messages": 120
+    },
+    {
+      "seed": 13,
+      "policy": "fixed",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "5179eaab03b4d2c35f9bcf6ad84671dbd99f6fb803e8f0f45ecadb42e86ddebd",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 13,
+      "policy": "shuffled",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "e166139d948b7e23dcc1d6b2ae65b2cc7e318ac67dca1c20bb09fb6fe60f8407",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 13,
+      "policy": "input_only",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "344ecfde64b6378cc224363af1f4b0a9191c85cb14242def284fdf5fae837815",
+      "grants": [
+        1,
+        59
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 120,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 13,
+      "policy": "local",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "c92523fa1be313cfa6987e1c3f3557d7d7bafeb3cd02028bcb9ee9f122aa6548",
+      "grants": [
+        13,
+        47
+      ],
+      "request_evaluations": 120,
+      "requests": 120,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 14,
+      "policy": "raw",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "52c7ed30788d6d265b781f6a03b9d0936b5c467d2f5ec5de4706b0bc30f12d1a",
+      "grants": [
+        0,
+        0
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 0,
+      "messages": 0
+    },
+    {
+      "seed": 14,
+      "policy": "dense",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "29ad9cf9822cfe15b3e450244d3cb397b66b1c186be07b6eaea8b55491283fb0",
+      "grants": [
+        60,
+        60
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 120,
+      "messages": 120
+    },
+    {
+      "seed": 14,
+      "policy": "fixed",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "6ad479c0337aa40be27feb6ce98e74494d70467c5628883d739bd4d5ca3a1e61",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 14,
+      "policy": "shuffled",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "dff8ea56234f37b1aa8b5bc175a54eeac0c4822d8f37d8303acc4ed7e6249b65",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 14,
+      "policy": "input_only",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "270711060f0a6f1d1e624b6c6d943bdd1d0ef0f264b0331c4c13ffcfe338fbbd",
+      "grants": [
+        15,
+        45
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 120,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 14,
+      "policy": "local",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "940b2147e86afb795f38d5385720b253811e5152ae5d385146b9785790ae2a8d",
+      "grants": [
+        8,
+        52
+      ],
+      "request_evaluations": 120,
+      "requests": 120,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 15,
+      "policy": "raw",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "2aaa2bde4617e2b596b8f232e53bab47f207d2170346d9b8af9ef05da267c186",
+      "grants": [
+        0,
+        0
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 0,
+      "messages": 0
+    },
+    {
+      "seed": 15,
+      "policy": "dense",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "864683d92f3250df06142dfd0e4236e8832da4e6ea033dfab25b5221691db927",
+      "grants": [
+        60,
+        60
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 120,
+      "messages": 120
+    },
+    {
+      "seed": 15,
+      "policy": "fixed",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "320d940551b3036d55e725443d14cf3e39b4f3615cb086f9dcfbeaafde9aeffd",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 15,
+      "policy": "shuffled",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "bd11bc0ba2dcd55edb728f0fd7fffca8627e4aa30375dc1a92ac2a60cb6a0476",
+      "grants": [
+        30,
+        30
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 15,
+      "policy": "input_only",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "397f7203cb515ec1c136f1c3f2ae78031d7cc9175c74a31dfb054aaaae5274d8",
+      "grants": [
+        3,
+        57
+      ],
+      "request_evaluations": 0,
+      "requests": 0,
+      "input_scores": 120,
+      "updates": 60,
+      "messages": 60
+    },
+    {
+      "seed": 15,
+      "policy": "local",
+      "ticks": 60,
+      "fell": false,
+      "applied_sha256": "864683d92f3250df06142dfd0e4236e8832da4e6ea033dfab25b5221691db927",
+      "grants": [
+        8,
+        52
+      ],
+      "request_evaluations": 120,
+      "requests": 120,
+      "input_scores": 0,
+      "updates": 60,
+      "messages": 60
+    }
+  ]
+}

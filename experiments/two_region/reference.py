@@ -6,30 +6,44 @@ from pathlib import Path
 import random
 
 
-def run(samples, schedule=None):
-    state = [0., 0.]
-    inbox = [0., 0.]
-    grants, history = [], []
-    for tick, sample in enumerate(samples):
-        # The detector observes only local input, local state and last peer message.
-        drive = [sample[i] + 0.25 * inbox[i] for i in range(2)]
-        request = [abs(drive[i] - state[i]) for i in range(2)]
-        if schedule is None:
+class Regions:
+    def __init__(self):
+        self.state = [0., 0.]
+        self.inbox = [0., 0.]
+        self.request_evaluations = 0
+        self.requests = 0
+        self.updates = 0
+        self.messages = 0
+
+    def step(self, sample, tick, selected=None):
+        drive = [sample[i] + 0.25 * self.inbox[i] for i in range(2)]
+        if selected is None:
+            request = [abs(drive[i] - self.state[i]) for i in range(2)]
+            self.request_evaluations += 2
+            self.requests += sum(value > 0 for value in request)
             if max(request) == 0:
                 selected = ()
             elif request[0] == request[1]:
                 selected = (tick % 2,)
             else:
                 selected = (int(request[1] > request[0]),)
-        else:
-            selected = schedule[tick]
-        # Snapshot semantics: a message becomes visible on the next tick.
         for i in selected:
-            state[i] = 0.5 * state[i] + 0.5 * math.tanh(drive[i])
+            self.state[i] = 0.5 * self.state[i] + 0.5 * math.tanh(drive[i])
+            self.updates += 1
         for i in selected:
-            inbox[1-i] = state[i]
+            self.inbox[1-i] = self.state[i]
+            self.messages += 1
+        return selected
+
+
+def run(samples, schedule=None):
+    regions = Regions()
+    grants, history = [], []
+    for tick, sample in enumerate(samples):
+        plan = None if schedule is None else schedule[tick]
+        selected = regions.step(sample, tick, plan)
         grants.append(selected)
-        history.append(tuple(state))
+        history.append(tuple(regions.state))
     return grants, history
 
 
