@@ -57,3 +57,9 @@ Technical requirements are mapped in
 [requirements traceability](requirements/REQUIREMENTS_TRACEABILITY.md).
 Architecture choices and acceptance scope are recorded in
 [design decisions](decisions/README.md).
+
+## Expansion branch, 2026-11-27
+
+The continuous CartPole software mailbox is implemented. ADR-0019 defines timing and replay. Recorded runs are in experiments/continuous_mailbox_trace.json.
+
+On seeds 10 and 12, zero and one tick delay reached the 40-tick cap for both policies. At three ticks FIFO terminated at ticks elapsed 17 and 10, latest at 18 and 12. Maximum publication age was 220/140 ms for FIFO and 60/60 ms for latest. All 16 deployment tests passed. These are simulated times.
