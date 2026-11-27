@@ -1,0 +1,298 @@
+{
+  "cartpole-10": {
+    "ticks": 40,
+    "results": {
+      "local": {
+        "updates": 40,
+        "rmse": 0.005317557791361704,
+        "grants": [
+          6,
+          34
+        ]
+      },
+      "fixed": {
+        "updates": 40,
+        "rmse": 0.013458473672712187,
+        "grants": [
+          20,
+          20
+        ]
+      },
+      "shuffled": {
+        "updates": 40,
+        "rmse": 0.010046305674420776,
+        "grants": [
+          6,
+          34
+        ]
+      },
+      "input_only": {
+        "updates": 40,
+        "rmse": 0.011791517261824463,
+        "grants": [
+          8,
+          32
+        ]
+      }
+    }
+  },
+  "cartpole-12": {
+    "ticks": 40,
+    "results": {
+      "local": {
+        "updates": 40,
+        "rmse": 0.005861102919548653,
+        "grants": [
+          5,
+          35
+        ]
+      },
+      "fixed": {
+        "updates": 40,
+        "rmse": 0.013342581556044434,
+        "grants": [
+          20,
+          20
+        ]
+      },
+      "shuffled": {
+        "updates": 40,
+        "rmse": 0.01128963301390011,
+        "grants": [
+          5,
+          35
+        ]
+      },
+      "input_only": {
+        "updates": 40,
+        "rmse": 0.015821403588687867,
+        "grants": [
+          16,
+          24
+        ]
+      }
+    }
+  },
+  "alternating-0": {
+    "ticks": 160,
+    "results": {
+      "local": {
+        "updates": 160,
+        "rmse": 0.09012456598564861,
+        "grants": [
+          87,
+          73
+        ]
+      },
+      "fixed": {
+        "updates": 160,
+        "rmse": 0.13137273897244878,
+        "grants": [
+          80,
+          80
+        ]
+      },
+      "shuffled": {
+        "updates": 160,
+        "rmse": 0.20862281325386153,
+        "grants": [
+          87,
+          73
+        ]
+      },
+      "input_only": {
+        "updates": 160,
+        "rmse": 0.27389134339528964,
+        "grants": [
+          76,
+          84
+        ]
+      }
+    }
+  },
+  "alternating-1": {
+    "ticks": 160,
+    "results": {
+      "local": {
+        "updates": 160,
+        "rmse": 0.09085754824624528,
+        "grants": [
+          85,
+          75
+        ]
+      },
+      "fixed": {
+        "updates": 160,
+        "rmse": 0.1277994685188172,
+        "grants": [
+          80,
+          80
+        ]
+      },
+      "shuffled": {
+        "updates": 160,
+        "rmse": 0.1923756889062335,
+        "grants": [
+          85,
+          75
+        ]
+      },
+      "input_only": {
+        "updates": 160,
+        "rmse": 0.30893357844124386,
+        "grants": [
+          77,
+          83
+        ]
+      }
+    }
+  },
+  "alternating-2": {
+    "ticks": 160,
+    "results": {
+      "local": {
+        "updates": 160,
+        "rmse": 0.0912677762332111,
+        "grants": [
+          84,
+          76
+        ]
+      },
+      "fixed": {
+        "updates": 160,
+        "rmse": 0.13019010893179953,
+        "grants": [
+          80,
+          80
+        ]
+      },
+      "shuffled": {
+        "updates": 160,
+        "rmse": 0.18171287485019189,
+        "grants": [
+          84,
+          76
+        ]
+      },
+      "input_only": {
+        "updates": 160,
+        "rmse": 0.3200800441838612,
+        "grants": [
+          78,
+          82
+        ]
+      }
+    }
+  },
+  "alternating-3": {
+    "ticks": 160,
+    "results": {
+      "local": {
+        "updates": 160,
+        "rmse": 0.09124370375752838,
+        "grants": [
+          84,
+          76
+        ]
+      },
+      "fixed": {
+        "updates": 160,
+        "rmse": 0.12664820529736281,
+        "grants": [
+          80,
+          80
+        ]
+      },
+      "shuffled": {
+        "updates": 160,
+        "rmse": 0.20509402222741982,
+        "grants": [
+          84,
+          76
+        ]
+      },
+      "input_only": {
+        "updates": 160,
+        "rmse": 0.2929243819007991,
+        "grants": [
+          77,
+          83
+        ]
+      }
+    }
+  },
+  "alternating-4": {
+    "ticks": 160,
+    "results": {
+      "local": {
+        "updates": 160,
+        "rmse": 0.09081807398659372,
+        "grants": [
+          87,
+          73
+        ]
+      },
+      "fixed": {
+        "updates": 160,
+        "rmse": 0.12875796147074725,
+        "grants": [
+          80,
+          80
+        ]
+      },
+      "shuffled": {
+        "updates": 160,
+        "rmse": 0.2052466383623569,
+        "grants": [
+          87,
+          73
+        ]
+      },
+      "input_only": {
+        "updates": 160,
+        "rmse": 0.31954158896144963,
+        "grants": [
+          77,
+          83
+        ]
+      }
+    }
+  },
+  "alternating-5": {
+    "ticks": 160,
+    "results": {
+      "local": {
+        "updates": 160,
+        "rmse": 0.0894895358511193,
+        "grants": [
+          87,
+          73
+        ]
+      },
+      "fixed": {
+        "updates": 160,
+        "rmse": 0.12875044825910806,
+        "grants": [
+          80,
+          80
+        ]
+      },
+      "shuffled": {
+        "updates": 160,
+        "rmse": 0.20295009048981238,
+        "grants": [
+          87,
+          73
+        ]
+      },
+      "input_only": {
+        "updates": 160,
+        "rmse": 0.2946130639280527,
+        "grants": [
+          78,
+          82
+        ]
+      }
+    }
+  }
+}
