@@ -8,8 +8,9 @@ module clef_mailbox_smoke (
     output logic [31:0] readdata
 );
     wire whole_write = write && (&byteenable);
-    wire [5:0] offset = {address[3:0], 2'b00};
+    wire [6:0] offset = {address, 2'b00};
     logic [4:0] staged_valid;
+    logic [31:0] malformed_count;
     logic fault, active, action;
     logic [127:0] obs;
     logic [31:0] seq, active_seq, csr;
@@ -25,6 +26,7 @@ module clef_mailbox_smoke (
 
     always_ff @(posedge clk) begin
         if (reset) begin
+            malformed_count <= 0;
             staged_valid <= 0;
             fault <= 0;
             active <= 0;
@@ -34,8 +36,10 @@ module clef_mailbox_smoke (
             if (whole_write && address < 5) staged_valid[address] <= 1;
             if (submit) staged_valid <= 0;
             if (whole_write && address == 19) fault <= 0;
-            if ((write && !(&byteenable)) || (submit && !(&staged_valid)))
+            if ((write && !(&byteenable)) || (submit && !(&staged_valid))) begin
                 fault <= 1;
+                malformed_count <= malformed_count + 1'b1;
+            end
             if (available) begin
                 active_seq <= seq;
                 action <= ^{obs, seq};
@@ -47,12 +51,14 @@ module clef_mailbox_smoke (
     always_comb begin
         readdata = 0;
         if (read) begin
-            if (address < 16) readdata = csr;
+            if (address < 16 || (address >= 20 && address <= 29)) readdata = csr;
             else case (address)
                 16: readdata = 32'h434c5301; // CLS, smoke ABI revision 1
                 17: readdata = active_seq;
                 18: readdata = {31'b0, active};
                 19: readdata = {31'b0, fault};
+                31: readdata = 1; // timing capability revision
+                30: readdata = malformed_count;
                 default: readdata = 0;
             endcase
         end

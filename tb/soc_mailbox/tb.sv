@@ -1,6 +1,6 @@
 module tb;
     bit clk, reset, wr, take, result_valid, result_action;
-    logic [5:0] addr;
+    logic [6:0] addr;
     logic [31:0] wdata, rdata, sequence_out;
     logic available;
     logic [127:0] observation;
