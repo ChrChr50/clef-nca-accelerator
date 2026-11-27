@@ -41,6 +41,7 @@ def episode(io, weights, fmt, seed, delay, policy, horizon):
     plant = CartPole.reset(rng)
     controller = FixedControllerPort(FixedNCA(weights, fmt), seeded_initial_grid(seed ^ 0x5A17))
     io(1, 0x18, int(policy == "latest"))
+    dispatch_index = 0
     pending_result = None
     rows = []
     for tick in range(horizon):
@@ -61,8 +62,10 @@ def episode(io, weights, fmt, seed, delay, policy, horizon):
             _, masks = draws_for_action(rng)
             result = controller.decide(np.frombuffer(packet, "<f4"), masks)
             row.update(consumed_seq=seq, grid_hash=result.state_sha256)
-            if delay:
-                pending_result = (tick + delay, result.action)
+            service_ticks = delay[dispatch_index] if isinstance(delay, list) else delay
+            dispatch_index += 1
+            if service_ticks:
+                pending_result = (tick + service_ticks, result.action)
             else:
                 io(3, 0x48, result.action)
         status = io(0, 0x1c)
@@ -76,11 +79,49 @@ def episode(io, weights, fmt, seed, delay, policy, horizon):
     return rows
 
 
+def sweep(sim, args, weights, fmt, digest):
+    horizon = 150
+    seeds = [10, 11, 12, 13, 14, 15]
+    runs = []
+    for seed in seeds:
+        # Balanced pairs give exactly the fixed-40-ms mean per complete pair.
+        jitter_rng = np.random.RandomState(seed ^ 0x77A0)
+        jitter = []
+        for _ in range(horizon // 2):
+            jitter.extend([1, 3] if jitter_rng.randint(2) else [3, 1])
+        for profile, delay in (("fixed20", 1), ("fixed40", 2), ("paired20_60", jitter)):
+            for policy in ("fifo", "latest"):
+                with bus(args.vvp, sim) as io:
+                    rows = episode(io, weights, fmt, seed, delay, policy, horizon)
+                    accepted, overwritten, rejected, published = [
+                        io(0, addr) for addr in (0x68, 0x6c, 0x70, 0x74)]
+                ticks = len(rows)
+                dispatched = sum("consumed_seq" in r for r in rows)
+                sources = [r["applied_seq"] for r in rows if r["applied_seq"] is not None]
+                if accepted + rejected != ticks or published != len(set(sources)):
+                    raise AssertionError("admission or publication accounting mismatch")
+                if not (0 <= accepted - overwritten - dispatched <= 4
+                        and 0 <= dispatched - published <= 1):
+                    raise AssertionError("pending or in-flight accounting mismatch")
+                ages = [20 * (r["tick"] - r["applied_seq"]) for r in rows
+                        if r["applied_seq"] is not None]
+                runs.append(dict(seed=seed, profile=profile, policy=policy, ticks=ticks,
+                                 fell=rows[-1]["terminal"], accepted=accepted,
+                                 overwritten=overwritten, rejected=rejected, published=published,
+                                 held_age_p95_ms=float(np.percentile(ages, 95)) if ages else None,
+                                 held_age_max_ms=max(ages, default=None)))
+            print(seed, profile, [r["ticks"] for r in runs[-2:]], flush=True)
+    report = dict(horizon_ticks=horizon, tick_ms=20, model_sha256=digest,
+                  arithmetic=fmt.name, runs=runs)
+    args.sweep_output.write_text(json.dumps(report, indent=2) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model_dir", type=Path)
     parser.add_argument("--iverilog", default="iverilog")
     parser.add_argument("--vvp", default="vvp")
+    parser.add_argument("--sweep-output", type=Path, help="run the extended paired experiment and save JSON")
     args = parser.parse_args()
     archive = json.loads((ROOT / "experiments/continuous_mailbox_trace.json").read_text())
     blob = args.model_dir / "group1-shard1of1.bin"
@@ -94,6 +135,9 @@ def main():
                         ROOT / "rtl/soc/nca_obs_mailbox.sv",
                         ROOT / "boards/de1_soc/clef_mailbox_smoke.sv",
                         ROOT / "tb/soc_mailbox/tb_avalon.sv"], check=True)
+        if args.sweep_output:
+            sweep(sim, args, weights, fmt, archive["model_sha256"])
+            return
         for run in archive["runs"]:
             seed, delay, policy = (run[k] for k in ("seed", "delay_ticks", "policy"))
             with bus(args.vvp, sim) as io:

@@ -105,3 +105,22 @@ before first publication) was 240/140 ms for FIFO on seeds 10/12 and 100/100
 ms for latest-pending. Survival was 17/10 versus 18/12 ticks respectively.
 At 0 and 20 ms all runs reached the 40-tick cap. These are software-plant,
 RTL-mailbox results with an injected delay, not fitted FPGA measurements.
+
+### Six-seed delay experiment
+
+Append --sweep-output experiments/mailbox_delay_sweep.json to the live
+closed-loop command. The sweep uses seeds 10–15, a 150-tick horizon, and
+fixed 20 ms, fixed 40 ms, or variable 20/60 ms service. Each pair of
+successive dispatches in the variable profile receives one short and one long
+delay in seeded random order, independent of neural-mask draws. Both policies
+get the same schedule by dispatch index; a terminal episode can truncate a pair.
+This is synthetic jitter and is not calibrated to a board.
+
+The saved file contains 36 run summaries from 2,138 plant ticks. Each held-age
+percentile weights every tick with a published action, including repeated
+holds; startup before first publication is excluded. Accepted packets include
+ones later overwritten. FIFO rejects new samples on full; latest replaces the
+pending one. Loss totals depend on episode duration. A 150-tick survivor is
+right-censored at three simulated seconds. At 40 ms fixed delay the median
+observed episode duration was 290 ms FIFO versus 670 ms latest. With variable
+delay the medians were 310 and 580 ms. All overloaded episodes terminated.
