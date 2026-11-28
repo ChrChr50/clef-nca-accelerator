@@ -1,0 +1,25 @@
+# Isolating relief caused by a short push
+
+The [relief rule](RELIEF.md) gives links an eligibility bonus when their recent activity coincides with declining strain. The rule also awards renewal after externally supplied relief. This test creates a mechanical counterfactual for a generated action. Work on adaptation to novel force fields motivates varying the effects of action while keeping the organism's own sensorimotor interface intact. Histories that are mechanically and observationally identical provide an identifiability control. [Adaptive motor dynamics](https://pmc.ncbi.nlm.nih.gov/articles/6577492/)
+
+## Protocol
+
+- Run the relief-weighted patch live on the standard starts of reference seed 138 and six unused seeds. Use clocked and arrival-driven schedules. At predefined instants, copy the entire world and patch before sampling the next frame. Keep only forks with a full 200 ms of source trajectory available.
+- In every fork the patch still receives visual observations and advances its internal actuator. In the **delivered** copy only, the first 30 ms of the already recorded push from this exact source state reach the world. The **withheld** copy receives zero applied force. Both receive zero actual force for the rest of this short assay. This isolates the mechanical effect of the pulse from later closed-loop corrective action. The observer changes the world input. No treatment label or hidden plant state reaches the patch.
+- For the **external pulse** control, compress the same total impulse into one external frame at the start when the force stays within the existing limit. For an exact-force control, apply the identical six-sample waveform from an external source. An identical applied history and initial state produce indistinguishable observations and local state. Also test an inverted waveform as a signed mechanical comparison.
+- The observer compares mean absolute visible pole-tip offset over the 170 ms after the pulse. At least 1 pixel less or more than withholding is classified as helpful or harmful for that short interval. Report windows in which either primary copy exits the envelope separately. An external pulse is matched when its mean offset is within 1 pixel of the delivered copy and it stays inside the envelope. Track strain-relief signals and renewal eligible under the existing local rule. This mechanical assay does not measure sustained balance.
+
+```powershell
+python -m experiments.local_upkeep.action_relief experiments/local_upkeep/action_relief_results.json
+python -m unittest experiments.local_upkeep.test_timing experiments.local_upkeep.test_patch experiments.organism_boundary.test_boundary experiments.streaming_body.test_body
+```
+
+## Results
+
+The [saved records](action_relief_results.json) contain 52 synchronized windows. The primary comparison yielded 31 helpful pulses, 18 small effects, and three windows where a comparison branch exited. None of the generated pulses crossed the harmful threshold among the complete windows. The helpful pulses reduced mean visible offset by a median 1.32 pixels. The opposite pulse worsened it by at least 1 pixel in 29 of those windows. Force histories, impulse matching and first-frame internal output were verified. The exact-force external twin reproduced the entire readout in both schedules.
+
+In the 31 helpful windows, the delivered pulse increased measured relief-eligible renewal relative to withholding in only four. No delivered pole sensory site crossed the 0.02 publication deadband. The observed pole-tip offset was lower at the final sample than at the end of the push in only three of these windows. Many useful pulses therefore slowed worsening without producing outright improvement in this interval. The rule measures a decline in local strain. A slower increase can still be a meaningful effect of the action.
+
+All 31 distinct external pulses met the outcome match criterion within 1 pixel. The delivered waveform and the external pulse had the same presence or absence of eligible renewal in all 31 cases, with five positive cases each. The observer interventions show that the current cue is weak for detecting useful short action and does not discriminate these closely matched external perturbations. These are tests of a limited task and time window. They establish neither long-horizon control benefit nor a universal classification rule about the origin of action.
+
+The next proposed candidate adds a short local estimate of where visual strain was heading before the push and relates the subsequent departure from that trend to the patch's own actuator activity. Validate in these same observer-controlled forks, then test fresh live balance and communication cost. Keeping action and its likely sensory consequences in local state is inspired by work on internal models. The tested forecast should come from the patch's history, with experiment labels and simulator velocities kept outside. Identical observable histories still leave the source of force ambiguous. [Forward models in motor control](https://pubmed.ncbi.nlm.nih.gov/9949827/)
