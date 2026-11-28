@@ -8,9 +8,12 @@ from experiments.streaming_body.run import Actuator, LIMIT
 
 
 class EventPatch:
-    def __init__(self, layout, schedule="arrival", *, decay=.003, renewal_rate=.025):
+    def __init__(self, layout, schedule="arrival", *, decay=.003, renewal_rate=.025,
+                 upkeep="traffic"):
         if schedule not in ("arrival", "clock"):
             raise ValueError(schedule)
+        if upkeep not in ("traffic", "change"):
+            raise ValueError(upkeep)
         base = Patch(layout)
         self.schedule = schedule
         self.peers = [[int(j) for j in row if j < 16] for row in base.neighbor]
@@ -21,6 +24,10 @@ class EventPatch:
         self.activity = [0.]*16
         self.input = [0.]*16
         self.inbox = [{peer: (0., 0.) for peer in peers} for peers in self.peers]
+        self.change_history = None
+        if upkeep == "change":
+            # Per incoming link, store the held drive and its slow baseline.
+            self.change_history = [[(0., 0.) for _ in peers] for peers in self.peers]
         self.sent = [[(0., 0.) for _ in peers] for peers in self.peers]
         self.last = [0]*16
         self.period = [round(7+8*leak) for leak in self.leak]
@@ -34,6 +41,7 @@ class EventPatch:
         self.batches = {}
         self.visits = self.messages = self.deadlines = self.sensor_checks = 0
         self.multi_batches = self.edge_checks = 0
+        self.upkeep_spent = 0.
         for site in range(16):
             due = 0 if schedule == "clock" else (site*7+layout) % self.period[site]
             self.enqueue(due, (site, "deadline", None))
@@ -49,7 +57,21 @@ class EventPatch:
         self.last[site] = time
         inbox = self.inbox[site]
         incoming = self.input[site] + sum(signal for signal, _ in inbox.values())
-        support = sum(abs(signal) for signal, _ in inbox.values())
+        if self.change_history is None:
+            requested = dt*self.renewal_rate*sum(abs(signal) for signal, _ in inbox.values())
+        else:
+            history = self.change_history[site]
+            # The previous drive was held throughout this interval. Integrate
+            # its deviation as the baseline relaxes over 30 ms, and then latch
+            # the newly arrived drive for the next interval.
+            blend = -math.expm1(-dt/6.)
+            support_area = 0.
+            for i, peer in enumerate(self.peers[site]):
+                held, baseline = history[i]
+                deviation = held-baseline
+                support_area += min(dt, 6.*blend*abs(deviation))
+                history[i] = (inbox[peer][0], baseline+blend*deviation)
+            requested = self.renewal_rate*support_area
         old = self.activity[site]
         target = math.tanh(self.leak[site]*old + incoming)
         # A fractional interval interpolates one nominal update. Longer
@@ -63,13 +85,15 @@ class EventPatch:
             stock -= .02*(area-self.charged_area)/(5*LIMIT)
             self.charged_area = area
         stock = min(1., max(0., stock))
-        renewal = min(stock, dt*self.renewal_rate*support)
+        renewal = min(stock, requested)
         pref = [.02+abs(inbox[p][1]) for p in self.peers[site]]
         total = sum(pref)
         for i, peer in enumerate(self.peers[site]):
             remaining = gains[i]*(1-self.decay)**dt
             gains[i] = min(1., remaining + renewal*pref[i]/total)
-            stock -= gains[i]-remaining
+            spent = gains[i]-remaining
+            stock -= spent
+            self.upkeep_spent += spent
             signal = activity*gains[i]*self.sign[site][i]
             prev_signal, prev_activity = self.sent[site][i]
             if max(abs(signal-prev_signal), abs(activity-prev_activity)) >= .01:

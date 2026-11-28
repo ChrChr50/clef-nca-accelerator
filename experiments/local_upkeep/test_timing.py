@@ -47,3 +47,17 @@ class EventTests(unittest.TestCase):
             self.assertEqual(patch.visits, 16*(tick+1))
             self.assertTrue(all(t % 5 == 0 for t in patch.queue))
         self.assertGreater(patch.messages, 0)
+
+    def test_change_upkeep_integrates_held_drive_without_using_future_arrivals(self):
+        patch = EventPatch(0, upkeep="change")
+        patch.inbox[0][1] = (.5, .5)
+        patch.wake(0, 5)
+        self.assertEqual(patch.upkeep_spent, 0.)
+
+        patch.inbox[0][1] = (0., 0.)
+        patch.wake(0, 10)
+        expected = .025*6*.5*(1-np.exp(-1/6))
+        self.assertAlmostEqual(patch.upkeep_spent, expected)
+        held, baseline = patch.change_history[0][patch.peers[0].index(1)]
+        self.assertAlmostEqual(baseline, expected/(.025*6))
+        self.assertEqual(held, 0.)

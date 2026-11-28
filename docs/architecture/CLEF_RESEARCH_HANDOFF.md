@@ -56,3 +56,7 @@ The next completed step after the two-stream calibration is [the 4 × 4 local up
 ## Arrival-driven timing milestone
 
 The [timing experiment](../../experiments/local_upkeep/TIMING.md) completes the schedule comparison and the missing paired state restorations from the local upkeep milestone. See its run commands and saved 148 trial records to resume. At matched input, timing affected the final gains. Local arrivals increased work on this panel. No candidate maintained a measurable endpoint response or balanced the pole for three seconds in live control. The next proposed milestone is a resource-matched comparison of local renewal rules for retaining sensitivity to changing input, with the common-clock and arrival-driven kernels available for paired trials.
+
+## Local change renewal milestone
+
+The [renewal experiment](../../experiments/local_upkeep/RENEWAL.md) adds a local 30 ms history rule alongside the traffic law. The saved run includes six new evaluation layouts on both schedulers. The new rule used fewer messages but lost balance sooner, and neither law retained a passing graded response to the 1.5 s disturbance point. No trial qualified for testing recovery of measurable capacity. Resume with earlier response checkpoints and targeted observer-side controls for gain stability and motor reserve expenditure. Sol Medium is suitable for implementing and running this diagnostic.
