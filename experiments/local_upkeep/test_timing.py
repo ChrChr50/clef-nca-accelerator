@@ -1,0 +1,49 @@
+import unittest
+from copy import deepcopy
+
+import numpy as np
+
+from experiments.local_upkeep.events import EventPatch
+from experiments.organism_boundary.run import Sensation
+
+
+class EventTests(unittest.TestCase):
+    def test_idle_local_deadline_accounts_for_elapsed_time(self):
+        patch = EventPatch(1)
+        old = np.array(patch.gain[0])
+        due = 1  # Initial deadline for site zero in layout one.
+        patch.advance_to(due)
+        np.testing.assert_allclose(patch.gain[0], old*.997**(due/5))
+        self.assertAlmostEqual(patch.reserve[0], .5+(due/5)*(.003-.001*old.sum()))
+        self.assertEqual(patch.messages, 0)
+        self.assertLess(patch.visits, 16)
+
+    def test_simultaneous_arrivals_and_deadline_wake_once(self):
+        patch = EventPatch(0)
+        patch.advance_to(0)
+        time = patch.period[0]
+        patch.advance_to(time-1)
+        arrivals = [(0, "message", (1, (.4, .5))), (0, "message", (4, (-.1, .3)))]
+        sister = deepcopy(patch)
+        for item in arrivals:
+            patch.enqueue(time, item)
+        for item in reversed(arrivals):
+            sister.enqueue(time, item)
+        idle = deepcopy(sister)
+        idle.batches[time] = [i for i in idle.batches[time] if i[1] != "message"]
+        idle.advance_to(time)
+        for trial in (patch, sister):
+            trial.advance_to(time)
+            self.assertEqual(trial.visits, idle.visits)
+            self.assertAlmostEqual(trial.activity[0], np.tanh(.3))
+            self.assertTrue(all(t >= time+5 for t, items in trial.batches.items()
+                                if any(i[1]=="message" for i in items)))
+        self.assertEqual(patch.gain, sister.gain)
+
+    def test_common_clock_receives_and_merges_at_nominal_boundaries(self):
+        patch = EventPatch(2, "clock")
+        for tick in range(4):
+            patch.exchange(Sensation(tick*.005, 50, -50))
+            self.assertEqual(patch.visits, 16*(tick+1))
+            self.assertTrue(all(t % 5 == 0 for t in patch.queue))
+        self.assertGreater(patch.messages, 0)

@@ -14,7 +14,7 @@ from experiments.streaming_body.run import Actuator, DT, LIMIT
 class Patch:
     """Directed edge state is indexed by sending site and outgoing port."""
 
-    def __init__(self, layout, upkeep="adaptive"):
+    def __init__(self, layout, upkeep="adaptive", *, decay=.003, renewal_rate=.025):
         rng = np.random.default_rng(layout)
         sites = np.arange(16).reshape(4, 4)
         padded = np.pad(sites, 1, constant_values=16)
@@ -28,6 +28,8 @@ class Patch:
         self.reserve = np.full(16, .5)
         self.motor = Actuator()
         self.upkeep = upkeep
+        self.decay = decay
+        self.renewal_rate = renewal_rate
         self.transmissions = 0
         self.writes = 0
 
@@ -48,11 +50,11 @@ class Patch:
         cost[7] += .02*abs(force)/LIMIT
         stock = np.clip(self.reserve + .003 - cost, 0., 1.)
         if self.upkeep != "frozen":
-            remaining = self.gain * .997
+            remaining = self.gain * (1-self.decay)
             neighbors = np.append(np.abs(self.activity), 0.)[self.neighbor]
             preference = (.02 + neighbors) * self.link
             preference /= preference.sum(axis=1, keepdims=True)
-            renewal = np.minimum(stock, .025*support)
+            renewal = np.minimum(stock, self.renewal_rate*support)
             if self.upkeep == "cut":
                 renewal.fill(0.)
             gain = np.minimum(1., remaining + renewal[:, None]*preference)

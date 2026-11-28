@@ -1,0 +1,116 @@
+"""Local arrival and deadline simulation with positive-delay, held neighbor signals."""
+
+import heapq
+import math
+
+from experiments.local_upkeep.run import Patch
+from experiments.streaming_body.run import Actuator, LIMIT
+
+
+class EventPatch:
+    def __init__(self, layout, schedule="arrival", *, decay=.003, renewal_rate=.025):
+        if schedule not in ("arrival", "clock"):
+            raise ValueError(schedule)
+        base = Patch(layout)
+        self.schedule = schedule
+        self.peers = [[int(j) for j in row if j < 16] for row in base.neighbor]
+        self.sign = [row[mask].tolist() for row, mask in zip(base.sign, base.link)]
+        self.gain = [row[mask].tolist() for row, mask in zip(base.gain, base.link)]
+        self.leak = base.leak.tolist()
+        self.reserve = [.5]*16
+        self.activity = [0.]*16
+        self.input = [0.]*16
+        self.inbox = [{peer: (0., 0.) for peer in peers} for peers in self.peers]
+        self.sent = [[(0., 0.) for _ in peers] for peers in self.peers]
+        self.last = [0]*16
+        self.period = [round(7+8*leak) for leak in self.leak]
+        self.decay = decay
+        self.renewal_rate = renewal_rate
+        self.motor = Actuator()
+        self.motor_area = self.charged_area = 0.
+        self.force_since = 0
+        self.time = 0
+        self.queue = []
+        self.batches = {}
+        self.visits = self.messages = self.deadlines = self.sensor_checks = 0
+        self.multi_batches = self.edge_checks = 0
+        for site in range(16):
+            due = 0 if schedule == "clock" else (site*7+layout) % self.period[site]
+            self.enqueue(due, (site, "deadline", None))
+
+    def enqueue(self, time, item):
+        if time not in self.batches:
+            self.batches[time] = []
+            heapq.heappush(self.queue, time)
+        self.batches[time].append(item)
+
+    def wake(self, site, time):
+        dt = (time-self.last[site])/5.
+        self.last[site] = time
+        inbox = self.inbox[site]
+        incoming = self.input[site] + sum(signal for signal, _ in inbox.values())
+        support = sum(abs(signal) for signal, _ in inbox.values())
+        old = self.activity[site]
+        target = math.tanh(self.leak[site]*old + incoming)
+        # A fractional interval interpolates one nominal update. Longer
+        # intervals approach its target without overshooting.
+        activity = old + min(1., dt)*(target-old)
+        gains = self.gain[site]
+        occupancy = sum(gains)
+        stock = self.reserve[site] + dt*(.003-.001*occupancy-.008*abs(old)*occupancy)
+        if site == 7:
+            area = self.motor_area + (time-self.force_since)*abs(self.motor.force)
+            stock -= .02*(area-self.charged_area)/(5*LIMIT)
+            self.charged_area = area
+        stock = min(1., max(0., stock))
+        renewal = min(stock, dt*self.renewal_rate*support)
+        pref = [.02+abs(inbox[p][1]) for p in self.peers[site]]
+        total = sum(pref)
+        for i, peer in enumerate(self.peers[site]):
+            remaining = gains[i]*(1-self.decay)**dt
+            gains[i] = min(1., remaining + renewal*pref[i]/total)
+            stock -= gains[i]-remaining
+            signal = activity*gains[i]*self.sign[site][i]
+            prev_signal, prev_activity = self.sent[site][i]
+            if max(abs(signal-prev_signal), abs(activity-prev_activity)) >= .01:
+                payload = (signal, activity)
+                self.sent[site][i] = payload
+                self.enqueue(time+5, (peer, "message", (site, payload)))
+                self.messages += 1
+        self.activity[site] = activity
+        self.reserve[site] = max(0., stock)
+        self.visits += 1
+        self.edge_checks += len(gains)
+
+    def advance_to(self, limit):
+        while self.queue and self.queue[0] <= limit:
+            time = heapq.heappop(self.queue)
+            awake = set()
+            for site, kind, data in self.batches.pop(time):
+                if kind == "deadline":
+                    period = 5 if self.schedule == "clock" else self.period[site]
+                    self.enqueue(time+period, (site, kind, None))
+                    self.deadlines += 1
+                elif kind == "message":
+                    sender, payload = data
+                    self.inbox[site][sender] = payload
+                else:
+                    self.input[site] = data
+                awake.add(site)
+            self.multi_batches += int(len(awake) > 1)
+            for site in sorted(awake):
+                self.wake(site, time)
+
+    def exchange(self, sample):
+        # Relative time since construction also supports cloned, time-shifted probes.
+        now = self.time
+        for site, pixel in ((0, sample.pivot_pixel), (12, sample.tip_offset_pixel)):
+            self.sensor_checks += 1
+            value = math.tanh(pixel/100.)
+            if value != self.input[site]:
+                self.enqueue(now, (site, "sensor", value))
+        self.advance_to(now)
+        self.motor_area += (now-self.force_since)*abs(self.motor.force)
+        self.force_since = now
+        self.time += 5
+        return self.motor.advance(LIMIT*self.activity[7]*self.reserve[7])
