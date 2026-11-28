@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" font-family="Segoe UI, sans-serif" fill="#142d3b">
+<defs>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#08796f"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376d89"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="740" fill="#f8fafd" stroke="none" stroke-width="1.5"/>
+<text x="34" y="57" font-size="37" font-weight="700">Clef target architecture</text>
+<text x="36" y="88" font-size="20" font-weight="400">Two coupled systems. The organism is a changing active subset of the silicon substrate.</text>
+<rect x="34" y="124" width="271" height="470" fill="#f0f7fc" stroke="#7194ab" stroke-width="1.5"/>
+<rect x="450" y="124" width="915" height="470" fill="#f1f8f5" stroke="#72998d" stroke-width="1.5"/>
+<text x="52" y="163" font-size="20" font-weight="700">CARTPOLE WORLD</text>
+<text x="470" y="163" font-size="20" font-weight="700">ORGANISM SUBSTRATE</text>
+<text x="470" y="188" font-size="17" font-weight="400">Fixed silicon primitives and local neighbor fabric</text>
+<rect x="53" y="217" width="232" height="70" fill="#fff" stroke="#7ea4b8" stroke-width="1.5"/>
+<text x="65" y="246" font-size="19" font-weight="700">Visual landmarks</text>
+<text x="65" y="271" font-size="15" font-weight="400">Cart pivot and pole-tip offset</text>
+<rect x="53" y="345" width="232" height="70" fill="#fff" stroke="#7ea4b8" stroke-width="1.5"/>
+<text x="65" y="374" font-size="19" font-weight="700">Physics state machine</text>
+<text x="65" y="399" font-size="15" font-weight="400">Position, tilt and motion</text>
+<rect x="53" y="490" width="232" height="70" fill="#fff" stroke="#7ea4b8" stroke-width="1.5"/>
+<text x="65" y="519" font-size="19" font-weight="700">Push interaction</text>
+<text x="65" y="544" font-size="15" font-weight="400">Force over time alters motion</text>
+<path d="M170,345 L170,290" stroke="#376d89" stroke-width="3" fill="none" marker-end="url(#blue)"/>
+<path d="M170,490 L170,418" stroke="#376d89" stroke-width="3" fill="none" marker-end="url(#blue)"/>
+<path d="M286,252 L468,252" stroke="#376d89" stroke-width="3" fill="none" marker-end="url(#blue)"/>
+<path d="M470,525 L288,525" stroke="#376d89" stroke-width="3" fill="none" marker-end="url(#blue)"/>
+<text x="310" y="240" font-size="17" font-weight="700">Visual stream</text>
+<text x="313" y="512" font-size="17" font-weight="700">Push stream</text>
+<text x="312" y="552" font-size="14" font-weight="400">Sign, force, onset</text>
+<rect x="470" y="217" width="134" height="70" fill="#ddf1eb" stroke="#429587" stroke-width="1.5"/>
+<text x="481" y="246" font-size="18" font-weight="700">Sense</text>
+<text x="481" y="271" font-size="15" font-weight="400">Active input role</text>
+<rect x="470" y="490" width="134" height="70" fill="#ddf1eb" stroke="#429587" stroke-width="1.5"/>
+<text x="481" y="519" font-size="18" font-weight="700">Actuate</text>
+<text x="481" y="544" font-size="15" font-weight="400">Active output role</text>
+<rect x="625" y="209" width="378" height="351" fill="#fff" stroke="#a2bab0" stroke-width="1.5"/>
+<rect x="1020" y="209" width="325" height="351" fill="#fff" stroke="#a2bab0" stroke-width="1.5"/>
+<text x="640" y="242" font-size="19" font-weight="700">Active subset now</text>
+<text x="1036" y="242" font-size="19" font-weight="700">A later active subset</text>
+<path d="M668,295 L738,295" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M668,295 L668,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M738,295 L808,295" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M738,295 L738,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M808,295 L878,295" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M808,295 L808,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M878,295 L948,295" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M878,295 L878,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M948,295 L948,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M668,349 L738,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M668,349 L668,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M738,349 L808,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M738,349 L738,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M808,349 L878,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M808,349 L808,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M878,349 L948,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M878,349 L878,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M948,349 L948,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M668,403 L738,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M668,403 L668,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M738,403 L808,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M738,403 L738,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M808,403 L878,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M808,403 L808,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M878,403 L948,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M878,403 L878,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M948,403 L948,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M668,457 L738,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M738,457 L808,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M808,457 L878,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M878,457 L948,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M684,295 L719,295" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M754,295 L789,295" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M808,308 L808,333" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M824,349 L859,349" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M878,362 L878,387" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M862,403 L827,403" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M808,390 L808,365" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M808,416 L808,441" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M792,457 L757,457" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M722,457 L687,457" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M738,390 L738,365" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M754,349 L789,349" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M792,403 L757,403" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<rect x="653" y="283" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="723" y="283" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="793" y="283" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="863" y="283" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="933" y="283" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="653" y="337" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="723" y="337" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="793" y="337" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="863" y="337" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="933" y="337" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="653" y="391" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="723" y="391" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="793" y="391" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="863" y="391" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="933" y="391" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="653" y="445" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="723" y="445" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="793" y="445" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="863" y="445" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="933" y="445" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<path d="M1064,295 L1123,295" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1064,295 L1064,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1123,295 L1182,295" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1123,295 L1123,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1182,295 L1241,295" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1182,295 L1182,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1241,295 L1300,295" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1241,295 L1241,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1300,295 L1300,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1064,349 L1123,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1064,349 L1064,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1123,349 L1182,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1123,349 L1123,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1182,349 L1241,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1182,349 L1182,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1241,349 L1300,349" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1241,349 L1241,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1300,349 L1300,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1064,403 L1123,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1064,403 L1064,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1123,403 L1182,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1123,403 L1123,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1182,403 L1241,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1182,403 L1182,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1241,403 L1300,403" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1241,403 L1241,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1300,403 L1300,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1064,457 L1123,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1123,457 L1182,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1182,457 L1241,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1241,457 L1300,457" stroke="#aabcc9" stroke-width="2" fill="none"/>
+<path d="M1080,295 L1104,295" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1139,295 L1163,295" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1198,295 L1222,295" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1241,308 L1241,333" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1257,349 L1281,349" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1300,362 L1300,387" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1284,403 L1260,403" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1241,390 L1241,365" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1225,403 L1201,403" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1182,362 L1182,387" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1182,416 L1182,441" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1166,457 L1142,457" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<path d="M1107,457 L1083,457" stroke="#08796f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<rect x="1049" y="283" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1108" y="283" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1167" y="283" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1226" y="283" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1285" y="283" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="1049" y="337" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="1108" y="337" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="1167" y="337" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1226" y="337" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1285" y="337" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1049" y="391" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="1108" y="391" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="1167" y="391" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1226" y="391" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1285" y="391" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1049" y="445" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1108" y="445" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1167" y="445" width="30" height="24" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<rect x="1226" y="445" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<rect x="1285" y="445" width="30" height="24" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<path d="M604 252 H614 V295 H650 M652 457 H614 V525 H606" fill="none" stroke="#08796f" stroke-width="3" marker-end="url(#green)"/>
+<text x="640" y="520" font-size="15" font-weight="400">Sensing, temporal state, action and upkeep</text>
+<text x="640" y="542" font-size="15" font-weight="400">are sustained within the active organization.</text>
+<text x="1036" y="520" font-size="15" font-weight="400">Same sites and wires.</text>
+<text x="1036" y="542" font-size="15" font-weight="400">Different participating paths.</text>
+<rect x="470" y="568" width="16" height="14" fill="#81c8b7" stroke="#08796f" stroke-width="1.5"/>
+<text x="492" y="581" font-size="14" font-weight="400">Active site or link</text>
+<rect x="663" y="568" width="16" height="14" fill="#e6edf1" stroke="#879caa" stroke-width="1.5"/>
+<text x="686" y="581" font-size="14" font-weight="400">Available site or link</text>
+<text x="1143" y="581" font-size="14" font-weight="400">Illustrative logical placement</text>
+<rect x="34" y="624" width="1331" height="83" fill="#e8eff4" stroke="#a5b8c3" stroke-width="1.5"/>
+<text x="52" y="653" font-size="18" font-weight="700">Closure criterion</text>
+<text x="52" y="682" font-size="17" font-weight="400">Active pathways regenerate one another’s capacity to sense, act and sustain the organization as participating resources change.</text>
+</svg>
