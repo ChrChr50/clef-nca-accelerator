@@ -1,8 +1,26 @@
 # Clef/NCA Accelerator
 
+## Enactive control experiment
+
+![Recorded CartPole run with two recurrent meshes, learned action-effect estimates, and the shared actuator](docs/architecture/clef-cartpole-replay.gif)
+
+The replay follows the arrival-driven Python patch as visual displacement
+draws on local reserve, the sensory sites update their estimates of action
+effects, and the two recurrent meshes combine their force requests. This
+reference run passed the three-second benchmark and left the balance
+envelope at **3.130 s**. It shows one recorded simulation run.
+
+Download and open the [frame-by-frame replay](docs/architecture/clef-cartpole-replay.html)
+to scrub the run or inspect individual sites. See the
+[learned-relief results](experiments/local_upkeep/LEARNED_RELIEF.md) and
+[intended architecture](docs/architecture/CLEF_INTENDED_FULL_ARCHITECTURE.svg)
+for the current evidence and the design goal.
+
+## Fixed-weight RTL baseline
+
 A portable fixed-weight SystemVerilog accelerator for the neural cellular
 automaton in *Towards Self-organized Control: Using Neural Cellular Automata
-to Robustly Control a Cart-pole Agent*. The current target is an FPGA controller
+to Robustly Control a Cart-pole Agent*. The RTL target is an FPGA controller
 connected to the reference paper's simulated CartPole plant.
 
 The controller maintains a 32×32×6 recurrent grid. A shared 1,916-parameter
