@@ -115,7 +115,7 @@ G1 is complete. This decision authorizes P02 to implement the selected local sca
 | Evidence | Source or artifact | Date/version | Result |
 |---|---|---|---|
 | Full G1 comparison | `docs/architecture/P01_G1_PLATFORM_TOOLCHAIN_PACKET.md` | 2026-09-17 | Three viable stacks compared; Stack A recommended |
-| Host tool inventory | P01 command record in stage ledger | 2026-09-17 | Only Git found on PATH; HDL/vendor tools not found |
+| Host tool inventory | P01 command record in implementation status | 2026-09-17 | Only Git found on PATH; HDL/vendor tools not found |
 | AMD board and licensing | AMD product/licensing pages linked in G1 packet | Retrieved 2026-09-17 | KV260 $249 MSRP; BASIC $0 annual; Kria supported |
 | Alternative boards | Digilent, Terasic, Altera sources linked in G1 packet | Retrieved 2026-09-17 | Resource, debug, price, and tool evidence recorded |
 | Open ASIC flow | OpenROAD and SKY130 sources linked in G1 packet | Retrieved 2026-09-17 | Suitable for exploration; not foundry signoff |

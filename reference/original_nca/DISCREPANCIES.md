@@ -27,4 +27,3 @@ paper's prose when the executable differs.
 | Curriculum | mean of inputs then DQN | notebook confirms target = 4*mean of eight synthetic inputs and weight transfer | Preserve as historical procedure |
 | Learning rate | decay at 1k and 10k | schedule object constructed but scalar 0.005 passed to model in notebook/DQN constructor | No evidence decay was applied in released notebook |
 | JavaScript demo | not normative | clamps a different subset/order and uses `<0.5`; browser model graph is still authoritative for weights/topology | Use Python behavior; use TFJS only for topology/weights |
-

@@ -1,9 +1,21 @@
 # G3 decision packet: Hanoi training and deployment boundary
 
+> Historical-scope notice (2026-10-06): retained for provenance, not the active forward implementation plan. ADR-0007 and docs/architecture/EMBODIED_NCA_VISION.md supersede task-specific choices. Original-reference evidence and dated experimental decisions remain preserved; no new embodied acceptance or model freeze is implied.
+
 ## Gate status
 
-**Awaiting human decision.** P05 has stopped at G3. No P06 export,
-quantization, or hardware implementation has begun.
+**Awaiting final functional-freeze decision.** The user authorized a bounded
+v2 P05 architectural continuation on 2026-09-29, but did not freeze a model.
+No P06 export, quantization, or hardware implementation has begun.
+
+The v2 continuation implemented a structured disk-major input layout,
+source/destination output matrix, eight-channel local graph, immutable marker
+channels, and an inference-time bounded residual. Its first recorded run
+completed 1/12 standard-start n=1..4 episodes and achieved 25/194 held-out
+fresh-grid action accuracy. The 510-decision state soak was bounded at 5 by
+the declared clipping rule. It is a negative policy result, not a functional
+freeze. See docs/verification/P05_V2_RELATIONAL_NCA.md and accepted
+experimental ADR-0004.
 
 The user authorized the recommended Hypothesis A locked-graph stabilization
 experiment. It is complete and negative: the corrected training process
@@ -100,5 +112,33 @@ must be reflected in ADR-0003 and the difference manifest before more training.
 
 ## Decision requested
 
-Choose Option A, B, or C and list any modifications. Until that choice is
-recorded, ADR-0003 remains Proposed, P05 remains at G3, and P06 is unauthorized.
+The user selected an experimental version of Option C by authorizing v2. That
+choice authorized implementation and measurement within P05, not acceptance
+of ADR-0003 or a functional checkpoint. The original A/B/C alternatives
+above remain the historical first G3 packet.
+
+### Updated G3 decision after v2
+
+The exact next decision is whether to authorize another **bounded P05
+diagnostic** or to stop software model development. Viable options:
+
+1. **Recommended: diagnostic decomposition before another architecture fork.**
+   Test tiny-set overfit, measured input-to-output influence/gradient reach,
+   and a controlled v1/v2 factorization of layout, channel count, and bounded
+   update. This adds P05 time but avoids exporting another chance-level model.
+   It changes neither the accepted host interface nor later Clef claims.
+   FPGA/ASIC portability is unaffected until a new operator is chosen.
+2. **Structural-only nonfunctional freeze.** A finite v2 checkpoint and
+   bounded operator can exercise model export and later hardware arithmetic,
+   but the accelerator must be labeled nonfunctional as a Hanoi solver.
+   It advances hardware schedule at the cost of likely rework and provides
+   no evidence for any later Clef claim. Portable implementation would need
+   a new eight-channel numerical/RTL contract.
+3. **Pause the NCA training branch for redesign.** Preserve all P05 evidence
+   and reconsider representation, topology, or the bounded task objective.
+   This defers the guaranteed baseline accelerator and hardware stages;
+   no claim or portability benefit follows without further measured work.
+
+ADR-0003 remains an unaccepted final G3 draft. ADR-0004 only authorizes the
+completed v2 experiment. Until the user makes a new final G3 choice, P05
+remains at G3 and P06 is unauthorized.

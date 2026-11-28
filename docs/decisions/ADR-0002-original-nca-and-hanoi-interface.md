@@ -7,7 +7,7 @@
 - Stage: P03
 - Human gate: G2
 - Supersedes: None
-- Superseded by: None
+- Superseded by: ADR-0007 for the Hanoi derivative task/interface only, effective 2026-10-06; immutable original reference remains accepted
 - Related requirements: BASE-001 through BASE-005, BASE-008, P03-001 through P03-010
 
 ## Context

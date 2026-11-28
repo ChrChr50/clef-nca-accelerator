@@ -24,6 +24,6 @@ Generated outputs go under `artifacts/` by default and are ignored except for it
 
 ## Promotion rule
 
-An artifact may be promoted into Git only when it is required evidence, reviewable in size, reproducible or provenance-addressed, free of secrets/restricted data, and permitted by its license. The stage ledger records each exception.
+An artifact may be promoted into Git only when it is required evidence, reviewable in size, reproducible or provenance-addressed, free of secrets/restricted data, and permitted by its license. The implementation status records each exception.
 
-No artifact in this policy is evidence of NCA or Clef correctness unless the ledger explicitly links it to a completed test.
+No artifact in this policy is evidence of NCA or Clef correctness unless the implementation status explicitly links it to a completed test.

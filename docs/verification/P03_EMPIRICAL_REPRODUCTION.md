@@ -115,3 +115,14 @@ only partially reproduced. Longer uncensored statistics require a separately
 approved reconstruction protocol that either obtains the authors' historical
 environment/seeds or labels every changed dependency and horizon as a new
 replication study.
+
+## Later long-duration continuation
+
+On 2026-10-01, a separately labeled 30,000-action-horizon reconstruction was
+run against the released checkpoints, with per-episode evidence and explicit
+censoring. See `P03_LONG_DURATION_CONTINUATION.md`. It demonstrates episodes
+longer than 10,000 actions but does not reproduce all paper robustness means;
+in particular, the cart-position deletion result remains far below the paper
+in the declared ten-seed model-2 arm. This later evidence does not alter the
+immutable original operator contract or turn the historical 100-run table into
+a verified reproduction.

@@ -1,5 +1,7 @@
 # Deterministic Hanoi reference environment
 
+> Historical-scope notice (2026-10-06): retained for provenance, not the active forward implementation plan. ADR-0007 and docs/architecture/EMBODIED_NCA_VISION.md supersede task-specific choices. Original-reference evidence and dated experimental decisions remain preserved; no new embodied acceptance or model freeze is implied.
+
 This package implements the accepted G2 Hanoi environment contract for one to
 eight disks and any of the three goal pegs. `environment.py` is the deployable,
 reward-free transition authority. `oracle.py` is an independent reverse-graph

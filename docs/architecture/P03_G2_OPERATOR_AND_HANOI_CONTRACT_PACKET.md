@@ -1,5 +1,7 @@
 # P03 G2 decision record: immutable original NCA and accepted Hanoi contract
 
+> Historical-scope notice (2026-10-06): retained for provenance, not the active forward implementation plan. ADR-0007 and docs/architecture/EMBODIED_NCA_VISION.md supersede task-specific choices. Original-reference evidence and dated experimental decisions remain preserved; no new embodied acceptance or model freeze is implied.
+
 ## Gate outcome
 
 **G2 accepted on 2026-09-19.** The user selected the recommended Option A

@@ -1,5 +1,7 @@
 # ADR-0003: Hanoi training and runtime boundary
 
+> Historical-scope notice (2026-10-06): retained for provenance, not the active forward implementation plan. ADR-0007 and docs/architecture/EMBODIED_NCA_VISION.md supersede task-specific choices. Original-reference evidence and dated experimental decisions remain preserved; no new embodied acceptance or model freeze is implied.
+
 - Status: **Proposed**
 - Proposed: 2026-09-19
 - Accepted: Not accepted
@@ -25,6 +27,14 @@ auxiliary concepts, independent probes, and hard stability rejection. It
 failed its bounded-soak, closed-loop, and probe acceptance predicates. This
 new evidence does not accept this ADR or authorize P06.
 
+The user later authorized a separate eight-channel relational-layout v2
+experiment under ADR-0004. Its bounded 510-decision soak passed, but the
+first policy run completed only 1/12 standard-start n=1..4 episodes and
+achieved 25/194 held-out fresh-grid action accuracy. ADR-0004 authorizes
+that experiment only. It does not accept this G3 runtime/model-freeze draft;
+the six-channel choices below remain the historical v1 proposal, not an
+implicit v2 contract.
+
 ## Proposed decision
 
 Accept raw P04 observations with redundancy one; raw six-cell scores and unit
@@ -40,6 +50,10 @@ reproducible but has weak generalization, low closed-loop completion, and a
 recorded long-horizon DAgger numerical failure. The recommended choice is G3
 Option A: accept the contract and require a bounded P05 stabilization iteration
 before authorizing P06.
+
+After the negative Hypothesis A and v2 continuations, the current
+recommendation is the updated G3 packet's bounded diagnostic decomposition,
+not an automatic repeat of either training run. This ADR remains unaccepted.
 
 ## Consequences
 

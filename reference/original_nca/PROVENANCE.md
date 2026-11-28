@@ -33,4 +33,3 @@ present. Those values are recorded as unavailable rather than inferred.
 The clean-room inference environment is separately locked and uses explicit
 mask/noise/damage traces so RNG algorithms do not leak into the operator
 contract.
-

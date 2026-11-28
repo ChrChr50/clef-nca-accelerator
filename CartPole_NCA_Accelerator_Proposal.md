@@ -1,5 +1,7 @@
 # Clef-NCA: A Tapeout-Oriented Neural Cellular Automata Accelerator for Robust CartPole Control
 
+> Historical-scope notice (2026-10-06): retained for provenance, not the active forward implementation plan. ADR-0007 and docs/architecture/EMBODIED_NCA_VISION.md supersede task-specific choices. Original-reference evidence and dated experimental decisions remain preserved; no new embodied acceptance or model freeze is implied.
+
 ## Preliminary semester project proposal and staged research trajectory
 
 **Working project name:** Clef-NCA  

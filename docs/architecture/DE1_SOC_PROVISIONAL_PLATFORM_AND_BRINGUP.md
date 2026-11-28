@@ -18,7 +18,7 @@ The initial hardware budget is $0: use the lab board and do not purchase an upgr
 
 The exact NCA operator graph, grid, channel count, numerical widths, epoch count, MAC parallelism, and state-memory organization do not yet exist as frozen executable contracts. A large board selected against hypothetical maxima would purchase unused risk insurance before the dominant resource demands are known.
 
-The DE1-SoC is available in the school lab, has no initial hardware cost, has local instructional support, and contains both programmable logic and a Linux-capable hard processor. It therefore supports the required baseline split: the HPS or another host runs the Hanoi environment, while the FPGA evaluates the recurrent NCA and selects actions.
+The DE1-SoC is available in the school lab, has no initial hardware cost, has local instructional support, and contains both programmable logic and a Linux-capable hard processor. It therefore supports the required baseline split: the HPS or another host runs the accepted plant simulation or interfaces to spatial sensors/actuators, while the FPGA evaluates persistent recurrent NCA control and schedules sparse/event work.
 
 The cost-saving decision is safe only if the project preserves portability and treats later capacity decisions as measured engineering gates rather than silently shrinking the scientific contract to fit the board.
 
@@ -104,11 +104,11 @@ Cornell's established model is Linux on the Arm HPS talking to custom FPGA hardw
 |---|---|---|
 | P02 | Board revision, lab availability, Quartus/driver/image versions, access rules, reproducible tool invocation | Confirms that the nominal platform is actually usable and reproducible |
 | P03 | Exact operator graph, tensor shapes, grid dimensions, channels, epoch count | Establishes the computation that hardware must implement |
-| P05-P06 | Parameter count, trained model identity, episode length, state persistence, action contract | Prevents choosing hardware for a model that was not accepted |
+| E00-E02/P06 | Accepted plant/I/O, event load and bursts, deadlines, model identity, persistence/reset, rule dimensions | Prevents choosing hardware for a model that was not accepted |
 | P07 | State/weight/accumulator widths, saturation rates, action agreement, fixed-point memory footprint | Converts model size into real DSP and memory demand |
 | P08 | Primitive inference reports for multipliers, accumulators, saturation, and inferred memories | Confirms Quartus maps portable RTL as intended |
 | P09 | ALM/register/DSP use, Fmax, worst slack, cycles per local rule, results across `MAC_LANES` | Primary compute-capacity checkpoint |
-| P10/G5 | M10K/MLAB use, memory ports, ping-pong state footprint, neighborhood bandwidth, cycles per epoch | Primary board-retention or upgrade checkpoint |
+| P10/G5 | Local state/halo footprint, memory ports, event queues/high-water load, patch links, worst-case service/overload and clock domains | Primary board-retention or upgrade checkpoint |
 | P11-P12 | Complete decision latency, trace-buffer demand, deterministic replay, exact co-simulation | Shows whether the verified core meets the baseline contract before wrappers |
 | Before P13 | Post-fit headroom, timing margin, expected debug overhead, HPS/FPGA bandwidth, lab access continuity | Final baseline board lock or superseding ADR |
 | P13-P14/G6 | Actual hardware timing, throughput, host-transfer latency, reliability, and repeatability | Physical signoff evidence |

@@ -89,4 +89,3 @@ subgoal state or stable long-horizon dynamics. More iterations cannot simply
 be assumed to resolve those qualitative failures. Any next change remains a
 G3 decision: another bounded locked-graph experiment, a declared architecture
 or layout revision, or a nonfunctional structural-only freeze.
-

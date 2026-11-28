@@ -15,3 +15,10 @@
 *.rbf binary
 *.gds binary
 *.gds2 binary
+
+# Preserve serialized evidence bytes used by SHA-256 validation.
+*.json -text whitespace=cr-at-eol
+*.jsonl -text whitespace=cr-at-eol
+*.md whitespace=-blank-at-eol
+docs/decisions/ADR-0011-freeze-released-model2-for-hardware.md -text
+docs/decisions/ADR-0012-cartpole-fixed-point-numerical-contract.md -text

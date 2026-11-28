@@ -10,7 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_FILES = (
-    "AGENTS.md",
     "README.md",
     "LICENSE",
     ".gitignore",
@@ -20,16 +19,14 @@ REQUIRED_FILES = (
     "pyproject.toml",
     "requirements/ci.lock",
     "config/toolchains.toml",
-    "governance/implementation-package.sha256",
     ".github/workflows/smoke.yml",
-    "docs/status/STAGE_LEDGER.md",
+    "docs/STATUS.md",
     "docs/requirements/REQUIREMENTS_TRACEABILITY.md",
     "docs/decisions/ADR-0001-platform-toolchain-and-repository-policy.md",
     "docs/artifacts/RETENTION_POLICY.md",
 )
 
 REQUIRED_DIRECTORIES = (
-    "agent_setup",
     "reference",
     "training",
     "model_export",
@@ -63,13 +60,6 @@ def main() -> int:
         require((ROOT / relative).is_file(), f"missing file: {relative}", errors)
     for relative in REQUIRED_DIRECTORIES:
         require((ROOT / relative).is_dir(), f"missing directory: {relative}", errors)
-
-    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    require(
-        "agent_setup/skill/clef-accelerator-builder/SKILL.md" in agents,
-        "AGENTS.md does not route work through the project skill",
-        errors,
-    )
 
     license_text = (ROOT / "LICENSE").read_text(encoding="utf-8").lower()
     require(
