@@ -5,9 +5,21 @@ import numpy as np
 
 from experiments.local_upkeep.events import EventPatch
 from experiments.organism_boundary.run import Sensation
+from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_waiving_motor_debit_changes_only_stock_charge_on_same_wake(self):
+        charged = EventPatch(0)
+        waived = EventPatch(0, motor_debit=0.)
+        for patch in (charged, waived):
+            patch.motor.force = LIMIT
+            patch.wake(7, 5)
+        self.assertAlmostEqual(waived.reserve[7]-charged.reserve[7], .02)
+        self.assertEqual(charged.gain, waived.gain)
+        self.assertEqual(charged.activity, waived.activity)
+        self.assertEqual(charged.motor.force, waived.motor.force)
+
     def test_idle_local_deadline_accounts_for_elapsed_time(self):
         patch = EventPatch(1)
         old = np.array(patch.gain[0])

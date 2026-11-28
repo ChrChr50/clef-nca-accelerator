@@ -9,7 +9,7 @@ from experiments.streaming_body.run import Actuator, LIMIT
 
 class EventPatch:
     def __init__(self, layout, schedule="arrival", *, decay=.003, renewal_rate=.025,
-                 upkeep="traffic"):
+                 upkeep="traffic", motor_debit=.02):
         if schedule not in ("arrival", "clock"):
             raise ValueError(schedule)
         if upkeep not in ("traffic", "change"):
@@ -33,6 +33,7 @@ class EventPatch:
         self.period = [round(7+8*leak) for leak in self.leak]
         self.decay = decay
         self.renewal_rate = renewal_rate
+        self.motor_debit = motor_debit
         self.motor = Actuator()
         self.motor_area = self.charged_area = 0.
         self.force_since = 0
@@ -82,7 +83,7 @@ class EventPatch:
         stock = self.reserve[site] + dt*(.003-.001*occupancy-.008*abs(old)*occupancy)
         if site == 7:
             area = self.motor_area + (time-self.force_since)*abs(self.motor.force)
-            stock -= .02*(area-self.charged_area)/(5*LIMIT)
+            stock -= self.motor_debit*(area-self.charged_area)/(5*LIMIT)
             self.charged_area = area
         stock = min(1., max(0., stock))
         renewal = min(stock, requested)

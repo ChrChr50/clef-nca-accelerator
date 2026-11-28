@@ -60,3 +60,7 @@ The [timing experiment](../../experiments/local_upkeep/TIMING.md) completes the 
 ## Local change renewal milestone
 
 The [renewal experiment](../../experiments/local_upkeep/RENEWAL.md) adds a local 30 ms history rule alongside the traffic law. The saved run includes six new evaluation layouts on both schedulers. The new rule used fewer messages but lost balance sooner, and neither law retained a passing graded response to the 1.5 s disturbance point. No trial qualified for testing recovery of measurable capacity. Resume with earlier response checkpoints and targeted observer-side controls for gain stability and motor reserve expenditure. Sol Medium is suitable for implementing and running this diagnostic.
+
+## Early retention milestone
+
+The [retention diagnostic](../../experiments/local_upkeep/RETENTION.md) crossed fixed gains and waived motor debit. All 18 matched fresh responders lost the graded response by 25 ms under both protections in replay and in live control. Rebuilding fast state recovered the assay response on all 18 replay copies. Resetting reserve alone recovered none. The result supports examining the fast organization and the assay's dependence on preceding context before another renewal rule. The grouped reset includes activity, messages, timing and motor state. Keep the distinction between observer-assisted recovery and endogenous mutual production. Sol Medium is suitable for a component-level diagnostic. Escalate reasoning effort only if the findings call for a joint substrate redesign.
