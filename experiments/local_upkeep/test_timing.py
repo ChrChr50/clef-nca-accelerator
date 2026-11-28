@@ -8,12 +8,43 @@ from experiments.local_upkeep.context import stimulus_trials
 from experiments.local_upkeep.events import EventPatch
 from experiments.local_upkeep.joint_retention import RECOVERY_HOLD, recovery
 from experiments.local_upkeep.parallel_paths import ParallelPatch, make_patch
+from experiments.local_upkeep.sensory_feedback import SensoryTrend
 from experiments.local_upkeep.task_adaptation import sever_link
 from experiments.organism_boundary.run import Sensation
 from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_trend_observation_cannot_affect_a_wake_before_its_timestamp(self):
+        patch = EventPatch(0, "clock")
+        patch.sensory_feedback[0] = SensoryTrend()
+        patch.enqueue(2, (0, "deadline", None))
+        seen = []
+        wake = patch.wake
+
+        def inspect(site, time):
+            if site == 0:
+                seen.append((time, len(patch.sensory_feedback[site].history)))
+            wake(site, time)
+
+        patch.wake = inspect
+        patch.time = 5
+        patch.advance_inputs(Sensation(.005, 30, 0))
+        self.assertIn((2, 0), seen)
+        self.assertIn((5, 1), seen)
+
+    def test_trend_counts_slowed_worsening_with_only_delayed_action_in_the_gate(self):
+        ungated, gated, late = SensoryTrend(), SensoryTrend(4), SensoryTrend(4)
+        for tick in range(13):
+            # The final sample still worsens, but less than the prior trend.
+            sample = tick*.02 if tick < 12 else .225
+            ungated.observe(sample, 0.)
+            gated.observe(sample, .5 if 5 <= tick <= 8 else 0.)
+            late.observe(sample, .5 if tick >= 9 else 0.)
+        self.assertAlmostEqual(ungated.relief, .09)
+        self.assertAlmostEqual(gated.relief, ungated.relief)
+        self.assertEqual(late.relief, 0.)
+
     def test_relief_prefers_an_outgoing_link_with_recent_drive(self):
         patch = EventPatch(0, "clock")
         patch.enable_receiver_relief()

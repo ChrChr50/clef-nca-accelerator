@@ -51,12 +51,15 @@ def observe_fork(initial, applied):
         frame = world.sense()
         work = snapshot(patch)
         pole = patch.channels[1]
+        trend = pole.sensory_feedback.get(12)
         ticks.append(dict(
             tip_pixel=frame.tip_offset_pixel, pivot_pixel=frame.pivot_pixel,
             applied_force=force, generated_force=own_force,
             relief_spent=work["relief_link_renewal"]-before["relief_link_renewal"],
             feedback_packets=work["need_messages"]-before["need_messages"],
             pole_sensor_relief=max(0., pole.relief_baseline[12]-pole.relief_previous[12]),
+            pole_forecast_relief=trend.relief if trend is not None else 0.,
+            pole_published_feedback=pole.sent_need[12],
         ))
         if first_exit is None and world.outside_balance_envelope():
             first_exit = index+1

@@ -120,3 +120,7 @@ The [relief experiment](../../experiments/local_upkeep/RELIEF.md) adds a local e
 ## Action-caused relief milestone
 
 The [action relief assay](../../experiments/local_upkeep/ACTION_RELIEF.md) identifies 31 short pulses that reduce visible tilt relative to withholding. Eligible renewal increased in four. In all 31 cases an external pulse of equal impulse had a similar mechanical outcome and the same presence or absence of eligible renewal. Most useful pushes slowed deterioration without an absolute drop in offset. Test a local estimate of the prior sensory trend conditioned on recent internal action, with the observer comparisons kept external. The target remains problem solving through reorganization and reciprocal maintenance, with hardware efficiency assessed separately.
+
+## Trend-conditioned relief milestone
+
+The [trend relief experiment](../../experiments/local_upkeep/TREND_RELIEF.md) adds a local visual extrapolation and a variant gated by delayed internal actuator magnitude. Sensitivity rose from 4/31 useful windows to 21/31 with the forecast and 20/31 with the gate. Both variants also increased renewal after external and reversed pushes and neither improved median control on the fresh panel. Next test whether repeated action-conditioned observations discriminate productive contributions better than a single forecast deviation. The current actuator-copy path and forecast are designer-supplied controls. Sol Medium is sufficient for a bounded implementation with the existing assay.

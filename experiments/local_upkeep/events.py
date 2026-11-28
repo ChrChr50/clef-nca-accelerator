@@ -40,6 +40,7 @@ class EventPatch:
         self.eligibility = None
         self.relief_credit = False
         self.relief_upkeep_spent = 0.
+        self.sensory_feedback = {}
         self.leak = base.leak.tolist()
         self.reserve = [.5]*16
         self.activity = [0.]*16
@@ -115,6 +116,8 @@ class EventPatch:
             self.relief_baseline[site] = reference
             self.relief_previous[site] = strain
             feedback = max(0., reference-strain)
+            if site in self.sensory_feedback:
+                feedback = max(feedback, self.sensory_feedback[site].relief)
         if abs(feedback-self.sent_need[site]) >= .02:
             self.sent_need[site] = feedback
             for peer in self.peers[site]:
@@ -229,6 +232,9 @@ class EventPatch:
                 elif kind == "need":
                     sender, value = data
                     self.need_inbox[site][sender] = value
+                elif kind == "trend_observation":
+                    self.sensory_feedback[site].observe(*data)
+                    continue
                 else:
                     self.input[site] = data
                 awake.add(site)
@@ -242,6 +248,8 @@ class EventPatch:
         for site, pixel in ((0, sample.pivot_pixel), (12, sample.tip_offset_pixel)):
             self.sensor_checks += 1
             value = math.tanh(pixel/100.)
+            if site in self.sensory_feedback:
+                self.enqueue(now, (site, "trend_observation", (value, self.motor.force)))
             if value != self.input[site]:
                 self.enqueue(now, (site, "sensor", value))
         self.advance_to(now)
