@@ -27,9 +27,9 @@ def controller(schedule, arm):
     return patch
 
 
-def shared_history(seed, schedule):
+def shared_history(seed, schedule, arms=ARMS, factory=controller):
     world = varied_world(seed, "standard")
-    patches = {arm: controller(schedule, arm) for arm in ARMS}
+    patches = {arm: factory(schedule, arm) for arm in arms}
     forks, forces = {}, []
     for tick in range(HORIZON):
         if tick in FORK_TICKS:
@@ -58,10 +58,10 @@ def summarise_fork(fork):
                 comparable_external=fork["comparable_external"], arms=arms)
 
 
-def interventions():
+def interventions(arms=ARMS, factory=controller):
     records = []
     for seed, schedule in product((REFERENCE_SEED, *NEW_SEEDS), SCHEDULES):
-        forks, forces = shared_history(seed, schedule)
+        forks, forces = shared_history(seed, schedule, arms, factory)
         for tick, patches in forks.items():
             if tick+WINDOW_TICKS > len(forces):
                 continue

@@ -8,13 +8,30 @@ from experiments.local_upkeep.context import stimulus_trials
 from experiments.local_upkeep.events import EventPatch
 from experiments.local_upkeep.joint_retention import RECOVERY_HOLD, recovery
 from experiments.local_upkeep.parallel_paths import ParallelPatch, make_patch
-from experiments.local_upkeep.sensory_feedback import SensoryTrend
+from experiments.local_upkeep.sensory_feedback import ActionEffectTrend, SensoryTrend
 from experiments.local_upkeep.task_adaptation import sever_link
 from experiments.organism_boundary.run import Sensation
 from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_action_effect_uses_previous_encounters_and_distinguishes_signs(self):
+        model = ActionEffectTrend(4)
+
+        def encounter(action):
+            model.history.clear()
+            model.history.extend([(.3, action)]*12)
+            model.observe(.3-.2*action, action)
+            return model.relief
+
+        self.assertEqual(encounter(.5), 0.)
+        for _ in range(50):
+            helpful = encounter(.5)
+            harmful = encounter(-.5)
+        self.assertLess(model.coefficient, 0.)
+        self.assertGreater(helpful, 0.)
+        self.assertEqual(harmful, 0.)
+
     def test_trend_observation_cannot_affect_a_wake_before_its_timestamp(self):
         patch = EventPatch(0, "clock")
         patch.sensory_feedback[0] = SensoryTrend()
