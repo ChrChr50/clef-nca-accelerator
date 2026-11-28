@@ -44,45 +44,70 @@ class Observer:
         return np.array([position[0], self.rates[0], position[1], self.rates[1]], np.float32)
 
 
+class Controller:
+    """The engineered streaming comparators and their persistent state."""
+
+    def __init__(self, seed, model, mode):
+        self.mode = mode
+        self.model = model
+        self.grid = None if mode == "reflex" else model.initial_grid(
+            seeded_initial_grid(seed ^ 0x5A17))
+        self.rng = np.random.RandomState(seed)
+        CartPole.reset(self.rng)  # Preserve the historical mask sequence.
+        self.observer = Observer()
+        self.epochs = 0
+
+    def demand(self, frame, *, extrapolate=False):
+        if extrapolate:
+            last_time, position = self.observer.previous
+            rates = self.observer.rates
+            predicted = position + (frame.time-last_time)*rates
+            state = np.array([predicted[0], rates[0], predicted[1], rates[1]], np.float32)
+        else:
+            state = self.observer.update(frame)
+        x, v, angle, spin = state
+        neural = 0.
+        if self.mode != "reflex":
+            for _ in range(8 if self.mode == "nca8" else 1):
+                mask = self.rng.random_sample((1,32,32,1)) <= .5
+                self.grid = self.model.step(self.grid, state[None, :], mask)
+                self.epochs += 1
+            left, right = self.model.readout(self.grid)[0]
+            neural = LIMIT * math.tanh(float(right-left)/(1 << self.model.fmt.state_fraction))
+        reflex = 2*x + 3*v + 55*(angle+.02*spin) + 10*spin - .03*frame.felt_force
+        demand = neural if self.mode in ("nca", "nca8") else reflex
+        if self.mode == "hybrid":
+            demand += .15*neural
+        return 0. if abs(demand)<.12 else float(np.clip(demand,-LIMIT,LIMIT))
+
+
+class Actuator:
+    """Comparator motor model with transport lag and a finite force slew."""
+
+    def __init__(self, latency_ticks=1):
+        if latency_ticks < 1:
+            raise ValueError("command latency must be at least one tick")
+        self.commands = deque([0.] * latency_ticks)
+        self.force = 0.
+
+    def advance(self, target):
+        self.commands.append(target)
+        self.force += float(np.clip(self.commands.popleft()-self.force, -1., 1.))
+        return self.force
+
+
 def episode(seed, model, mode, seconds=3, *, visual_gap=False, latency_ticks=1):
     rng = np.random.RandomState(seed)
     plant = CartPole.reset(rng)
     plant.tau = DT
-    grid = model.initial_grid(seeded_initial_grid(seed ^ 0x5A17))
-    observer = Observer()
-    if latency_ticks < 1:
-        raise ValueError("command latency must be at least one tick")
-    commands = deque([0.] * latency_ticks)
+    controller = Controller(seed, model, mode)
+    actuator = Actuator(latency_ticks)
     force = impulse = 0.
-    epochs = releases = 0
+    releases = 0
     for tick in range(round(seconds/DT)):
         frame = observe(plant, tick, force)
-        if visual_gap and 0.5 <= frame.time < 0.55:
-            # Constant-velocity propagation from the last visible landmarks.
-            last_time, position = observer.previous
-            predicted = position + (frame.time-last_time)*observer.rates
-            state = np.array([predicted[0],observer.rates[0],predicted[1],observer.rates[1]], np.float32)
-        else:
-            state = observer.update(frame)
-        x, v, angle, spin = state
-        neural = 0.
-        if mode != "reflex":
-            inputs = state[None, :]
-            for _ in range(8 if mode == "nca8" else 1):
-                mask = rng.random_sample((1,32,32,1)) <= .5
-                grid = model.step(grid, inputs, mask)
-                epochs += 1
-            left, right = model.readout(grid)[0]
-            neural = LIMIT * math.tanh(float(right-left)/(1 << model.fmt.state_fraction))
-        # Explicit engineered feedback comparator; hybrid grants NCA limited authority.
-        reflex = 2*x + 3*v + 55*(angle+.02*spin) + 10*spin - .03*frame.felt_force
-        demand = neural if mode in ("nca", "nca8") else reflex
-        if mode == "hybrid":
-            demand += .15*neural
-        command = 0. if abs(demand)<.12 else float(np.clip(demand,-LIMIT,LIMIT))
-        # Previous command reaches muscle this tick. Slew-limited physical force.
-        commands.append(command)
-        force += float(np.clip(commands.popleft()-force, -1., 1.))
+        command = controller.demand(frame, extrapolate=visual_gap and 0.5 <= frame.time < 0.55)
+        force = actuator.advance(command)
         releases += int(command == 0.)
         impulse += abs(force)*DT
         plant.force_mag = abs(force)
@@ -90,7 +115,7 @@ def episode(seed, model, mode, seconds=3, *, visual_gap=False, latency_ticks=1):
         if fell:
             break
     return dict(seed=seed, mode=mode, ticks=tick+1, seconds=(tick+1)*DT,
-                fell=fell, epochs=epochs, absolute_impulse=impulse, release_commands=releases)
+                fell=fell, epochs=controller.epochs, absolute_impulse=impulse, release_commands=releases)
 
 
 def main():
