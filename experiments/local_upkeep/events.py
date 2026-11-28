@@ -25,6 +25,8 @@ class EventPatch:
         # and the site pays for the renewal from its own reserve.
         self.shadow_gain = None
         self.charge_renewal = True
+        self.gain_budget = None
+        self.renewal_budget = None
         self.leak = base.leak.tolist()
         self.reserve = [.5]*16
         self.activity = [0.]*16
@@ -106,11 +108,19 @@ class EventPatch:
         stock = min(1., max(0., stock))
         before_renewal = stock
         renewal = min(stock, requested)
+        if self.renewal_budget is not None:
+            floor, per_tick_fraction = self.renewal_budget
+            fraction = 1.-(1.-per_tick_fraction)**dt
+            renewal = min(renewal, fraction*max(0., stock-floor))
         pref = [.02+abs(inbox[p][1]) for p in self.peers[site]]
         total = sum(pref)
         renewed_gains = gains if self.shadow_gain is None else self.shadow_gain[site]
+        decay_factor = (1-self.decay)**dt
+        if self.gain_budget is not None:
+            headroom = self.gain_budget[site]-sum(renewed_gains)*decay_factor
+            renewal = min(renewal, max(0., headroom))
         for i, peer in enumerate(self.peers[site]):
-            remaining = renewed_gains[i]*(1-self.decay)**dt
+            remaining = renewed_gains[i]*decay_factor
             renewed_gains[i] = min(1., remaining + renewal*pref[i]/total)
             if self.charge_renewal:
                 spent = renewed_gains[i]-remaining

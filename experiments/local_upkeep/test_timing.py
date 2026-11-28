@@ -13,6 +13,26 @@ from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_local_gain_budget_limits_total_and_allows_redistribution(self):
+        patch = EventPatch(0, decay=.1, renewal_rate=.5)
+        patch.gain_budget = [sum(gains) for gains in patch.gain]
+        original = patch.gain[7].copy()
+        patch.inbox[7][3] = (.9, .9)
+        patch.wake(7, 5)
+        self.assertAlmostEqual(sum(patch.gain[7]), sum(original))
+        self.assertNotEqual(patch.gain[7], original)
+
+    def test_renewal_budget_limits_spending_above_floor_at_fractional_wake(self):
+        patch = EventPatch(0, renewal_rate=.5)
+        patch.renewal_budget = (.20, .10)
+        patch.reserve[7] = .25
+        patch.inbox[7][3] = (.9, .9)
+        fraction = 1.-.9**.4
+        available = .25+.4*(.003-.001*sum(patch.gain[7]))
+        patch.wake(7, 2)
+        self.assertAlmostEqual(patch.motor_upkeep_spent, fraction*(available-.20))
+        self.assertGreater(patch.reserve[7], .20)
+
     def test_shadow_renewal_charges_stock_without_changing_active_gain(self):
         normal = EventPatch(0)
         frozen = deepcopy(normal)

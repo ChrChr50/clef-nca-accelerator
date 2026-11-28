@@ -44,9 +44,11 @@ def observe(patch, sample, initial):
 
 
 def live(seed, schedule, arm):
-    patch = controller(schedule, arm)
+    return observe_live(controller(schedule, arm), varied_world(seed, "standard"))
+
+
+def observe_live(patch, world):
     initial = [deepcopy(channel.gain) for channel in patch.channels]
-    world = varied_world(seed, "standard")
     samples, rows = [], []
     for tick in range(1, HORIZON+1):
         sample = world.sense()
@@ -60,7 +62,10 @@ def live(seed, schedule, arm):
 
 
 def replay(schedule, arm, samples):
-    patch = controller(schedule, arm)
+    return observe_replay(controller(schedule, arm), samples)
+
+
+def observe_replay(patch, samples):
     initial = [deepcopy(channel.gain) for channel in patch.channels]
     return [observe(patch, sample, initial) for sample in samples]
 
