@@ -57,3 +57,29 @@ terminal tick. Absence of a fall is right-censoring. Hashes cover applied
 actions. The final pending decision does not act before the run ends.
 
 All 36 runs completed. Local and dense had identical per-seed survival (5/6 reached the cap); their action hashes matched on two seeds. Local issued 688 positive requests for 344 grants and 344 messages. Dense used 688 updates and messages. Shuffled and input-only reached the cap on 6/6. Fixed reached it on 5/6, falling on seed 10 at tick 29. Raw matched the prior fixed-20-ms control when truncated at this horizon. No overall control advantage or energy result is established.
+
+## Threshold and matched-budget experiment
+
+    python -m experiments.two_region.threshold MODEL2_DIRECTORY experiments/two_region/threshold_results.json
+
+The single trial threshold is 0.05 in normalized region-drive units. Both
+regions evaluate their mismatch every tick. A region requests only above
+threshold; if neither requests, both hold state and no update message is sent.
+The higher requesting score wins. The NCA and plant still run every tick.
+
+Fresh seeds 100–103 run up to 150 ticks (3 simulated seconds). Each seed uses
+the same initial state and random draw order in four closed-loop conditions:
+ungated local, thresholded local, fixed alternation on replayed local service
+ticks, and fixed alternation on evenly spaced ticks. The last comparator
+receives the same grant count per period as the thresholded run, using an
+integer accumulator. Replayed and periodic schedules are diagnostic controls
+with an offline budget informed by the thresholded episode. After a fall no
+further work is charged, so total counts can differ. An episode that outlives
+the source schedule cycles that schedule. The replay comparator isolates
+recipient choice; the periodic comparator changes timing and recipient choice.
+
+Requests count positive region scores; evaluations count all scores examined.
+Updates and peer messages are counted independently. Counts omit gate-level
+switching, energy, and the cost of the unchanged fidelity32 controller.
+
+Measured: gated and ungated local reached 150 ticks on all four seeds. Thresholding reduced 600 updates/messages to 268 and 1,200 positive requests to 272, with 1,200 detector evaluations in both conditions. Fixed recipient replay reached the cap on three seeds; evenly spaced fixed alternation on one. This is a bounded software result.

@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from reference import measure, run
+from reference import Regions, measure, run
 
 
 class TwoRegionTests(unittest.TestCase):
@@ -21,3 +21,15 @@ class TwoRegionTests(unittest.TestCase):
         metrics = measure([(0, 0), (0.1, -0.5), (0.4, 0.2)] * 10, 11)
         self.assertEqual(len({v["updates"] for v in metrics.values()}), 1)
         self.assertEqual(metrics["local"]["grants"], metrics["shuffled"]["grants"])
+
+    def test_threshold_boundary_and_wake(self):
+        regions = Regions(0.05)
+        self.assertEqual(regions.step((0.05, -0.05), 0), ())
+        self.assertEqual(regions.step((0.051, 0.), 1), (0,))
+        self.assertEqual((regions.request_evaluations, regions.requests,
+                          regions.updates, regions.messages), (4, 1, 1, 1))
+
+    def test_invalid_threshold(self):
+        for threshold in (-1, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                Regions(threshold)

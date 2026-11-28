@@ -7,7 +7,10 @@ import random
 
 
 class Regions:
-    def __init__(self):
+    def __init__(self, threshold=0.0):
+        if not math.isfinite(threshold) or threshold < 0:
+            raise ValueError("threshold must be finite and nonnegative")
+        self.threshold = threshold
         self.state = [0., 0.]
         self.inbox = [0., 0.]
         self.request_evaluations = 0
@@ -20,8 +23,8 @@ class Regions:
         if selected is None:
             request = [abs(drive[i] - self.state[i]) for i in range(2)]
             self.request_evaluations += 2
-            self.requests += sum(value > 0 for value in request)
-            if max(request) == 0:
+            self.requests += sum(value > self.threshold for value in request)
+            if max(request) <= self.threshold:
                 selected = ()
             elif request[0] == request[1]:
                 selected = (tick % 2,)

@@ -17,11 +17,12 @@ from sw.cartpole.continuous import (CartPole, FixedControllerPort, FixedNCA,
     accepted_format, draws_for_action, load_tfjs_weights, seeded_initial_grid)
 
 
-def episode(seed, policy, model, horizon):
+def episode(seed, policy, model, horizon, *, threshold=0.0, service_pattern=None, record_slots=False):
     rng = np.random.RandomState(seed)
     plant = CartPole.reset(rng)
     controller = FixedControllerPort(model, seeded_initial_grid(seed ^ 0x5A17))
-    regions = Regions()
+    regions = Regions(threshold)
+    slots = []
     order = [tick % 2 for tick in range(horizon)]
     random.Random(seed ^ 0x5EB).shuffle(order)
     held = 0
@@ -38,6 +39,9 @@ def episode(seed, policy, model, horizon):
                 plan = (0, 1)
             elif policy == "fixed":
                 plan = (tick % 2,)
+            elif policy == "fixed_replay":
+                eligible = service_pattern[tick % len(service_pattern)]
+                plan = (regions.updates % 2,) if eligible else ()
             elif policy == "shuffled":
                 plan = (order[tick],)
             elif policy == "input_only":
@@ -46,7 +50,10 @@ def episode(seed, policy, model, horizon):
                 plan = (index,)
             else:
                 raise ValueError(policy)
-            for i in regions.step(sample, tick, plan):
+            selected = regions.step(sample, tick, plan)
+            if record_slots:
+                slots.append(bool(selected))
+            for i in selected:
                 grants[i] += 1
             obs[0] = regions.state[0] * plant.x_threshold
             obs[2] = regions.state[1] * plant.theta_threshold
@@ -57,7 +64,8 @@ def episode(seed, policy, model, horizon):
         held = decision.action
         if fell:
             break
-    return dict(seed=seed, policy=policy, ticks=len(applied), fell=fell,
+    return dict(**({"service_slots": slots} if record_slots else {}),
+                seed=seed, policy=policy, ticks=len(applied), fell=fell,
                 applied_sha256=hashlib.sha256(applied).hexdigest(), grants=grants,
                 request_evaluations=regions.request_evaluations, requests=regions.requests,
                 input_scores=sensory_scores, updates=regions.updates, messages=regions.messages)
