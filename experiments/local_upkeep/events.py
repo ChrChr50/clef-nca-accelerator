@@ -29,6 +29,12 @@ class EventPatch:
         self.renewal_budget = None
         self.renewal_cuts = set()
         self.frozen_gain_sites = set()
+        self.sensory_load = 0.
+        self.held_sensation = None
+        self.sensory_load_requested = 0.
+        self.need_inbox = None
+        self.sent_need = None
+        self.need_messages = 0
         self.leak = base.leak.tolist()
         self.reserve = [.5]*16
         self.activity = [0.]*16
@@ -59,6 +65,14 @@ class EventPatch:
         for site in range(16):
             due = 0 if schedule == "clock" else (site*7+layout) % self.period[site]
             self.enqueue(due, (site, "deadline", None))
+
+    def enable_sensory_load(self, rate):
+        self.sensory_load = rate
+        self.held_sensation = self.input.copy()
+
+    def enable_receiver_demand(self):
+        self.need_inbox = [dict.fromkeys(peers, 0.) for peers in self.peers]
+        self.sent_need = [0.]*len(self.peers)
 
     def enqueue(self, time, item):
         if time not in self.batches:
@@ -103,6 +117,11 @@ class EventPatch:
         gains = self.gain[site]
         occupancy = sum(gains)
         stock = self.reserve[site] + dt*(.003-.001*occupancy-.008*abs(old)*occupancy)
+        if self.held_sensation is not None:
+            exposure = dt*self.sensory_load*abs(self.held_sensation[site])
+            self.sensory_load_requested += exposure
+            stock -= exposure
+            self.held_sensation[site] = self.input[site]
         if site == 7:
             area = self.motor_area + (time-self.force_since)*abs(self.motor.force)
             stock -= self.motor_debit*(area-self.charged_area)/(5*LIMIT)
@@ -117,7 +136,10 @@ class EventPatch:
             floor, per_tick_fraction = self.renewal_budget
             fraction = 1.-(1.-per_tick_fraction)**dt
             renewal = min(renewal, fraction*max(0., stock-floor))
-        pref = [.02+abs(inbox[p][1]) for p in self.peers[site]]
+        if self.need_inbox is None:
+            pref = [.02+abs(inbox[p][1]) for p in self.peers[site]]
+        else:
+            pref = [.02+self.need_inbox[site][p] for p in self.peers[site]]
         total = sum(pref)
         renewed_gains = gains if self.shadow_gain is None else self.shadow_gain[site]
         decay_factor = 1. if frozen else (1-self.decay)**dt
@@ -142,6 +164,13 @@ class EventPatch:
             self.motor_upkeep_spent += before_renewal-stock
         self.activity[site] = activity
         self.reserve[site] = max(0., stock)
+        if self.sent_need is not None:
+            need = max(0., 1.-2.*self.reserve[site])
+            if abs(need-self.sent_need[site]) >= .02:
+                self.sent_need[site] = need
+                for peer in self.peers[site]:
+                    self.enqueue(time+5, (peer, "need", (site, need)))
+                    self.need_messages += 1
         self.visits += 1
         self.edge_checks += len(gains)
 
@@ -157,6 +186,9 @@ class EventPatch:
                 elif kind == "message":
                     sender, payload = data
                     self.inbox[site][sender] = payload
+                elif kind == "need":
+                    sender, value = data
+                    self.need_inbox[site][sender] = value
                 else:
                     self.input[site] = data
                 awake.add(site)

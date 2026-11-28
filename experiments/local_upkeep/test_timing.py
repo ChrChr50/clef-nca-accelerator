@@ -14,6 +14,32 @@ from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_sensory_load_charges_elapsed_exposure_to_previous_observation(self):
+        patch = EventPatch(0)
+        patch.enable_sensory_load(.006)
+        patch.input[0] = -.7
+        patch.wake(0, 5)
+        self.assertEqual(patch.sensory_load_requested, 0.)
+        patch.input[0] = 0.
+        patch.wake(0, 10)
+        self.assertAlmostEqual(patch.sensory_load_requested, .0042)
+
+    def test_receiver_demand_arrives_after_link_delay_and_redirects_renewal(self):
+        patch = EventPatch(0, "clock")
+        patch.enable_receiver_demand()
+        patch.reserve[1] = .2
+        patch.advance_to(0)
+        patch.advance_to(4)
+        self.assertEqual(patch.need_inbox[0][1], 0.)
+        patch.advance_to(5)
+        self.assertAlmostEqual(patch.need_inbox[0][1], .6)
+        patch.inbox[0][1] = (.5, .5)
+        gains = patch.gain[0].copy()
+        patch.wake(0, 10)
+        port = patch.peers[0].index(1)
+        other = patch.peers[0].index(4)
+        self.assertGreater(patch.gain[0][port]-gains[port], patch.gain[0][other]-gains[other])
+
     def test_link_cut_clears_remote_drive_once_and_leaves_reverse_link(self):
         patch = EventPatch(0, "clock")
         patch.advance_to(0)
