@@ -84,3 +84,7 @@ The [pathway diagnostic](../../experiments/local_upkeep/PATHWAYS.md) independent
 ## Motor pathway reachability milestone
 
 The [reachability experiment](../../experiments/local_upkeep/REACHABILITY.md) exhaustively applied 27 local polarity and suppression settings to the three existing motor inputs of layout 23. An observer-selected setting improved held-out duration and cart-direction agreement under ordinary upkeep, while losing pole-tip agreement. No configuration balanced through the horizon. Keep the tested settings as observer controls. The proposed next comparison moves upstream to independently reconfigurable paths that preserve distinct temporal responses before combination, using the same sensor and actuator boundary. The network that ultimately acquires and maintains those functional roles must do so endogenously.
+
+## Parallel histories milestone
+
+The [parallel-path experiment](../../experiments/local_upkeep/PARALLEL_PATHS.md) joins two local meshes at the same actuator. Separate histories balanced one held-out clocked world for three seconds with fixed gains and motor debit waived. Muting action in that world brought first exit forward to 1.075 s. The selected merge only uses the pole-tip path, and ordinary-upkeep results trail the prior single-mesh motor-link control. Keep the working protected case as a reference. The next experiment must demonstrate useful joint sensory contributions under meaningful cart drift and pole motion before testing endogenous recruitment. Sol Medium is sufficient for a bounded local combining comparison.

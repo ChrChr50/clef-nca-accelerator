@@ -65,6 +65,10 @@ def select(configurations, regime):
 
 def replay_contrasts(mask, seed, frames, schedule, regime):
     patch = routed_patch(schedule, regime, mask)
+    return replay_controller_contrasts(patch, seed, frames, schedule, regime)
+
+
+def replay_controller_contrasts(patch, seed, frames, schedule, regime):
     reflex = Comparator(seed, "reflex")
     rows = []
     start_ticks = {end-PULSE_TICKS+1: end for end in REPLAY_ENDPOINTS}

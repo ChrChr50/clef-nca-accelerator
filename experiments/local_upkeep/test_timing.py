@@ -5,11 +5,22 @@ import numpy as np
 
 from experiments.local_upkeep.context import stimulus_trials
 from experiments.local_upkeep.events import EventPatch
+from experiments.local_upkeep.parallel_paths import ParallelPatch, make_patch
 from experiments.organism_boundary.run import Sensation
 from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_duplicate_histories_share_one_actuator_at_original_force(self):
+        original = make_patch("arrival", "normal", "original", None)
+        parallel = ParallelPatch("arrival", "normal", "mixed", (1, 1))
+        for tick in range(50):
+            sample = Sensation(tick*.005, 20+tick, 40-tick)
+            self.assertEqual(parallel.exchange(sample), original.exchange(sample))
+        self.assertEqual(parallel.channels[0].reserve, original.reserve)
+        self.assertEqual(parallel.channels[1].reserve, original.reserve)
+        self.assertEqual(parallel.channels[0].time, original.time)
+
     def test_each_sensory_lead_in_restarts_from_same_initial_state(self):
         initial = EventPatch(9, "clock", decay=0., renewal_rate=0., motor_debit=0.)
         paired = stimulus_trials(initial, (-24, 24), ("intact",))

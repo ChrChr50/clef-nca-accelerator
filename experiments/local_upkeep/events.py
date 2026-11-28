@@ -139,7 +139,7 @@ class EventPatch:
             for site in sorted(awake):
                 self.wake(site, time)
 
-    def exchange(self, sample):
+    def advance_inputs(self, sample):
         # Relative time since construction also supports cloned, time-shifted probes.
         now = self.time
         for site, pixel in ((0, sample.pivot_pixel), (12, sample.tip_offset_pixel)):
@@ -151,4 +151,10 @@ class EventPatch:
         self.motor_area += (now-self.force_since)*abs(self.motor.force)
         self.force_since = now
         self.time += 5
-        return self.motor.advance(LIMIT*self.activity[7]*self.reserve[7])
+
+    def force_target(self):
+        return LIMIT*self.activity[7]*self.reserve[7]
+
+    def exchange(self, sample):
+        self.advance_inputs(sample)
+        return self.motor.advance(self.force_target())
