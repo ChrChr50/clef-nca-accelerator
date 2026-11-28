@@ -21,6 +21,10 @@ class EventPatch:
         self.peers = [[int(j) for j in row if j < 16] for row in base.neighbor]
         self.sign = [row[mask].tolist() for row, mask in zip(base.sign, base.link)]
         self.gain = [row[mask].tolist() for row, mask in zip(base.gain, base.link)]
+        # Observer controls. By default the renewed gains carry the signals
+        # and the site pays for the renewal from its own reserve.
+        self.shadow_gain = None
+        self.charge_renewal = True
         self.leak = base.leak.tolist()
         self.reserve = [.5]*16
         self.activity = [0.]*16
@@ -47,6 +51,7 @@ class EventPatch:
         self.visits = self.messages = self.deadlines = self.sensor_checks = 0
         self.multi_batches = self.edge_checks = 0
         self.upkeep_spent = 0.
+        self.motor_upkeep_spent = 0.
         for site in range(16):
             due = 0 if schedule == "clock" else (site*7+layout) % self.period[site]
             self.enqueue(due, (site, "deadline", None))
@@ -99,15 +104,18 @@ class EventPatch:
             stock -= self.motor_debit*(area-self.charged_area)/(5*LIMIT)
             self.charged_area = area
         stock = min(1., max(0., stock))
+        before_renewal = stock
         renewal = min(stock, requested)
         pref = [.02+abs(inbox[p][1]) for p in self.peers[site]]
         total = sum(pref)
+        renewed_gains = gains if self.shadow_gain is None else self.shadow_gain[site]
         for i, peer in enumerate(self.peers[site]):
-            remaining = gains[i]*(1-self.decay)**dt
-            gains[i] = min(1., remaining + renewal*pref[i]/total)
-            spent = gains[i]-remaining
-            stock -= spent
-            self.upkeep_spent += spent
+            remaining = renewed_gains[i]*(1-self.decay)**dt
+            renewed_gains[i] = min(1., remaining + renewal*pref[i]/total)
+            if self.charge_renewal:
+                spent = renewed_gains[i]-remaining
+                stock -= spent
+                self.upkeep_spent += spent
             signal = activity*gains[i]*self.sign[site][i]
             prev_signal, prev_activity = self.sent[site][i]
             if max(abs(signal-prev_signal), abs(activity-prev_activity)) >= .01:
@@ -115,6 +123,8 @@ class EventPatch:
                 self.sent[site][i] = payload
                 self.enqueue(time+5, (peer, "message", (site, payload)))
                 self.messages += 1
+        if site == 7:
+            self.motor_upkeep_spent += before_renewal-stock
         self.activity[site] = activity
         self.reserve[site] = max(0., stock)
         self.visits += 1

@@ -96,3 +96,7 @@ The [combining experiment](../../experiments/local_upkeep/COMBINING.md) compares
 ## Joint action retention milestone
 
 The [joint retention experiment](../../experiments/local_upkeep/JOINT_RETENTION.md) disentangles motor debit from the combined effects of gain changes and renewal spending. Fixing gains by itself reproduces three-second balance on seed 131. Waiving motor debit alone does not prevent pole-path reserve collapse on the same visual history. A late pole kick could recover under fixed gains with the debit still active, and either output mute ended that particular recovery run. The next targeted experiment should decouple renewal expenditure from gain evolution before selecting an endogenous maintenance mechanism. Current logical maps show [placement](CLEF_COMBINER_CURRENT.svg) and [frame timing](CLEF_COMBINER_TIMELINE.svg).
+
+## Renewal cost milestone
+
+The [renewal cost experiment](../../experiments/local_upkeep/RENEWAL_COST.md) crosses effective gain changes with payment for renewal. In seed 131 both timing schedules reach three seconds only with frozen effective gains and no renewal charges. Waiving charges while allowing gains to evolve exposed a reversal of the pole contribution on matched visual histories. Holding gains fixed while retaining charges weakened that contribution and reduced available reserve. Next test local bounds on gain and renewal expenditure independently and jointly, with ordinary motor debit and both sensory histories. Sol Medium is sufficient for implementation and experimental verification.

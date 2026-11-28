@@ -13,6 +13,24 @@ from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_shadow_renewal_charges_stock_without_changing_active_gain(self):
+        normal = EventPatch(0)
+        frozen = deepcopy(normal)
+        frozen.shadow_gain = deepcopy(frozen.gain)
+        waived = deepcopy(normal)
+        waived.charge_renewal = False
+        initial = deepcopy(normal.gain)
+        for patch in (normal, frozen, waived):
+            patch.inbox[7][3] = (.4, .5)
+            patch.wake(7, 5)
+        self.assertEqual(frozen.gain, initial)
+        self.assertEqual(normal.gain, frozen.shadow_gain)
+        self.assertEqual(normal.gain, waived.gain)
+        self.assertEqual(normal.reserve, frozen.reserve)
+        self.assertAlmostEqual(waived.reserve[7]-normal.reserve[7], normal.motor_upkeep_spent)
+        self.assertGreater(normal.motor_upkeep_spent, 0.)
+        self.assertEqual(waived.motor_upkeep_spent, 0.)
+
     def test_recovery_clock_requires_departure_before_reentry(self):
         neutral = {"state": [0., 0., 0., 0.]}
         displaced = {"state": [.20, 0., 0., 0.]}
