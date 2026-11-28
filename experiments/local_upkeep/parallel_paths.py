@@ -39,9 +39,11 @@ class ParallelPatch:
             samples = (sample, sample)
         for channel, observation in zip(self.channels, samples, strict=True):
             channel.advance_inputs(observation)
-        target = sum(weight*channel.force_target()
-                     for weight, channel in zip(self.mask, self.channels, strict=True))/2
-        return self.motor.advance(target)
+        targets = tuple(channel.force_target() for channel in self.channels)
+        return self.motor.advance(self.combine(targets))
+
+    def combine(self, targets):
+        return sum(weight*target for weight, target in zip(self.mask, targets, strict=True))/2
 
 
 def make_patch(schedule, regime, wiring, mask):

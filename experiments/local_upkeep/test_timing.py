@@ -3,6 +3,7 @@ from copy import deepcopy
 
 import numpy as np
 
+from experiments.local_upkeep.combine import CombiningPatch
 from experiments.local_upkeep.context import stimulus_trials
 from experiments.local_upkeep.events import EventPatch
 from experiments.local_upkeep.parallel_paths import ParallelPatch, make_patch
@@ -11,6 +12,16 @@ from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_normalized_merge_keeps_both_contributions_and_ablation_does_not_rescale(self):
+        both = CombiningPatch("clock", "normal", "normalized", (1, 1))
+        cart = CombiningPatch("clock", "normal", "normalized", (1, 1), mute=1)
+        tip = CombiningPatch("clock", "normal", "normalized", (1, 1), mute=0)
+        targets = (6., -2.)
+        self.assertAlmostEqual(cart.combine(targets), 3.75)
+        self.assertAlmostEqual(tip.combine(targets), -.75)
+        self.assertAlmostEqual(both.combine(targets), cart.combine(targets)+tip.combine(targets))
+        self.assertEqual(both.combine((0., 0.)), 0.)
+
     def test_duplicate_histories_share_one_actuator_at_original_force(self):
         original = make_patch("arrival", "normal", "original", None)
         parallel = ParallelPatch("arrival", "normal", "mixed", (1, 1))

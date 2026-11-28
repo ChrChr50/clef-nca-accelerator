@@ -35,8 +35,9 @@ def routed_patch(schedule, regime, mask):
     return patch
 
 
-def live(controller, seed):
-    world = World(seed)
+def live(controller, seed, *, world=None):
+    if world is None:
+        world = World(seed)
     for tick in range(1, HORIZON+1):
         world.advance(controller.exchange(world.sense()))
         if world.outside_balance_envelope():

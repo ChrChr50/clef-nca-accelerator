@@ -88,3 +88,7 @@ The [reachability experiment](../../experiments/local_upkeep/REACHABILITY.md) ex
 ## Parallel histories milestone
 
 The [parallel-path experiment](../../experiments/local_upkeep/PARALLEL_PATHS.md) joins two local meshes at the same actuator. Separate histories balanced one held-out clocked world for three seconds with fixed gains and motor debit waived. Muting action in that world brought first exit forward to 1.075 s. The selected merge only uses the pole-tip path, and ordinary-upkeep results trail the prior single-mesh motor-link control. Keep the working protected case as a reference. The next experiment must demonstrate useful joint sensory contributions under meaningful cart drift and pole motion before testing endogenous recruitment. Sol Medium is sufficient for a bounded local combining comparison.
+
+## Joint sensory contributions milestone
+
+The [combining experiment](../../experiments/local_upkeep/COMBINING.md) compares a linear merge with bounded activity-dependent normalization across independently varied cart and pole starts. Clocked seed 131, standard start, reached three seconds with the protected linear merge. Either output ablation made it fail. Neither merge sustained ordinary-upkeep balance or passed any intact drift start through the horizon. Continue with seed 131 as a reproducible joint action reference. Separate gain evolution and motor reserve effects on matched histories, then perturb a functioning live organization. Do not equate the observer-supplied path roles or joint performance with endogenous reciprocal maintenance.
