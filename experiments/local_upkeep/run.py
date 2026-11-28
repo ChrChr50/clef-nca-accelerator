@@ -66,11 +66,15 @@ class Patch:
         return force
 
 
+def graded_margin(forces):
+    return min(-forces[-1], forces[1], forces[-1]-forces[-4], forces[4]-forces[1])
+
+
 def capacity(patch):
     result = probe(patch)
     f = result["force_n"]
     # Also require each sign and grading difference to clear a measurable margin.
-    margin = min(-f[-1], f[1], f[-1]-f[-4], f[4]-f[1])
+    margin = graded_margin(f)
     return dict(forces=f, margin_n=margin, graded=result["passed"], resolved=margin >= .1)
 
 
