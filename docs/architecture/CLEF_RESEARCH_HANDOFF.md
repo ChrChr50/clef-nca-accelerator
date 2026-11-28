@@ -72,3 +72,7 @@ The [context diagnostic](../../experiments/local_upkeep/CONTEXT.md) uses matched
 ## Slow adaptation milestone
 
 The [adaptation experiment](../../experiments/local_upkeep/ADAPTATION.md) compares the original primitive, immediate negative feedback, and a 50 ms local trace. Neither added feedback law passed native force on the new panel. The slow trace increased message traffic sharply, and no law sustained live balance for three seconds. Retain the original as default. Clocked layout 23 passed all five new synthetic contexts yet failed live before 0.6 s. Use that case for a targeted natural-trajectory transfer diagnostic before choosing a new mechanism. Sol Medium is sufficient for replay analysis.
+
+## Live transfer milestone
+
+The [transfer diagnostic](../../experiments/local_upkeep/TRANSFER.md) found zero terminal motor reserve on all six failing native histories, even after waiving the motor debit in replay. Fixing gains kept reserve available and exposed sustained wrong-sign force versus the live-capable reflex, with no improvement after compensating for a delay of up to 50 ms. All 24 reflex takeovers balanced for three seconds. Next map the effect of recent pivot and pole-tip changes through the recurrent pathways on matched live-state windows. Diagnose the formation of directional force before revisiting which local processes should maintain that capacity.
