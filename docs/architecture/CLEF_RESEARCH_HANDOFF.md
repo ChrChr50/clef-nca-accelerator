@@ -68,3 +68,7 @@ The [retention diagnostic](../../experiments/local_upkeep/RETENTION.md) crossed 
 ## Visual context milestone
 
 The [context diagnostic](../../experiments/local_upkeep/CONTEXT.md) uses matched recent motion and diverse visual lead-ins, with a four-way evaluation decoder and the patch's own force scored independently. Direction remained decodable in the fixed substrate. Speed magnitude and context-robust actuation were weak. Clearing recurrent activity changed endpoint margins more than clearing transport, while clearing motor state at the start of the recent motion sequence left endpoint margins unchanged. The next candidate is a local fast/slow response inspired by biological adaptation. Test it first against the existing primitive on matched visual histories and live control. Preserve the distinction between activity carrying information, the patch using information, and the organization regenerating its own functional capacities.
+
+## Slow adaptation milestone
+
+The [adaptation experiment](../../experiments/local_upkeep/ADAPTATION.md) compares the original primitive, immediate negative feedback, and a 50 ms local trace. Neither added feedback law passed native force on the new panel. The slow trace increased message traffic sharply, and no law sustained live balance for three seconds. Retain the original as default. Clocked layout 23 passed all five new synthetic contexts yet failed live before 0.6 s. Use that case for a targeted natural-trajectory transfer diagnostic before choosing a new mechanism. Sol Medium is sufficient for replay analysis.

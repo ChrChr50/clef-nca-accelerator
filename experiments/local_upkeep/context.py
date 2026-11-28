@@ -64,27 +64,27 @@ def intervene(patch, arm):
         patch.motor = Actuator()
 
 
-def stimulus_trials(layout, schedule):
+def stimulus_trials(initial, contexts=CONTEXTS, interventions=INTERVENTIONS):
     rows = []
-    for context in CONTEXTS:
-        patch = EventPatch(layout, schedule, decay=0., renewal_rate=0., motor_debit=0.)
+    for context in contexts:
+        patch = deepcopy(initial)
         for sample in lead_in(context):
             patch.exchange(sample)
-        for arm in INTERVENTIONS:
-            initial = deepcopy(patch)
-            intervene(initial, arm)
+        for arm in interventions:
+            fork = deepcopy(patch)
+            intervene(fork, arm)
             for rate in RATES:
-                trial = deepcopy(initial)
+                trial = deepcopy(fork)
                 forces = [trial.exchange(frame) for frame in motion_history(rate)]
                 rows.append(dict(context=context, arm=arm, rate=rate,
                                  forces=forces, activity=trial.activity))
     return rows
 
 
-def decode(rows):
+def decode(rows, contexts=CONTEXTS):
     """Ridge observer trained on other lead-ins, with no route to the patch."""
     correct = {}
-    for context in CONTEXTS:
+    for context in contexts:
         train = [row for row in rows if row["context"] != context]
         test = [row for row in rows if row["context"] == context]
         train_states = np.array([row["activity"] for row in train])
@@ -105,13 +105,13 @@ def decode(rows):
     return correct
 
 
-def summarize(rows):
+def summarize(rows, contexts=CONTEXTS, interventions=INTERVENTIONS):
     scores = {}
-    for arm in INTERVENTIONS:
+    for arm in interventions:
         group = [row for row in rows if row["arm"] == arm]
-        decoded = decode(group)
+        decoded = decode(group, contexts)
         scores[arm] = {}
-        for context in CONTEXTS:
+        for context in contexts:
             f = {row["rate"]: row["forces"][-1] for row in group if row["context"] == context}
             margin = graded_margin(f)
             scores[arm][context] = dict(margin_n=margin, resolved=margin >= .1,
@@ -119,9 +119,9 @@ def summarize(rows):
     return scores
 
 
-def reflex_control():
+def reflex_control(contexts=CONTEXTS):
     scores = {}
-    for context in CONTEXTS:
+    for context in contexts:
         forces = {}
         for rate in RATES:
             comparator = Comparator(0, "reflex")
@@ -137,7 +137,8 @@ def campaign():
     trials = []
     for layout in REFERENCE_LAYOUTS + NEW_LAYOUTS:
         for schedule in ("clock", "arrival"):
-            rows = stimulus_trials(layout, schedule)
+            initial = EventPatch(layout, schedule, decay=0., renewal_rate=0., motor_debit=0.)
+            rows = stimulus_trials(initial)
             trials.append(dict(layout=layout, schedule=schedule, trials=rows, scores=summarize(rows)))
     return dict(contexts=CONTEXTS, rates=RATES, readout_delay=READOUT_DELAY,
                 ridge=RIDGE, reflex_control=reflex_control(), configurations=trials)

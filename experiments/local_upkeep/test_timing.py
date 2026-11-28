@@ -3,12 +3,35 @@ from copy import deepcopy
 
 import numpy as np
 
+from experiments.local_upkeep.context import stimulus_trials
 from experiments.local_upkeep.events import EventPatch
 from experiments.organism_boundary.run import Sensation
 from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_each_sensory_lead_in_restarts_from_same_initial_state(self):
+        initial = EventPatch(9, "clock", decay=0., renewal_rate=0., motor_debit=0.)
+        paired = stimulus_trials(initial, (-24, 24), ("intact",))
+        single = stimulus_trials(initial, (24,), ("intact",))
+        self.assertEqual([row for row in paired if row["context"] == 24], single)
+        self.assertEqual(initial.time, 0)
+
+    def test_slow_adaptation_integrates_previous_activity_over_elapsed_time(self):
+        slow = EventPatch(0, adaptation_ms=50.)
+        instant = EventPatch(0, adaptation_ms=0.)
+        default = EventPatch(0)
+        expected = .8*(1-np.exp(-.1))
+        for patch in (slow, instant, default):
+            patch.activity[0] = .8
+            patch.input[0] = .25
+            patch.wake(0, 5)
+        self.assertAlmostEqual(slow.slow_activity[0], expected)
+        drive = slow.leak[0]*.8+.25
+        self.assertAlmostEqual(slow.activity[0], np.tanh(drive-.5*expected))
+        self.assertAlmostEqual(instant.activity[0], np.tanh(drive-.4))
+        self.assertAlmostEqual(default.activity[0], np.tanh(drive))
+
     def test_waiving_motor_debit_changes_only_stock_charge_on_same_wake(self):
         charged = EventPatch(0)
         waived = EventPatch(0, motor_debit=0.)

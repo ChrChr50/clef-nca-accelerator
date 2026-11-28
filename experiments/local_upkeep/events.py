@@ -9,11 +9,13 @@ from experiments.streaming_body.run import Actuator, LIMIT
 
 class EventPatch:
     def __init__(self, layout, schedule="arrival", *, decay=.003, renewal_rate=.025,
-                 upkeep="traffic", motor_debit=.02):
+                 upkeep="traffic", motor_debit=.02, adaptation_ms=None):
         if schedule not in ("arrival", "clock"):
             raise ValueError(schedule)
         if upkeep not in ("traffic", "change"):
             raise ValueError(upkeep)
+        if adaptation_ms is not None and (not math.isfinite(adaptation_ms) or adaptation_ms < 0):
+            raise ValueError(adaptation_ms)
         base = Patch(layout)
         self.schedule = schedule
         self.peers = [[int(j) for j in row if j < 16] for row in base.neighbor]
@@ -22,6 +24,8 @@ class EventPatch:
         self.leak = base.leak.tolist()
         self.reserve = [.5]*16
         self.activity = [0.]*16
+        self.adaptation_ms = adaptation_ms
+        self.slow_activity = [0.]*16 if adaptation_ms else None
         self.input = [0.]*16
         self.inbox = [{peer: (0., 0.) for peer in peers} for peers in self.peers]
         self.change_history = None
@@ -74,6 +78,15 @@ class EventPatch:
                 history[i] = (inbox[peer][0], baseline+blend*deviation)
             requested = self.renewal_rate*support_area
         old = self.activity[site]
+        if self.adaptation_ms is not None:
+            if self.slow_activity is None:
+                baseline = old
+            else:
+                baseline = self.slow_activity[site]
+                blend = -math.expm1(-5.*dt/self.adaptation_ms)
+                baseline += blend*(old-baseline)
+                self.slow_activity[site] = baseline
+            incoming -= .5*baseline
         target = math.tanh(self.leak[site]*old + incoming)
         # A fractional interval interpolates one nominal update. Longer
         # intervals approach its target without overshooting.
