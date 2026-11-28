@@ -14,6 +14,21 @@ from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_relief_prefers_an_outgoing_link_with_recent_drive(self):
+        patch = EventPatch(0, "clock")
+        patch.enable_receiver_relief()
+        patch.relief_baseline[1] = patch.relief_previous[1] = .5
+        patch.publish_feedback(1, 0, 0.)
+        self.assertEqual(patch.need_inbox[0][1], 0.)
+        patch.advance_to(5)
+        self.assertAlmostEqual(patch.need_inbox[0][1], .5)
+        patch.need_inbox[0][4] = .5
+        first, second = (patch.peers[0].index(peer) for peer in (1, 4))
+        patch.sent[0][first] = (.4, .4)
+        prefs = patch.renewal_preferences(0, patch.inbox[0], 1.)
+        self.assertGreater(prefs[first], prefs[second])
+        self.assertAlmostEqual(prefs[second], .02)
+
     def test_sensory_load_charges_elapsed_exposure_to_previous_observation(self):
         patch = EventPatch(0)
         patch.enable_sensory_load(.006)

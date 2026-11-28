@@ -35,6 +35,11 @@ class EventPatch:
         self.need_inbox = None
         self.sent_need = None
         self.need_messages = 0
+        self.relief_baseline = None
+        self.relief_previous = None
+        self.eligibility = None
+        self.relief_credit = False
+        self.relief_upkeep_spent = 0.
         self.leak = base.leak.tolist()
         self.reserve = [.5]*16
         self.activity = [0.]*16
@@ -73,6 +78,48 @@ class EventPatch:
     def enable_receiver_demand(self):
         self.need_inbox = [dict.fromkeys(peers, 0.) for peers in self.peers]
         self.sent_need = [0.]*len(self.peers)
+
+    def enable_receiver_relief(self, credit=True):
+        self.enable_receiver_demand()
+        self.relief_baseline = [0.]*len(self.peers)
+        self.relief_previous = [0.]*len(self.peers)
+        self.eligibility = [[0.]*len(peers) for peers in self.peers]
+        self.relief_credit = credit
+
+    def renewal_preferences(self, site, inbox, dt):
+        peers = self.peers[site]
+        if self.eligibility is None:
+            if self.need_inbox is None:
+                return [.02+abs(inbox[peer][1]) for peer in peers]
+            return [.02+self.need_inbox[site][peer] for peer in peers]
+        trace = self.eligibility[site]
+        blend = -math.expm1(-dt/5.)
+        for port, (drive, _) in enumerate(self.sent[site]):
+            trace[port] += blend*(abs(drive)-trace[port])
+        if self.relief_credit:
+            return [.02+abs(inbox[peer][1])+4.*trace[port]*self.need_inbox[site][peer]
+                    for port, peer in enumerate(peers)]
+        return [.02+abs(inbox[peer][1]) for peer in peers]
+
+    def publish_feedback(self, site, time, dt):
+        if self.sent_need is None:
+            return
+        deficit = max(0., 1.-2.*self.reserve[site])
+        if self.relief_baseline is None:
+            feedback = deficit
+        else:
+            strain = .5*(abs(self.input[site])+deficit)
+            previous = self.relief_previous[site]
+            reference = self.relief_baseline[site]
+            reference += -math.expm1(-dt/8.)*(previous-reference)
+            self.relief_baseline[site] = reference
+            self.relief_previous[site] = strain
+            feedback = max(0., reference-strain)
+        if abs(feedback-self.sent_need[site]) >= .02:
+            self.sent_need[site] = feedback
+            for peer in self.peers[site]:
+                self.enqueue(time+5, (peer, "need", (site, feedback)))
+                self.need_messages += 1
 
     def enqueue(self, time, item):
         if time not in self.batches:
@@ -136,10 +183,7 @@ class EventPatch:
             floor, per_tick_fraction = self.renewal_budget
             fraction = 1.-(1.-per_tick_fraction)**dt
             renewal = min(renewal, fraction*max(0., stock-floor))
-        if self.need_inbox is None:
-            pref = [.02+abs(inbox[p][1]) for p in self.peers[site]]
-        else:
-            pref = [.02+self.need_inbox[site][p] for p in self.peers[site]]
+        pref = self.renewal_preferences(site, inbox, dt)
         total = sum(pref)
         renewed_gains = gains if self.shadow_gain is None else self.shadow_gain[site]
         decay_factor = 1. if frozen else (1-self.decay)**dt
@@ -153,6 +197,8 @@ class EventPatch:
                 spent = renewed_gains[i]-remaining
                 stock -= spent
                 self.upkeep_spent += spent
+                if self.relief_credit and self.eligibility[site][i]*self.need_inbox[site][peer] > 0.:
+                    self.relief_upkeep_spent += spent
             signal = activity*gains[i]*self.sign[site][i]
             prev_signal, prev_activity = self.sent[site][i]
             if max(abs(signal-prev_signal), abs(activity-prev_activity)) >= .01:
@@ -164,13 +210,7 @@ class EventPatch:
             self.motor_upkeep_spent += before_renewal-stock
         self.activity[site] = activity
         self.reserve[site] = max(0., stock)
-        if self.sent_need is not None:
-            need = max(0., 1.-2.*self.reserve[site])
-            if abs(need-self.sent_need[site]) >= .02:
-                self.sent_need[site] = need
-                for peer in self.peers[site]:
-                    self.enqueue(time+5, (peer, "need", (site, need)))
-                    self.need_messages += 1
+        self.publish_feedback(site, time, dt)
         self.visits += 1
         self.edge_checks += len(gains)
 
