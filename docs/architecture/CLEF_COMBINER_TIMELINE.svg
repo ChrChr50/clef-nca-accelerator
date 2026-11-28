@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="662" viewBox="0 0 1320 662" font-family="Segoe UI, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2d687c"/></marker></defs>
+<rect x="0" y="0" width="1320" height="662" rx="0" fill="#f8fafb" stroke="none" stroke-width="1.5"/>
+<text x="35" y="56" font-size="36" font-weight="700" fill="#183343">Current experiment · how it moves through time</text>
+<text x="36" y="87" font-size="18" font-weight="400" fill="#183343">Each column is one 5 ms exchange. The world, both meshes, and the motor all keep state across frames.</text>
+<text x="220" y="145" font-size="22" font-weight="700" fill="#183343">Frame n</text>
+<text x="37" y="216" font-size="18" font-weight="700" fill="#183343">1  World</text>
+<rect x="220" y="188" width="300" height="60" rx="8" fill="#fff" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="232" y="212" font-size="16" font-weight="700" fill="#183343">Sample pose at n</text>
+<text x="232" y="234" font-size="15" font-weight="400" fill="#183343">Cart pivot + pole-tip offset</text>
+<path d="M365 248 V276" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="37" y="307" font-size="18" font-weight="700" fill="#183343">2  Two meshes</text>
+<rect x="220" y="279" width="300" height="60" rx="8" fill="#eff7f3" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="232" y="303" font-size="16" font-weight="700" fill="#183343">Advance both persistent meshes</text>
+<text x="232" y="325" font-size="15" font-weight="400" fill="#183343">Process due neighbor messages</text>
+<path d="M365 339 V367" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="37" y="398" font-size="18" font-weight="700" fill="#183343">3  Combiner</text>
+<rect x="220" y="370" width="300" height="60" rx="8" fill="#fff2c9" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="232" y="394" font-size="16" font-weight="700" fill="#183343">Compute request r[n]</text>
+<text x="232" y="416" font-size="15" font-weight="400" fill="#183343">Combine both mesh outputs</text>
+<path d="M365 430 V458" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="37" y="489" font-size="18" font-weight="700" fill="#183343">4  Actuator</text>
+<rect x="220" y="461" width="300" height="60" rx="8" fill="#fff" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="232" y="485" font-size="16" font-weight="700" fill="#183343">Apply force toward r[n−1]</text>
+<text x="232" y="507" font-size="15" font-weight="400" fill="#183343">Slew by ≤ 1 N, then step physics</text>
+<text x="574" y="145" font-size="22" font-weight="700" fill="#183343">Frame n+1 · +5 ms</text>
+<rect x="574" y="188" width="300" height="60" rx="8" fill="#fff" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="586" y="212" font-size="16" font-weight="700" fill="#183343">Sample changed pose</text>
+<text x="586" y="234" font-size="15" font-weight="400" fill="#183343">Includes the effect of force at n</text>
+<path d="M719 248 V276" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="574" y="279" width="300" height="60" rx="8" fill="#eff7f3" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="586" y="303" font-size="16" font-weight="700" fill="#183343">Advance both meshes again</text>
+<text x="586" y="325" font-size="15" font-weight="400" fill="#183343">Messages sent at n can arrive</text>
+<path d="M719 339 V367" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="574" y="370" width="300" height="60" rx="8" fill="#fff2c9" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="586" y="394" font-size="16" font-weight="700" fill="#183343">Compute request r[n+1]</text>
+<text x="586" y="416" font-size="15" font-weight="400" fill="#183343">Queue it for the following frame</text>
+<path d="M719 430 V458" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="574" y="461" width="300" height="60" rx="8" fill="#fff" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="586" y="485" font-size="16" font-weight="700" fill="#183343">Apply force toward r[n]</text>
+<text x="586" y="507" font-size="15" font-weight="400" fill="#183343">Slew by ≤ 1 N, then step physics</text>
+<text x="928" y="145" font-size="22" font-weight="700" fill="#183343">Frame n+2 · +10 ms</text>
+<rect x="928" y="188" width="300" height="60" rx="8" fill="#fff" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="940" y="212" font-size="16" font-weight="700" fill="#183343">Sample the next pose</text>
+<text x="940" y="234" font-size="15" font-weight="400" fill="#183343">Includes the effect of force at n+1</text>
+<path d="M1073 248 V276" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="928" y="279" width="300" height="60" rx="8" fill="#eff7f3" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="940" y="303" font-size="16" font-weight="700" fill="#183343">Advance both meshes again</text>
+<text x="940" y="325" font-size="15" font-weight="400" fill="#183343">Retain local history and stock</text>
+<path d="M1073 339 V367" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="928" y="370" width="300" height="60" rx="8" fill="#fff2c9" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="940" y="394" font-size="16" font-weight="700" fill="#183343">Compute request r[n+2]</text>
+<text x="940" y="416" font-size="15" font-weight="400" fill="#183343">Queue it for the following frame</text>
+<path d="M1073 430 V458" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="928" y="461" width="300" height="60" rx="8" fill="#fff" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="940" y="485" font-size="16" font-weight="700" fill="#183343">Apply force toward r[n+1]</text>
+<text x="940" y="507" font-size="15" font-weight="400" fill="#183343">Slew by ≤ 1 N, then step physics</text>
+<path d="M520 399 H546 V491 H571" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<path d="M874 399 H900 V491 H925" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="35" y="570" width="1261" height="60" rx="8" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="51" y="597" font-size="17" font-weight="400" fill="#183343">The one-frame queue delays the motor target. Neighbor propagation and force slew can add further response time.</text>
+<text x="51" y="620" font-size="16" font-weight="400" fill="#183343">Clocked sites update every frame. The arrival-driven comparison also permits local updates between sensory frames.</text>
+</svg>

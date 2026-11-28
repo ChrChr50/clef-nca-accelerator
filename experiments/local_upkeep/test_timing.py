@@ -6,12 +6,23 @@ import numpy as np
 from experiments.local_upkeep.combine import CombiningPatch
 from experiments.local_upkeep.context import stimulus_trials
 from experiments.local_upkeep.events import EventPatch
+from experiments.local_upkeep.joint_retention import RECOVERY_HOLD, recovery
 from experiments.local_upkeep.parallel_paths import ParallelPatch, make_patch
 from experiments.organism_boundary.run import Sensation
 from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_recovery_clock_requires_departure_before_reentry(self):
+        neutral = {"state": [0., 0., 0., 0.]}
+        displaced = {"state": [.20, 0., 0., 0.]}
+        rows = [neutral]*(RECOVERY_HOLD+1)
+        self.assertIsNone(recovery(rows, rows)["recovered_elapsed_tick"])
+        kicked = rows + [displaced] + [neutral]*RECOVERY_HOLD
+        result = recovery(kicked, [neutral]*len(kicked))
+        self.assertEqual(result["departed_elapsed_tick"], len(rows)+1)
+        self.assertEqual(result["recovered_elapsed_tick"], len(kicked))
+
     def test_normalized_merge_keeps_both_contributions_and_ablation_does_not_rescale(self):
         both = CombiningPatch("clock", "normal", "normalized", (1, 1))
         cart = CombiningPatch("clock", "normal", "normalized", (1, 1), mute=1)

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="643" viewBox="0 0 1320 643" font-family="Segoe UI, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2d687c"/></marker></defs>
+<rect x="0" y="0" width="1320" height="643" rx="0" fill="#f8fafb" stroke="none" stroke-width="1.5"/>
+<text x="35" y="56" font-size="36" font-weight="700" fill="#183343">Current experiment · two recurrent paths, one actuator</text>
+<text x="36" y="87" font-size="18" font-weight="400" fill="#183343">Logical placement in the Python simulation · highlighted configuration is the successful linear case</text>
+<rect x="35" y="120" width="267" height="428" rx="8" fill="#eef5fa" stroke="#83a7bd" stroke-width="1.5"/>
+<rect x="366" y="120" width="920" height="428" rx="8" fill="#eff7f3" stroke="#87aa9d" stroke-width="1.5"/>
+<text x="55" y="154" font-size="19" font-weight="700" fill="#183343">CARTPOLE WORLD</text>
+<text x="390" y="154" font-size="19" font-weight="700" fill="#183343">SIMULATED PATCH</text>
+<rect x="56" y="210" width="222" height="104" rx="8" fill="#fff" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="72" y="239" font-size="20" font-weight="700" fill="#183343">Visual landmarks</text>
+<text x="72" y="268" font-size="16" font-weight="400" fill="#183343">Cart pivot position</text>
+<text x="72" y="292" font-size="16" font-weight="400" fill="#183343">Pole-tip offset</text>
+<rect x="56" y="392" width="222" height="84" rx="8" fill="#fff" stroke="#94a9b6" stroke-width="1.5"/>
+<text x="72" y="423" font-size="20" font-weight="700" fill="#183343">CartPole physics</text>
+<text x="72" y="451" font-size="16" font-weight="400" fill="#183343">Position, tilt and motion</text>
+<path d="M167 392 V316" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<path d="M278 249 H392" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<path d="M330 249 V399 H392" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="392" y="183" width="304" height="128" rx="8" fill="#fff" stroke="#80a899" stroke-width="1.5"/>
+<text x="408" y="210" font-size="20" font-weight="700" fill="#183343">Cart history mesh</text>
+<text x="408" y="236" font-size="16" font-weight="400" fill="#183343">Cart input at site 0</text>
+<text x="408" y="264" font-size="16" font-weight="400" fill="#183343">4 × 4 local recurrent sites</text>
+<text x="408" y="288" font-size="16" font-weight="400" fill="#183343">Site 7 issues a force request</text>
+<rect x="392" y="333" width="304" height="128" rx="8" fill="#fff" stroke="#80a899" stroke-width="1.5"/>
+<text x="408" y="360" font-size="20" font-weight="700" fill="#183343">Pole history mesh</text>
+<text x="408" y="386" font-size="16" font-weight="400" fill="#183343">Pole input at site 12</text>
+<text x="408" y="414" font-size="16" font-weight="400" fill="#183343">4 × 4 local recurrent sites</text>
+<text x="408" y="438" font-size="16" font-weight="400" fill="#183343">Site 7 issues a force request</text>
+<path d="M696 249 H745 V294 H772" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<path d="M696 399 H745 V332 H772" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="773" y="246" width="225" height="128" rx="8" fill="#fff2c9" stroke="#c3a35f" stroke-width="1.5"/>
+<text x="789" y="273" font-size="20" font-weight="700" fill="#183343">Local combiner</text>
+<text x="789" y="301" font-size="14" font-weight="400" fill="#183343">Linear: mean of signed requests</text>
+<text x="789" y="322" font-size="15" font-weight="400" fill="#183343">Successful signs: −1, −1</text>
+<text x="789" y="344" font-size="14" font-weight="400" fill="#183343">Normalized merge also tested</text>
+<path d="M998 312 H1034" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="1035" y="246" width="229" height="128" rx="8" fill="#fff" stroke="#80a899" stroke-width="1.5"/>
+<text x="1051" y="273" font-size="20" font-weight="700" fill="#183343">One actuator</text>
+<text x="1051" y="301" font-size="16" font-weight="400" fill="#183343">5 ms command queue</text>
+<text x="1051" y="326" font-size="15" font-weight="400" fill="#183343">Force changes by at most</text>
+<text x="1051" y="347" font-size="15" font-weight="400" fill="#183343">1 N per frame</text>
+<path d="M1149 374 V510 H330 V433 H278" fill="none" stroke="#2d687c" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="752" y="503" font-size="17" font-weight="700" fill="#183343">Applied force feeds the next physics step</text>
+<rect x="35" y="570" width="1251" height="48" rx="8" fill="#e9eef3" stroke="none" stroke-width="1.5"/>
+<text x="51" y="600" font-size="17" font-weight="400" fill="#183343">Successful trial · common-clock sites, gains fixed, motor reserve debit waived, force requested from both paths</text>
+</svg>
