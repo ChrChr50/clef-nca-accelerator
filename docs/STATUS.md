@@ -63,3 +63,13 @@ Architecture choices and acceptance scope are recorded in
 The continuous CartPole software mailbox is implemented. ADR-0019 defines timing and replay. Recorded runs are in experiments/continuous_mailbox_trace.json.
 
 On seeds 10 and 12, zero and one tick delay reached the 40-tick cap for both policies. At three ticks FIFO terminated at ticks elapsed 17 and 10, latest at 18 and 12. Maximum publication age was 220/140 ms for FIFO and 60/60 ms for latest. All 16 deployment tests passed. These are simulated times.
+
+## Expansion research direction
+
+For every change on the expansion branch, apply the four project aims in
+[Expansion direction](architecture/EXPANSION_DIRECTION.md). The first
+reciprocal-mesh assay is recorded under experiments/reciprocal_mesh. Across
+eight seeds, traffic-reinforced links saturated and target-sensitive reaching
+collapsed before injury. The run establishes a failure case for the proposed
+local maintenance rule. Closure, recovery, hardware efficiency and internal
+rehearsal remain open.

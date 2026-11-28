@@ -1,0 +1,242 @@
+[
+  {
+    "seed": 0,
+    "pair": [
+      1,
+      2
+    ],
+    "initial_fixed": 0.5268070223186302,
+    "mean_edge_gain": 0.65,
+    "negative_cue_signed_reach": -0.8887241485781041,
+    "positive_cue_signed_reach": 0.8887288647733602,
+    "prelesion": 2.3580976280523913e-06,
+    "intact": 2.3580976280523913e-06,
+    "immediate": 4.2457586244326606e-05,
+    "adaptive": 4.32102863604511e-05,
+    "frozen": 4.3210279352612346e-05,
+    "cuts": [
+      {
+        "source": 1,
+        "recipient": 2,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      },
+      {
+        "source": 2,
+        "recipient": 1,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "pair": [
+      1,
+      2
+    ],
+    "initial_fixed": 0.5709615605238029,
+    "mean_edge_gain": 0.65,
+    "negative_cue_signed_reach": -0.8887241485781041,
+    "positive_cue_signed_reach": 0.8887288647733602,
+    "prelesion": 2.3580976280523913e-06,
+    "intact": 2.3580976280523913e-06,
+    "immediate": 4.2457586244326606e-05,
+    "adaptive": 4.32102863604511e-05,
+    "frozen": 4.3210279352612346e-05,
+    "cuts": [
+      {
+        "source": 1,
+        "recipient": 2,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      },
+      {
+        "source": 2,
+        "recipient": 1,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "pair": [
+      1,
+      2
+    ],
+    "initial_fixed": 0.5447521212773034,
+    "mean_edge_gain": 0.65,
+    "negative_cue_signed_reach": -0.8887241485781041,
+    "positive_cue_signed_reach": 0.8887288647733602,
+    "prelesion": 2.3580976280523913e-06,
+    "intact": 2.3580976280523913e-06,
+    "immediate": 4.2457586244326606e-05,
+    "adaptive": 4.32102863604511e-05,
+    "frozen": 4.3210279352612346e-05,
+    "cuts": [
+      {
+        "source": 1,
+        "recipient": 2,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      },
+      {
+        "source": 2,
+        "recipient": 1,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "pair": [
+      1,
+      2
+    ],
+    "initial_fixed": 0.5066625079715823,
+    "mean_edge_gain": 0.65,
+    "negative_cue_signed_reach": -0.8887241485781041,
+    "positive_cue_signed_reach": 0.8887288647733602,
+    "prelesion": 2.3580976280523913e-06,
+    "intact": 2.3580976280523913e-06,
+    "immediate": 4.2457586244326606e-05,
+    "adaptive": 4.32102863604511e-05,
+    "frozen": 4.3210279352612346e-05,
+    "cuts": [
+      {
+        "source": 1,
+        "recipient": 2,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      },
+      {
+        "source": 2,
+        "recipient": 1,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      }
+    ]
+  },
+  {
+    "seed": 4,
+    "pair": [
+      1,
+      2
+    ],
+    "initial_fixed": 0.5497501287819181,
+    "mean_edge_gain": 0.65,
+    "negative_cue_signed_reach": -0.8887241485781041,
+    "positive_cue_signed_reach": 0.8887288647733602,
+    "prelesion": 2.3580976280523913e-06,
+    "intact": 2.3580976280523913e-06,
+    "immediate": 4.2457586244326606e-05,
+    "adaptive": 4.32102863604511e-05,
+    "frozen": 4.3210279352612346e-05,
+    "cuts": [
+      {
+        "source": 1,
+        "recipient": 2,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      },
+      {
+        "source": 2,
+        "recipient": 1,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      }
+    ]
+  },
+  {
+    "seed": 5,
+    "pair": [
+      1,
+      2
+    ],
+    "initial_fixed": 0.5291500004872326,
+    "mean_edge_gain": 0.65,
+    "negative_cue_signed_reach": -0.8887241485781041,
+    "positive_cue_signed_reach": 0.8887288647733602,
+    "prelesion": 2.3580976280523913e-06,
+    "intact": 2.3580976280523913e-06,
+    "immediate": 4.2457586244326606e-05,
+    "adaptive": 4.32102863604511e-05,
+    "frozen": 4.3210279352612346e-05,
+    "cuts": [
+      {
+        "source": 1,
+        "recipient": 2,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      },
+      {
+        "source": 2,
+        "recipient": 1,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      }
+    ]
+  },
+  {
+    "seed": 6,
+    "pair": [
+      1,
+      2
+    ],
+    "initial_fixed": 0.5610669610698302,
+    "mean_edge_gain": 0.65,
+    "negative_cue_signed_reach": -0.8887241485781041,
+    "positive_cue_signed_reach": 0.8887288647733602,
+    "prelesion": 2.3580976280523913e-06,
+    "intact": 2.3580976280523913e-06,
+    "immediate": 4.2457586244326606e-05,
+    "adaptive": 4.32102863604511e-05,
+    "frozen": 4.3210279352612346e-05,
+    "cuts": [
+      {
+        "source": 1,
+        "recipient": 2,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      },
+      {
+        "source": 2,
+        "recipient": 1,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      }
+    ]
+  },
+  {
+    "seed": 7,
+    "pair": [
+      1,
+      2
+    ],
+    "initial_fixed": 0.5399764471285698,
+    "mean_edge_gain": 0.65,
+    "negative_cue_signed_reach": -0.8887241485781041,
+    "positive_cue_signed_reach": 0.8887288647733602,
+    "prelesion": 2.3580976280523913e-06,
+    "intact": 2.3580976280523913e-06,
+    "immediate": 4.2457586244326606e-05,
+    "adaptive": 4.32102863604511e-05,
+    "frozen": 4.3210279352612346e-05,
+    "cuts": [
+      {
+        "source": 1,
+        "recipient": 2,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      },
+      {
+        "source": 2,
+        "recipient": 1,
+        "outgoing_gain_change": 0.0,
+        "reach_change": 0.0
+      }
+    ]
+  }
+]
