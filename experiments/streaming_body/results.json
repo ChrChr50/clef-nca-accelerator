@@ -1,0 +1,245 @@
+{
+  "checkpoint_sha256": "ee8e4ad597d73dc616e60e91a5af056c96beb9f2c18652cfb1a1906247fbc009",
+  "runs": [
+    {
+      "seed": 10,
+      "mode": "reflex",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 0,
+      "absolute_impulse": 0.48015731021761865,
+      "release_commands": 355
+    },
+    {
+      "seed": 10,
+      "mode": "nca",
+      "ticks": 386,
+      "seconds": 1.93,
+      "fell": true,
+      "epochs": 386,
+      "absolute_impulse": 0.9544554332716543,
+      "release_commands": 51
+    },
+    {
+      "seed": 10,
+      "mode": "nca8",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 4800,
+      "absolute_impulse": 0.7342041489510333,
+      "release_commands": 153
+    },
+    {
+      "seed": 10,
+      "mode": "hybrid",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 600,
+      "absolute_impulse": 0.4329727108031511,
+      "release_commands": 370
+    },
+    {
+      "seed": 11,
+      "mode": "reflex",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 0,
+      "absolute_impulse": 0.36577362667769214,
+      "release_commands": 375
+    },
+    {
+      "seed": 11,
+      "mode": "nca",
+      "ticks": 302,
+      "seconds": 1.51,
+      "fell": true,
+      "epochs": 302,
+      "absolute_impulse": 0.7906900930392854,
+      "release_commands": 33
+    },
+    {
+      "seed": 11,
+      "mode": "nca8",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 4800,
+      "absolute_impulse": 0.5875157716160885,
+      "release_commands": 189
+    },
+    {
+      "seed": 11,
+      "mode": "hybrid",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 600,
+      "absolute_impulse": 0.4232786715030673,
+      "release_commands": 334
+    },
+    {
+      "seed": 12,
+      "mode": "reflex",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 0,
+      "absolute_impulse": 0.4921842646971344,
+      "release_commands": 344
+    },
+    {
+      "seed": 12,
+      "mode": "nca",
+      "ticks": 457,
+      "seconds": 2.285,
+      "fell": true,
+      "epochs": 457,
+      "absolute_impulse": 2.1265182828443407,
+      "release_commands": 33
+    },
+    {
+      "seed": 12,
+      "mode": "nca8",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 4800,
+      "absolute_impulse": 0.8702341776433552,
+      "release_commands": 145
+    },
+    {
+      "seed": 12,
+      "mode": "hybrid",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 600,
+      "absolute_impulse": 0.3784029954671859,
+      "release_commands": 386
+    },
+    {
+      "seed": 13,
+      "mode": "reflex",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 0,
+      "absolute_impulse": 0.5841502052918068,
+      "release_commands": 277
+    },
+    {
+      "seed": 13,
+      "mode": "nca",
+      "ticks": 324,
+      "seconds": 1.62,
+      "fell": true,
+      "epochs": 324,
+      "absolute_impulse": 1.0894327108689459,
+      "release_commands": 38
+    },
+    {
+      "seed": 13,
+      "mode": "nca8",
+      "ticks": 474,
+      "seconds": 2.37,
+      "fell": true,
+      "epochs": 3792,
+      "absolute_impulse": 1.3732853782000407,
+      "release_commands": 61
+    },
+    {
+      "seed": 13,
+      "mode": "hybrid",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 600,
+      "absolute_impulse": 0.6195033424720165,
+      "release_commands": 282
+    },
+    {
+      "seed": 14,
+      "mode": "reflex",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 0,
+      "absolute_impulse": 0.43533742945641263,
+      "release_commands": 330
+    },
+    {
+      "seed": 14,
+      "mode": "nca",
+      "ticks": 272,
+      "seconds": 1.36,
+      "fell": true,
+      "epochs": 272,
+      "absolute_impulse": 0.7445562312872003,
+      "release_commands": 38
+    },
+    {
+      "seed": 14,
+      "mode": "nca8",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 4800,
+      "absolute_impulse": 1.078264120673078,
+      "release_commands": 101
+    },
+    {
+      "seed": 14,
+      "mode": "hybrid",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 600,
+      "absolute_impulse": 0.5188962892815472,
+      "release_commands": 304
+    },
+    {
+      "seed": 15,
+      "mode": "reflex",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 0,
+      "absolute_impulse": 0.6890266571938988,
+      "release_commands": 230
+    },
+    {
+      "seed": 15,
+      "mode": "nca",
+      "ticks": 128,
+      "seconds": 0.64,
+      "fell": true,
+      "epochs": 128,
+      "absolute_impulse": 0.5400926793287876,
+      "release_commands": 8
+    },
+    {
+      "seed": 15,
+      "mode": "nca8",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 4800,
+      "absolute_impulse": 1.2854169156095565,
+      "release_commands": 94
+    },
+    {
+      "seed": 15,
+      "mode": "hybrid",
+      "ticks": 600,
+      "seconds": 3.0,
+      "fell": false,
+      "epochs": 600,
+      "absolute_impulse": 0.7034886596351869,
+      "release_commands": 228
+    }
+  ]
+}

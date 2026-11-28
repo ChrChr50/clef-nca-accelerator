@@ -1,0 +1,38 @@
+[
+  {
+    "gap": true,
+    "delay_ticks": 1,
+    "seed": 10,
+    "mode": "nca8",
+    "ticks": 600,
+    "seconds": 3.0,
+    "fell": false,
+    "epochs": 4800,
+    "absolute_impulse": 0.740021357454229,
+    "release_commands": 153
+  },
+  {
+    "gap": false,
+    "delay_ticks": 4,
+    "seed": 10,
+    "mode": "nca8",
+    "ticks": 600,
+    "seconds": 3.0,
+    "fell": false,
+    "epochs": 4800,
+    "absolute_impulse": 0.8620328290031043,
+    "release_commands": 144
+  },
+  {
+    "gap": true,
+    "delay_ticks": 4,
+    "seed": 10,
+    "mode": "nca8",
+    "ticks": 600,
+    "seconds": 3.0,
+    "fell": false,
+    "epochs": 4800,
+    "absolute_impulse": 0.8470362190694587,
+    "release_commands": 146
+  }
+]
