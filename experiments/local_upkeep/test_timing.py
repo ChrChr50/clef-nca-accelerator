@@ -8,11 +8,25 @@ from experiments.local_upkeep.context import stimulus_trials
 from experiments.local_upkeep.events import EventPatch
 from experiments.local_upkeep.joint_retention import RECOVERY_HOLD, recovery
 from experiments.local_upkeep.parallel_paths import ParallelPatch, make_patch
+from experiments.local_upkeep.task_adaptation import sever_link
 from experiments.organism_boundary.run import Sensation
 from experiments.streaming_body.run import LIMIT
 
 
 class EventTests(unittest.TestCase):
+    def test_link_cut_clears_remote_drive_once_and_leaves_reverse_link(self):
+        patch = EventPatch(0, "clock")
+        patch.advance_to(0)
+        patch.time = 5
+        patch.inbox[7][6] = (.4, .5)
+        sever_link(patch, 6, 7)
+        patch.advance_to(5)
+        self.assertEqual(patch.inbox[7][6], (.4, .5))
+        patch.advance_to(10)
+        self.assertEqual(patch.inbox[7][6], (0., 0.))
+        self.assertNotIn(7, patch.peers[6])
+        self.assertIn(6, patch.peers[7])
+
     def test_local_gain_budget_limits_total_and_allows_redistribution(self):
         patch = EventPatch(0, decay=.1, renewal_rate=.5)
         patch.gain_budget = [sum(gains) for gains in patch.gain]
